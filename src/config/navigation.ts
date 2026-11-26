@@ -2,6 +2,7 @@ import {
   BarChart3,
   LayoutDashboard,
   Package,
+  Layers,
   ReceiptText,
   Settings,
   ShoppingCart,
@@ -21,6 +22,7 @@ export type NavKey =
   | "sales"
   | "sellers"
   | "buyers"
+  | "rubberTypes"
   | "prices"
   | "expenses"
   | "reports"
@@ -40,6 +42,7 @@ export const navigation: NavItem[] = [
   { key: "sales", href: "/sales", icon: TrendingUp },
   { key: "sellers", href: "/sellers", icon: UserRound },
   { key: "buyers", href: "/buyers", icon: Users },
+  { key: "rubberTypes", href: "/rubber-types", icon: Layers },
   { key: "prices", href: "/prices", icon: Tags },
   { key: "expenses", href: "/expenses", icon: ReceiptText },
   { key: "reports", href: "/reports", icon: BarChart3 },

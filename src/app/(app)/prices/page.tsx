@@ -1,5 +1,5 @@
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { PricesScreen } from "@/components/prices/prices-screen";
 
 export default function PricesPage() {
-  return <PlaceholderPage titleKey="prices" />;
+  return <PricesScreen />;
 }

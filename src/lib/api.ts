@@ -49,6 +49,64 @@ function getEnvelopeMessage(payload: unknown): string | undefined {
   return undefined;
 }
 
+function getErrorCode(payload: unknown): string | undefined {
+  const errors = isEnvelope(payload) ? payload.errors : payload;
+
+  if (
+    typeof errors === "object" &&
+    errors !== null &&
+    "error_code" in errors &&
+    typeof (errors as { error_code?: unknown }).error_code === "string"
+  ) {
+    return (errors as { error_code: string }).error_code;
+  }
+
+  return undefined;
+}
+
+function fallbackMessage(
+  locale: string,
+  status: number | undefined,
+  code: string | undefined,
+): string {
+  switch (code) {
+    case "forbidden":
+      return translate(locale, "api.forbidden");
+    case "not_found":
+      return translate(locale, "api.notFound");
+    case "validation_failed":
+      return translate(locale, "api.validationFailed");
+    case "rate_limited":
+      return translate(locale, "api.rateLimited");
+    case "server_error":
+      return translate(locale, "api.serverError");
+    default:
+      break;
+  }
+
+  if (status === 403) {
+    return translate(locale, "api.forbidden");
+  }
+
+  if (status === 404) {
+    return translate(locale, "api.notFound");
+  }
+
+  if (status === 422) {
+    return translate(locale, "api.validationFailed");
+  }
+
+  if (status === 429) {
+    return translate(locale, "api.rateLimited");
+  }
+
+  if (status !== undefined && status >= 500) {
+    return translate(locale, "api.serverError");
+  }
+
+  return translate(locale, "api.requestFailed");
+}
+
 const baseURL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000/api/v1";
 
@@ -98,6 +156,9 @@ api.interceptors.response.use(
     const status = error.response?.status;
     const payload = error.response?.data;
     const apiMessage = getEnvelopeMessage(payload);
+    const fallback = error.response
+      ? fallbackMessage(locale, status, getErrorCode(payload))
+      : translate(locale, "api.networkError");
 
     if (status === 401) {
       authStore.logout();
@@ -121,7 +182,7 @@ api.interceptors.response.use(
       );
     }
 
-    const message = apiMessage || translate(locale, "api.requestFailed");
+    const message = apiMessage || fallback;
 
     toast.error(message);
 

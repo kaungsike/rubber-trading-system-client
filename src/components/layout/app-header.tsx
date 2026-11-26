@@ -5,9 +5,10 @@ import { useTranslations } from "next-intl";
 import { Menu } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { navigation } from "@/config/navigation";
+import { navigationForRole } from "@/config/navigation";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { UserMenu } from "@/components/layout/user-menu";
+import { useAuth } from "@/lib/auth-store";
 
 type AppHeaderProps = {
   onOpenMobileMenu: () => void;
@@ -18,8 +19,9 @@ export function AppHeader({ onOpenMobileMenu }: AppHeaderProps) {
   const tNav = useTranslations("nav");
   const tApp = useTranslations("app");
   const tSidebar = useTranslations("sidebar");
+  const { role } = useAuth();
 
-  const currentItem = navigation.find(
+  const currentItem = navigationForRole(role).find(
     (item) =>
       pathname === item.href || pathname.startsWith(`${item.href}/`),
   );

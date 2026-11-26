@@ -1,5 +1,7 @@
-import { PlaceholderPage } from "@/components/placeholder-page";
+"use client";
+
+import { PartyManager } from "@/components/parties/party-manager";
 
 export default function BuyersPage() {
-  return <PlaceholderPage titleKey="buyers" />;
+  return <PartyManager kind="buyers" />;
 }

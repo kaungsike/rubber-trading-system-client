@@ -1,13 +1,14 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { useAuthReady } from "@/components/providers/auth-provider";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -25,10 +26,17 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { authApi } from "@/lib/auth-api";
+import { localeCookie } from "@/i18n/config";
+import { applyApiErrors } from "@/lib/form-errors";
+import { authStore, useAuth } from "@/lib/auth-store";
 
 export default function LoginPage() {
   const t = useTranslations("login");
   const tApp = useTranslations("app");
+  const router = useRouter();
+  const { isAuthenticated } = useAuth();
+  const { isReady } = useAuthReady();
 
   const schema = useMemo(
     () =>
@@ -49,8 +57,29 @@ export default function LoginPage() {
     },
   });
 
-  function onSubmit() {
-    toast.info(t("notConnected"));
+  useEffect(() => {
+    if (isReady && isAuthenticated) {
+      router.replace("/dashboard");
+    }
+  }, [isAuthenticated, isReady, router]);
+
+  async function onSubmit(values: LoginValues) {
+    try {
+      const response = await authApi.login(values.email, values.password);
+      const { token, user } = response.data;
+
+      authStore.setSession(token, user);
+
+      if (user.locale) {
+        // eslint-disable-next-line react-hooks/immutability -- browser cookie API, not React state
+        document.cookie = `${localeCookie}=${user.locale}; path=/; max-age=31536000; samesite=lax`;
+      }
+
+      router.replace("/dashboard");
+      router.refresh();
+    } catch (error) {
+      applyApiErrors(error, form.setError, ["email", "password"]);
+    }
   }
 
   return (
@@ -112,8 +141,8 @@ export default function LoginPage() {
                 )}
               />
 
-              <Button type="submit" className="w-full">
-                {t("submit")}
+              <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+                {form.formState.isSubmitting ? t("submitting") : t("submit")}
               </Button>
             </form>
           </Form>

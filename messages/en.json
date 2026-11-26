@@ -12,6 +12,7 @@
     "sales": "Sales",
     "sellers": "Sellers",
     "buyers": "Buyers",
+    "rubberTypes": "Rubber types",
     "prices": "Prices",
     "expenses": "Expenses",
     "reports": "Reports",
@@ -25,7 +26,18 @@
     "search": "Search",
     "print": "Print",
     "close": "Close",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "confirm": "Confirm",
+    "noData": "No records found.",
+    "create": "Create",
+    "actions": "Actions",
+    "status": "Status",
+    "restore": "Restore",
+    "view": "View",
+    "all": "All",
+    "active": "Active",
+    "inactive": "Inactive",
+    "deleted": "Deleted"
   },
   "language": {
     "label": "Language",
@@ -41,7 +53,19 @@
     "profile": "Profile",
     "logout": "Log out",
     "guest": "Guest",
-    "loggedOut": "You have been logged out."
+    "loggedOut": "You have been logged out.",
+    "changePassword": "Change password",
+    "changePasswordDescription": "Enter your current password and choose a new one.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password",
+    "passwordChanged": "Password changed successfully.",
+    "validation": {
+      "currentPassword": "Enter your current password.",
+      "newPassword": "Use at least 8 characters.",
+      "confirmPassword": "Confirm your new password.",
+      "passwordMismatch": "The new passwords do not match."
+    }
   },
   "roles": {
     "owner": "Owner",
@@ -55,7 +79,7 @@
     "password": "Password",
     "passwordPlaceholder": "Enter your password",
     "submit": "Sign in",
-    "notConnected": "Authentication is not connected yet.",
+    "submitting": "Signing in...",
     "validation": {
       "email": "Enter a valid email address.",
       "password": "Enter your password."
@@ -65,8 +89,139 @@
     "title": "Under construction",
     "description": "This page will be built in a future update."
   },
+  "permission": {
+    "title": "No permission",
+    "description": "Your role cannot access this page. Contact the owner if you need access."
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "deleted": "Deleted"
+  },
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next",
+    "summary": "{total} records · page {page} of {lastPage}"
+  },
+  "filters": {
+    "searchPlaceholder": "Search...",
+    "status": "Status",
+    "trashed": "Records",
+    "withTrashed": "All records",
+    "onlyActive": "Active only",
+    "onlyDeleted": "Deleted only",
+    "perPage": "Rows per page"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Manage shop details and the default language.",
+    "shopName": "Shop name (English)",
+    "shopNameMy": "Shop name (Myanmar)",
+    "address": "Address",
+    "phone": "Phone",
+    "defaultLocale": "Default language",
+    "logo": "Logo",
+    "logoDescription": "PNG, JPG, or WEBP up to 2 MB.",
+    "uploadLogo": "Upload logo",
+    "removeLogo": "Remove logo",
+    "removeLogoConfirm": "Remove the current logo?",
+    "saved": "Settings saved.",
+    "logoUploaded": "Logo uploaded.",
+    "logoRemoved": "Logo removed."
+  },
+  "sellers": {
+    "title": "Sellers",
+    "description": "Manage the sellers you buy rubber from.",
+    "new": "New seller",
+    "edit": "Edit seller",
+    "name": "Name",
+    "phone": "Phone",
+    "address": "Address",
+    "note": "Note",
+    "summary": "Summary",
+    "totalBought": "Total purchased",
+    "totalPaid": "Total paid",
+    "outstanding": "Outstanding",
+    "voucherCount": "Vouchers",
+    "deleteConfirm": "Delete this seller? You can restore it later.",
+    "restoreConfirm": "Restore this seller?",
+    "deleted": "Seller deleted.",
+    "restored": "Seller restored."
+  },
+  "buyers": {
+    "title": "Buyers",
+    "description": "Manage the buyers you sell rubber to.",
+    "new": "New buyer",
+    "edit": "Edit buyer",
+    "name": "Name",
+    "companyName": "Company",
+    "phone": "Phone",
+    "address": "Address",
+    "note": "Note",
+    "summary": "Summary",
+    "totalSold": "Total sold",
+    "totalReceived": "Total received",
+    "outstanding": "Outstanding",
+    "voucherCount": "Vouchers",
+    "deleteConfirm": "Delete this buyer? You can restore it later.",
+    "restoreConfirm": "Restore this buyer?",
+    "deleted": "Buyer deleted.",
+    "restored": "Buyer restored."
+  },
+  "rubberTypes": {
+    "title": "Rubber types",
+    "description": "Manage rubber grades and display order.",
+    "new": "New rubber type",
+    "edit": "Edit rubber type",
+    "code": "Code",
+    "nameEn": "Name (English)",
+    "nameMy": "Name (Myanmar)",
+    "sortOrder": "Sort order",
+    "codeNote": "The code cannot be changed after creation.",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "deleteConfirm": "Delete this rubber type? You can restore it later.",
+    "restoreConfirm": "Restore this rubber type?",
+    "deleted": "Rubber type deleted.",
+    "restored": "Rubber type restored.",
+    "statusChanged": "Status updated.",
+    "validation": {
+      "required": "This field is required.",
+      "code": "Use uppercase letters, numbers, hyphens, or underscores.",
+      "maxCode": "Use at most 20 characters.",
+      "maxName": "Use at most 80 characters.",
+      "sortOrder": "Enter a number from 0 to 65535."
+    }
+  },
+  "prices": {
+    "title": "Daily prices",
+    "description": "Set the price per lb for each active rubber type.",
+    "date": "Date",
+    "grid": "Price grid",
+    "history": "History",
+    "rubberType": "Rubber type",
+    "from": "From",
+    "to": "To",
+    "pricePerLb": "Price per lb (Ks)",
+    "note": "Note",
+    "save": "Save prices",
+    "saved": "Prices saved.",
+    "copy": "Copy prices",
+    "copyDescription": "Copy prices from an earlier date to the selected date. Existing prices will be overwritten.",
+    "fromDate": "Source date",
+    "toDate": "Target date",
+    "copied": "{count} price(s) copied.",
+    "noRows": "No active rubber types yet. Add one in Rubber types first.",
+    "priceRequired": "Enter a positive price."
+  },
   "api": {
     "requestFailed": "Request failed. Please try again.",
-    "sessionExpired": "Your session has expired. Please sign in again."
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "forbidden": "You do not have permission to do that.",
+    "notFound": "The record was not found.",
+    "validationFailed": "Please check the entered values.",
+    "rateLimited": "Too many attempts. Please wait a moment and try again.",
+    "serverError": "The server is unavailable. Please try again later.",
+    "networkError": "Cannot reach the server. Check your connection and try again."
   }
 }

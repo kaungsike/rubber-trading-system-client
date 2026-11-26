@@ -15,6 +15,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { localeCookie, locales, type Locale } from "@/i18n/config";
+import { authApi } from "@/lib/auth-api";
+import { authStore } from "@/lib/auth-store";
 
 export function LanguageSwitcher() {
   const locale = useLocale();
@@ -29,6 +31,16 @@ export function LanguageSwitcher() {
 
     // eslint-disable-next-line react-hooks/immutability -- browser cookie API, not React state
     document.cookie = `${localeCookie}=${nextLocale}; path=/; max-age=31536000; samesite=lax`;
+
+    const { token } = authStore.getState();
+
+    if (token) {
+      void authApi.updateLocale(nextLocale).then((response) => {
+        authStore.setUser(response.data);
+      }).catch(() => {
+        // The API interceptor shows the error toast.
+      });
+    }
 
     startTransition(() => {
       router.refresh();

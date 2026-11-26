@@ -3,6 +3,7 @@ import { Inter, Noto_Sans_Myanmar } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 
+import { AuthProvider } from "@/components/providers/auth-provider";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -47,8 +48,10 @@ export default async function RootLayout({
       <body className="min-h-svh">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <QueryProvider>
-            {children}
-            <Toaster position="top-right" richColors closeButton />
+            <AuthProvider>
+              {children}
+              <Toaster position="top-right" richColors closeButton />
+            </AuthProvider>
           </QueryProvider>
         </NextIntlClientProvider>
       </body>
