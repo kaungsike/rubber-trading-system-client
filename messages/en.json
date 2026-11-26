@@ -1,0 +1,72 @@
+{
+  "app": {
+    "name": "Rubber Trading System",
+    "shortName": "RTS",
+    "description": "Rubber trading management system"
+  },
+  "nav": {
+    "menu": "Menu",
+    "dashboard": "Dashboard",
+    "purchases": "Purchases",
+    "stock": "Stock",
+    "sales": "Sales",
+    "sellers": "Sellers",
+    "buyers": "Buyers",
+    "prices": "Prices",
+    "expenses": "Expenses",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "search": "Search",
+    "print": "Print",
+    "close": "Close",
+    "loading": "Loading..."
+  },
+  "language": {
+    "label": "Language",
+    "english": "English",
+    "myanmar": "မြန်မာ"
+  },
+  "sidebar": {
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "openMenu": "Open menu"
+  },
+  "user": {
+    "profile": "Profile",
+    "logout": "Log out",
+    "guest": "Guest",
+    "loggedOut": "You have been logged out."
+  },
+  "roles": {
+    "owner": "Owner",
+    "accountant": "Accountant"
+  },
+  "login": {
+    "title": "Sign in",
+    "description": "Sign in to manage your rubber trading operations.",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "submit": "Sign in",
+    "notConnected": "Authentication is not connected yet.",
+    "validation": {
+      "email": "Enter a valid email address.",
+      "password": "Enter your password."
+    }
+  },
+  "placeholder": {
+    "title": "Under construction",
+    "description": "This page will be built in a future update."
+  },
+  "api": {
+    "requestFailed": "Request failed. Please try again.",
+    "sessionExpired": "Your session has expired. Please sign in again."
+  }
+}
