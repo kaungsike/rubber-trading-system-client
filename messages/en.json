@@ -247,7 +247,8 @@
     "validationFailed": "Please check the entered values.",
     "rateLimited": "Too many attempts. Please wait a moment and try again.",
     "serverError": "The server is unavailable. Please try again later.",
-    "networkError": "Cannot reach the server. Check your connection and try again."
+    "networkError": "Cannot reach the server. Check your connection and try again.",
+    "networkErrorWithUrl": "Cannot reach the server at {url}. Check your connection and try again."
   },
   "purchases": {
     "title": "Purchases",

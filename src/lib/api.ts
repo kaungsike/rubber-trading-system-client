@@ -158,7 +158,7 @@ api.interceptors.response.use(
     const apiMessage = getEnvelopeMessage(payload);
     const fallback = error.response
       ? fallbackMessage(locale, status, getErrorCode(payload))
-      : translate(locale, "api.networkError");
+      : networkErrorMessage(locale, error);
 
     if (status === 401) {
       authStore.logout();
@@ -195,6 +195,44 @@ api.interceptors.response.use(
     );
   },
 );
+
+function requestUrl(error: AxiosError<unknown>): string | undefined {
+  const config = error.config;
+
+  if (!config) {
+    return undefined;
+  }
+
+  const path = config.url ?? "";
+  const base = (config.baseURL ?? baseURL).replace(/\/+$/, "");
+
+  if (/^https?:\/\//i.test(path)) {
+    return path;
+  }
+
+  if (path === "") {
+    return base;
+  }
+
+  return `${base}/${path.replace(/^\/+/, "")}`;
+}
+
+function networkErrorMessage(
+  locale: string,
+  error: AxiosError<unknown>,
+): string {
+  const fallback = translate(locale, "api.networkError");
+
+  if (process.env.NODE_ENV !== "development") {
+    return fallback;
+  }
+
+  const url = requestUrl(error);
+
+  return url
+    ? translate(locale, "api.networkErrorWithUrl").replace("{url}", url)
+    : fallback;
+}
 
 export { api };
 export default api;
