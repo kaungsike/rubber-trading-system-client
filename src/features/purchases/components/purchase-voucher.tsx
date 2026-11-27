@@ -1,18 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import Link from "next/link";
+import { useState, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeft, Download, ExternalLink, Printer } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { VoucherField, voucherLabel, voucherPaperClass } from "@/components/shared/voucher-paper";
+import { VoucherToolbar } from "@/components/shared/voucher-toolbar";
+import { useVoucherPdf } from "@/hooks/use-voucher-pdf";
 import { formatPrintedAt } from "@/lib/date";
 import { formatKyats, formatLb } from "@/lib/format";
 
@@ -38,8 +31,6 @@ export function PurchaseVoucher({
     appLocale === "my" ? "my" : "en",
   );
   const [size, setSize] = useState<VoucherSize>("a4");
-  const [isFetchingPdf, setIsFetchingPdf] = useState(false);
-  const autoDownloaded = useRef(false);
 
   const printedAt = useSyncExternalStore(
     noopSubscribe,
@@ -50,136 +41,41 @@ export function PurchaseVoucher({
   const query = usePurchaseVoucher(id, language);
   const voucher = query.data;
 
-  async function fetchPdf(): Promise<Blob> {
-    const response = await purchasesApi.voucherPdf(id, language, size);
-
-    return response.data;
-  }
-
-  async function downloadPdf() {
-    setIsFetchingPdf(true);
-
-    try {
-      const blob = await fetchPdf();
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement("a");
-      anchor.href = url;
-      anchor.download = `voucher-${voucher?.voucher_no ?? id}-${language}-${size}.pdf`;
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    } finally {
-      setIsFetchingPdf(false);
-    }
-  }
-
-  async function openPdf() {
-    const target = window.open("", "_blank", "noopener,noreferrer");
-    setIsFetchingPdf(true);
-
-    try {
-      const blob = await fetchPdf();
-      const url = URL.createObjectURL(blob);
-
-      if (target) {
-        target.location.href = url;
-      } else {
-        window.open(url, "_blank", "noopener,noreferrer");
-      }
-
-      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    } finally {
-      setIsFetchingPdf(false);
-    }
-  }
-
-  useEffect(() => {
-    if (!autoDownload || autoDownloaded.current || !voucher) {
-      return;
-    }
-
-    autoDownloaded.current = true;
-    void downloadPdf();
-    // The voucher check prevents downloading before the filename is known.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoDownload, voucher]);
+  const { isFetchingPdf, downloadPdf, openPdf } = useVoucherPdf({
+    fetchPdf: () =>
+      purchasesApi.voucherPdf(id, language, size).then((response) => response.data),
+    voucherNo: voucher?.voucher_no,
+    id,
+    language,
+    size,
+    autoDownload,
+  });
 
   const label = (key: string, fallback: string) =>
-    voucher?.labels[key] ?? fallback;
+    voucherLabel(voucher?.labels, key, fallback);
 
   return (
     <div className="space-y-4">
-      <div className="no-print space-y-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <Button type="button" variant="outline" asChild>
-            <Link href={`/purchases/${id}`}>
-              <ArrowLeft aria-hidden="true" />
-              {t("back")}
-            </Link>
-          </Button>
-          <div className="flex flex-wrap gap-2">
-            <Button type="button" variant="outline" onClick={() => window.print()}>
-              <Printer aria-hidden="true" />
-              {t("print")}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              disabled={isFetchingPdf}
-              onClick={() => void openPdf()}
-            >
-              <ExternalLink aria-hidden="true" />
-              {t("openPdf")}
-            </Button>
-            <Button
-              type="button"
-              disabled={isFetchingPdf}
-              onClick={() => void downloadPdf()}
-            >
-              <Download aria-hidden="true" />
-              {t("downloadPdf")}
-            </Button>
-          </div>
-        </div>
-
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="space-y-1">
-            <p className="text-xs text-muted-foreground">{t("language")}</p>
-            <Select
-              value={language}
-              onValueChange={(value) =>
-                setLanguage(value as PurchaseVoucherLanguage)
-              }
-            >
-              <SelectTrigger aria-label={t("language")} className="w-full sm:max-w-xs">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="en">English</SelectItem>
-                <SelectItem value="my">မြန်မာ</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-1">
-            <p className="text-xs text-muted-foreground">{t("paperSize")}</p>
-            <Select
-              value={size}
-              onValueChange={(value) => setSize(value as VoucherSize)}
-            >
-              <SelectTrigger aria-label={t("paperSize")} className="w-full sm:max-w-xs">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="a4">{t("sizeA4")}</SelectItem>
-                <SelectItem value="receipt">{t("sizeReceipt")}</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-
-        <p className="text-xs text-muted-foreground">{t("printHint")}</p>
-      </div>
+      <VoucherToolbar
+        backHref={`/purchases/${id}`}
+        backLabel={t("back")}
+        isFetchingPdf={isFetchingPdf}
+        onDownload={() => void downloadPdf()}
+        onOpen={() => void openPdf()}
+        onPrint={() => window.print()}
+        language={language}
+        onLanguageChange={setLanguage}
+        size={size}
+        onSizeChange={setSize}
+        languageLabel={t("language")}
+        paperSizeLabel={t("paperSize")}
+        a4Label={t("sizeA4")}
+        receiptLabel={t("sizeReceipt")}
+        printLabel={t("print")}
+        openPdfLabel={t("openPdf")}
+        downloadPdfLabel={t("downloadPdf")}
+        printHint={t("printHint")}
+      />
 
       {query.isPending ? (
         <p className="text-sm text-muted-foreground" role="status">
@@ -189,11 +85,7 @@ export function PurchaseVoucher({
 
       {voucher ? (
         <div className="flex justify-center">
-          <article
-            className={`voucher-sheet print-area w-full rounded-md border bg-white p-6 text-sm text-black shadow-sm ${
-              size === "receipt" ? "max-w-[80mm] p-3 text-xs" : "max-w-4xl"
-            }`}
-          >
+          <article className={voucherPaperClass(size)}>
             <header className="flex items-start justify-between gap-4 border-b border-dashed pb-4">
               <div className="flex items-center gap-3">
                 {voucher.shop.logo_url ? (
@@ -390,15 +282,4 @@ export function PurchaseVoucher({
 
 function noopSubscribe() {
   return () => {};
-}
-
-function VoucherField({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt className="text-[10px] uppercase tracking-wide text-black/60">
-        {label}
-      </dt>
-      <dd className="text-sm font-medium">{value}</dd>
-    </div>
-  );
 }

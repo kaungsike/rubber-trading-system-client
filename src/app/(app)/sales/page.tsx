@@ -1,5 +1,5 @@
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { SaleList } from "@/features/sales/components/sale-list";
 
 export default function SalesPage() {
-  return <PlaceholderPage titleKey="sales" />;
+  return <SaleList />;
 }

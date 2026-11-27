@@ -1,4 +1,6 @@
-import { ApiError } from "@/lib/api";
+import { apiErrorCode, apiFieldErrors } from "@/lib/form-errors";
+
+export { apiErrorCode };
 
 const FIELD_MAP: Record<string, string> = {
   seller_id: "sellerId",
@@ -20,18 +22,6 @@ const FIELD_MAP: Record<string, string> = {
   category: "category",
 };
 
-function firstMessage(value: unknown): string | undefined {
-  if (typeof value === "string") {
-    return value;
-  }
-
-  if (Array.isArray(value)) {
-    return firstMessage(value[0]);
-  }
-
-  return undefined;
-}
-
 function mapField(key: string): string {
   const mapped = FIELD_MAP[key];
 
@@ -48,49 +38,12 @@ function mapField(key: string): string {
     .replace(/^items\.(\d+)\.price per lb$/, "items.$1.pricePerLb");
 }
 
-/** Return the API's `error_code` so callers can branch without parsing text. */
-export function apiErrorCode(error: unknown): string | undefined {
-  if (!(error instanceof ApiError)) {
-    return undefined;
-  }
-
-  const errors = error.errors;
-
-  if (errors && typeof errors === "object" && !Array.isArray(errors)) {
-    const code = (errors as Record<string, unknown>).error_code;
-
-    if (typeof code === "string") {
-      return code;
-    }
-  }
-
-  return undefined;
-}
-
 /** Map API 422 field errors onto react-hook-form fields. */
 export function applyPurchaseApiErrors(
   error: unknown,
   setError: (name: string, message: string) => void,
 ): void {
-  if (!(error instanceof ApiError) || error.status !== 422) {
-    return;
-  }
-
-  const errors = error.errors;
-
-  if (!errors || typeof errors !== "object" || Array.isArray(errors)) {
-    return;
-  }
-
-  Object.entries(errors as Record<string, unknown>).forEach(([key, value]) => {
-    if (key === "error_code") {
-      return;
-    }
-
-    const message = firstMessage(value);
-
-    if (message) {
-      setError(mapField(key), message);
-    }
+  Object.entries(apiFieldErrors(error)).forEach(([key, message]) => {
+    setError(mapField(key), message);
   });
 }
