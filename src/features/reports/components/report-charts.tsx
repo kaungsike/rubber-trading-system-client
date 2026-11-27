@@ -4,6 +4,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
   LabelList,
   Legend,
   Line,
@@ -20,6 +21,7 @@ import { formatKyats } from "@/lib/format";
 import type {
   ExpenseCategoryChartPoint,
   ProfitChartPoint,
+  RubberTypeChartPoint,
 } from "../chart-data";
 
 const AXIS_TICK = { fontSize: 10 } as const;
@@ -189,6 +191,67 @@ export function ExpenseCategoryChart({
             (point) =>
               `${point.label}: ${formatKyats(point.amount)} (${point.count})`,
           )
+          .join(". ")}
+      </figcaption>
+    </figure>
+  );
+}
+
+export function RubberTypeProfitChart({
+  points,
+  labels,
+}: {
+  points: RubberTypeChartPoint[];
+  labels: ChartLabels;
+}) {
+  return (
+    <figure
+      className="w-full"
+      aria-label={`${labels.grossProfit} (${labels.ks})`}
+    >
+      <div style={{ height: Math.max(CHART_HEIGHT, points.length * 56) }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart
+            data={points}
+            layout="vertical"
+            margin={{ top: 8, right: 64, bottom: 4, left: 8 }}
+          >
+            <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+            <XAxis
+              type="number"
+              tick={AXIS_TICK}
+              tickFormatter={compactKyats}
+            />
+            <YAxis
+              type="category"
+              dataKey="label"
+              width={92}
+              tick={AXIS_TICK}
+            />
+            <Tooltip formatter={(value) => formatKyats(Number(value))} />
+            <ReferenceLine x={0} stroke="var(--border)" />
+            <Bar dataKey="grossProfit" name={labels.grossProfit} radius={[0, 2, 2, 0]}>
+              {points.map((point) => (
+                <Cell
+                  key={point.id}
+                  fill={
+                    point.grossProfit < 0 ? "var(--destructive)" : "var(--chart-1)"
+                  }
+                />
+              ))}
+              <LabelList
+                dataKey="grossProfit"
+                position="right"
+                formatter={(value: unknown) => compactKyats(Number(value))}
+                style={{ fontSize: 10 }}
+              />
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+      <figcaption className="sr-only">
+        {points
+          .map((point) => `${point.label}: ${formatKyats(point.grossProfit)}`)
           .join(". ")}
       </figcaption>
     </figure>

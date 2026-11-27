@@ -20,9 +20,12 @@ import type {
 } from "../types";
 import { BalancesTab } from "./balances-tab";
 import { ExpensesTab } from "./expenses-tab";
+import { LossMakingTab } from "./loss-making-tab";
 import { PurchasesTab } from "./purchases-tab";
 import { ReportPeriodBar } from "./report-period-bar";
+import { RubberTypesTab } from "./rubber-types-tab";
 import { SalesTab } from "./sales-tab";
+import { StaffTab } from "./staff-tab";
 import { StockTab } from "./stock-tab";
 import { SummaryTab } from "./summary-tab";
 
@@ -35,6 +38,9 @@ const TAB_PARAM: Record<string, ReportTabKey> = {
   stock: "stock",
   balances: "balances",
   expenses: "expenses",
+  rubberTypes: "rubberTypes",
+  staff: "staff",
+  lossMaking: "lossMaking",
 };
 
 const TAB_SLUG: Record<ReportTabKey, string> = {
@@ -44,9 +50,12 @@ const TAB_SLUG: Record<ReportTabKey, string> = {
   stock: "stock",
   balances: "balances",
   expenses: "expenses",
+  rubberTypes: "rubberTypes",
+  staff: "staff",
+  lossMaking: "lossMaking",
 };
 
-const TABS: ReportTabKey[] = [
+const BASE_TABS: ReportTabKey[] = [
   "profit",
   "sales",
   "purchases",
@@ -54,6 +63,10 @@ const TABS: ReportTabKey[] = [
   "balances",
   "expenses",
 ];
+
+const RUBBER_TYPE_TAB: ReportTabKey = "rubberTypes";
+const STAFF_TAB: ReportTabKey = "staff";
+const LOSS_MAKING_TAB: ReportTabKey = "lossMaking";
 
 export function ReportsScreen() {
   const t = useTranslations("reports");
@@ -122,6 +135,13 @@ export function ReportsScreen() {
     [from, period, to],
   );
 
+  const tabs: ReportTabKey[] = [
+    ...BASE_TABS,
+    RUBBER_TYPE_TAB,
+    STAFF_TAB,
+    LOSS_MAKING_TAB,
+  ];
+
   const periodParams: ReportParams = useMemo(
     () =>
       period === "custom"
@@ -166,7 +186,7 @@ export function ReportsScreen() {
         }
       >
         <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1">
-          {TABS.map((value) => (
+          {tabs.map((value) => (
             <TabsTrigger key={value} value={value} className="text-xs sm:text-sm">
               {t(`tabs.${value}`)}
             </TabsTrigger>
@@ -205,6 +225,22 @@ export function ReportsScreen() {
 
         <TabsContent value="expenses" className="pt-4">
           <ExpensesTab periodParams={periodParams} csvLang={csvLang} />
+        </TabsContent>
+
+        <TabsContent value="rubberTypes" className="pt-4">
+          <RubberTypesTab
+            periodParams={periodParams}
+            csvLang={csvLang}
+            locale={reportLocale}
+          />
+        </TabsContent>
+
+        <TabsContent value="staff" className="pt-4">
+          <StaffTab periodParams={periodParams} csvLang={csvLang} />
+        </TabsContent>
+
+        <TabsContent value="lossMaking" className="pt-4">
+          <LossMakingTab periodParams={periodParams} csvLang={csvLang} />
         </TabsContent>
       </Tabs>
     </div>

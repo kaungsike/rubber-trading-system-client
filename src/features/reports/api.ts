@@ -6,11 +6,14 @@ import type {
   BalancesReport,
   DashboardReport,
   ExpensesReport,
+  LossMakingSalesReport,
   ProfitReport,
   PurchasesReport,
   ReportParams,
+  RubberTypeReport,
   SalesReport,
   StockReport,
+  UserReport,
 } from "./types";
 
 type QueryValue = string | number | boolean | undefined;
@@ -49,6 +52,9 @@ export type CsvReportKey =
   | "stock"
   | "balances"
   | "expenses"
+  | "rubberTypes"
+  | "staff"
+  | "lossMaking"
   | "dashboard";
 
 export const REPORT_PATHS: Record<CsvReportKey, string> = {
@@ -58,6 +64,9 @@ export const REPORT_PATHS: Record<CsvReportKey, string> = {
   stock: "/reports/stock",
   balances: "/reports/balances",
   expenses: "/reports/expenses",
+  rubberTypes: "/reports/by-rubber-type",
+  staff: "/reports/by-user",
+  lossMaking: "/reports/loss-making-sales",
   dashboard: "/reports/dashboard",
 };
 
@@ -89,6 +98,16 @@ export const reportsApi = {
     api.get<BalancesReport>(`${REPORT_PATHS.balances}${reportQuery(params)}`),
   expenses: (params: ReportParams) =>
     api.get<ExpensesReport>(`${REPORT_PATHS.expenses}${reportQuery(params)}`),
+  rubberTypes: (params: ReportParams) =>
+    api.get<RubberTypeReport>(
+      `${REPORT_PATHS.rubberTypes}${reportQuery(params)}`,
+    ),
+  staff: (params: ReportParams) =>
+    api.get<UserReport>(`${REPORT_PATHS.staff}${reportQuery(params)}`),
+  lossMaking: (params: ReportParams) =>
+    api.get<LossMakingSalesReport>(
+      `${REPORT_PATHS.lossMaking}${reportQuery(params)}`,
+    ),
   dashboard: () =>
     api.get<DashboardReport>(`${REPORT_PATHS.dashboard}`),
   downloadCsv: async (

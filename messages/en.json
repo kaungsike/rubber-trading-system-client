@@ -693,7 +693,10 @@
       "purchases": "Purchases",
       "stock": "Stock",
       "balances": "Sellers and buyers",
-      "expenses": "Expenses"
+      "expenses": "Expenses",
+      "rubberTypes": "Rubber types",
+      "staff": "Staff",
+      "lossMaking": "Loss-making sales"
     },
     "groupings": {
       "day": "Day",
@@ -808,6 +811,43 @@
       "labor": "Labor",
       "loading": "Loading",
       "other": "Other"
+    },
+    "rubberTypes": {
+      "title": "Profit per rubber type",
+      "rubberType": "Rubber type",
+      "bought": "Bought (lb)",
+      "sold": "Sold (lb)",
+      "weightOut": "Weight out (lb)",
+      "shrinkage": "Shrinkage (lb)",
+      "averageBuyPrice": "Avg buy price / lb",
+      "averageSellPrice": "Avg sell price / lb",
+      "revenue": "Revenue",
+      "cogs": "COGS",
+      "grossProfit": "Gross profit",
+      "chartTitle": "Gross profit per rubber type"
+    },
+    "staff": {
+      "title": "Activity per staff member",
+      "note": "Purchases, sales, payments, and expenses recorded by each user in the period.",
+      "user": "User",
+      "roleOwner": "Owner",
+      "roleAccountant": "Accountant",
+      "purchases": "Purchases",
+      "sales": "Sales",
+      "payments": "Payments",
+      "expenses": "Expenses"
+    },
+    "lossMaking": {
+      "title": "Loss-making sales",
+      "note": "Sales whose net profit after linked costs is negative.",
+      "voucher": "Voucher",
+      "date": "Date",
+      "buyer": "Buyer",
+      "revenue": "Revenue",
+      "cogs": "COGS",
+      "linkedCosts": "Linked costs",
+      "netProfit": "Net profit",
+      "empty": "No loss-making sales in this period."
     }
   }
 }

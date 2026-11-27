@@ -4,6 +4,7 @@ import type {
   ProfitSeriesRow,
   ReportGroupBy,
   ReportRubberType,
+  RubberTypeReportRow,
 } from "./types";
 
 export type ProfitChartPoint = {
@@ -126,4 +127,33 @@ export function rubberTypeName(
       : type.name_en || type.name_my || type.code;
 
   return name ?? `#${item.rubber_type_id}`;
+}
+
+export type RubberTypeChartPoint = {
+  id: number;
+  label: string;
+  grossProfit: number;
+};
+
+export function mapRubberTypeChart(
+  rows: readonly RubberTypeReportRow[],
+  locale: "en" | "my" = "en",
+): RubberTypeChartPoint[] {
+  return rows.map((row) => ({
+    id: row.rubber_type_id,
+    label: rubberTypeName(
+      {
+        rubber_type: row.rubber_type,
+        rubber_type_id: row.rubber_type_id,
+      },
+      locale,
+    ),
+    grossProfit: row.gross_profit,
+  }));
+}
+
+export function hasRubberTypeChartData(
+  points: readonly RubberTypeChartPoint[],
+): boolean {
+  return points.some((point) => point.grossProfit !== 0);
 }

@@ -21,7 +21,10 @@ export type ReportTabKey =
   | "purchases"
   | "stock"
   | "balances"
-  | "expenses";
+  | "expenses"
+  | "rubberTypes"
+  | "staff"
+  | "lossMaking";
 
 export type ReportLanguage = "en" | "my";
 
@@ -240,6 +243,67 @@ export type ExpensesReport = {
     amount: number;
   };
   link_breakdown: ExpenseLinkBreakdownRow[];
+};
+
+export type RubberTypeReportRow = {
+  rubber_type_id: number;
+  rubber_type: ReportRubberType | null;
+  bought_lb: string;
+  sold_lb: string;
+  weight_out_lb: string;
+  shrinkage_lb: string;
+  shrinkage_value: number;
+  average_buy_price_per_lb: string;
+  average_sell_price_per_lb: string;
+  revenue: number;
+  cogs: number;
+  gross_profit: number;
+};
+
+export type RubberTypeReport = {
+  period: ReportPeriod;
+  items: RubberTypeReportRow[];
+};
+
+export type UserMetric = {
+  count: number;
+  value: number;
+};
+
+export type UserReportRow = {
+  user_id: number;
+  user: {
+    id: number;
+    name: string;
+    role: "owner" | "accountant";
+  } | null;
+  purchases: UserMetric;
+  sales: UserMetric;
+  payments: UserMetric;
+  expenses: UserMetric;
+};
+
+export type UserReport = {
+  period: ReportPeriod;
+  items: UserReportRow[];
+};
+
+export type LossMakingSaleRow = {
+  id: number;
+  voucher_no: string;
+  sale_date: string;
+  buyer: string | null;
+  revenue: number;
+  cogs: number;
+  linked_costs_total: number;
+  gross_profit: number;
+  net_profit: number;
+};
+
+export type LossMakingSalesReport = {
+  period: ReportPeriod;
+  items: LossMakingSaleRow[];
+  count: number;
 };
 
 export type DashboardRecentPurchase = {

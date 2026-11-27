@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { format, parseISO } from "date-fns";
 
 import { expect, test, type APIRequestContext } from "@playwright/test";
 
@@ -69,6 +70,10 @@ function formatKyats(value: number): string {
 
 function formatLb(value: string): string {
   return `${Number(value).toFixed(2)} lb`;
+}
+
+function formatDate(value: string): string {
+  return format(parseISO(value), "dd MMM yyyy");
 }
 
 test.describe("reports and dashboard with real API", () => {
@@ -202,7 +207,7 @@ test.describe("reports and dashboard with real API", () => {
     ).toBeVisible();
     await expect(page.getByRole("tab", { name: "Profit" })).toBeVisible();
 
-    await page.getByRole("tab", { name: "Sales" }).click();
+    await page.getByRole("tab", { name: "Sales", exact: true }).click();
     await expect(page.getByRole("link", { name: sale.voucher_no })).toBeVisible();
 
     await page.getByRole("tab", { name: "Expenses" }).click();
@@ -317,7 +322,7 @@ test.describe("reports and dashboard with real API", () => {
     const errors = collectBrowserErrors(page);
 
     await page.goto("/reports?period=today&tab=sales");
-    await expect(page.getByRole("tab", { name: "Sales" })).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Sales", exact: true })).toBeVisible();
     await expect(page.getByText("Recent sale details")).toBeVisible();
 
     await page.goto("/expenses");
@@ -337,9 +342,24 @@ test.describe("reports and dashboard with real API", () => {
 
   test("the expenses list and dialog are usable", async ({ context, page }) => {
     await signIn(context, page, owner);
-    await page.goto("/expenses");
 
     const note = `E2E general expense ${fixture.suffix}`;
+    const expenseDate = yangonDate();
+    await api.post(`${API_URL}/expenses`, {
+      headers: {
+        Authorization: `Bearer ${owner.token}`,
+        "Accept-Language": "en",
+      },
+      data: {
+        expense_date: expenseDate,
+        category: "other",
+        amount: 1000,
+        note,
+      },
+    });
+
+    await page.goto("/expenses");
+
     await page.getByRole("textbox", { name: "Search note..." }).fill(note);
     await expect(page.getByText(note, { exact: true }).first()).toBeVisible();
     await expect(page.getByText("1,000 Ks", { exact: true }).first()).toBeVisible();
@@ -380,5 +400,104 @@ test.describe("reports and dashboard with real API", () => {
     expect(duplicate.status()).toBe(422);
     const body = (await duplicate.json()) as { errors?: { amount?: string[] } };
     expect(body.errors?.amount?.join(" ")).toMatch(/duplicate|already/i);
+  });
+
+  test("rubber types tab shows profit per rubber type for the worked example", async ({
+    context,
+    page,
+  }) => {
+    await signIn(context, page, owner);
+    const errors = collectBrowserErrors(page);
+    await page.goto(`/reports?period=today&tab=rubberTypes`);
+    await page.getByRole("tab", { name: "Rubber types" }).click();
+
+    const table = page.getByRole("table").filter({ hasText: fixture.rubberType.name_en });
+    const row = table.getByRole("row").filter({ hasText: fixture.rubberType.name_en }).first();
+    await expect(row).toHaveCount(1);
+
+    const cells = row.locator("td");
+    await expect(cells.nth(1)).toHaveText("5.00 lb");   // bought
+    await expect(cells.nth(2)).toHaveText("4.50 lb");   // sold
+    await expect(cells.nth(3)).toHaveText("5.00 lb");   // weight out
+    await expect(cells.nth(4)).toHaveText("0.50 lb");   // shrinkage
+    await expect(cells.nth(5)).toHaveText("4,500 Ks");  // avg buy price / lb
+    await expect(cells.nth(6)).toHaveText("5,000 Ks");  // avg sell price / lb
+    await expect(cells.nth(7)).toHaveText("22,500 Ks"); // revenue
+    await expect(cells.nth(8)).toHaveText("22,500 Ks"); // COGS
+    await expect(cells.nth(9)).toHaveText("0 Ks");      // gross profit
+
+    await expect(page.getByText("Gross profit per rubber type")).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("loss-making sales tab lists the worked-example sale with negative net profit", async ({
+    context,
+    page,
+  }) => {
+    await signIn(context, page, owner);
+    const errors = collectBrowserErrors(page);
+    await page.goto(`/reports?period=today&tab=lossMaking`);
+    await page.getByRole("tab", { name: "Loss-making sales" }).click();
+
+    const buyer = fixture.buyer.company_name ?? fixture.buyer.name;
+    const table = page.getByRole("table").filter({ hasText: sale.voucher_no });
+    const row = table.getByRole("row").filter({ hasText: sale.voucher_no }).first();
+    await expect(row).toHaveCount(1);
+
+    const cells = row.locator("td");
+    await expect(cells.nth(0)).toHaveText(sale.voucher_no);
+    await expect(cells.nth(1)).toHaveText(formatDate(sale.sale_date));
+    await expect(cells.nth(2)).toHaveText(buyer);
+    await expect(cells.nth(3)).toHaveText("22,500 Ks");   // revenue
+    await expect(cells.nth(4)).toHaveText("22,500 Ks");   // COGS
+    await expect(cells.nth(5)).toHaveText("2,000 Ks");    // linked transport cost
+    await expect(cells.nth(6)).toHaveText("-2,000 Ks");   // net profit, shown in red
+
+    await expect(page.getByText("No loss-making sales in this period.")).not.toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("staff tab shows each user's purchases, sales, payments and expenses", async ({
+    context,
+    page,
+  }) => {
+    await signIn(context, page, owner);
+    const errors = collectBrowserErrors(page);
+
+    const staff = await apiCall<{
+      items: Array<{
+        user_id: number;
+        user: { id: number; name: string; role: string } | null;
+        purchases: { count: number; value: number };
+        sales: { count: number; value: number };
+        payments: { count: number; value: number };
+        expenses: { count: number; value: number };
+      }>;
+    }>(api, owner, "GET", "/reports/by-user?period=today");
+    const expected = staff.items.find((item) => item.user?.id === owner.user.id);
+    expect(expected).toBeDefined();
+
+    await page.goto(`/reports?period=today&tab=staff`);
+    await page.getByRole("tab", { name: "Staff" }).click();
+
+    const userName = expected!.user!.name;
+    const table = page.getByRole("table").filter({ hasText: userName });
+    const row = table.getByRole("row").filter({ hasText: userName }).first();
+    await expect(row).toHaveCount(1);
+    await expect(
+      row.locator("td").nth(0).locator("span.text-xs"),
+    ).toHaveText(expected!.user!.role === "owner" ? "Owner" : "Accountant");
+
+    const cells = row.locator("td");
+    await expect(cells.nth(1)).toContainText(String(expected!.purchases.count));
+    await expect(cells.nth(1)).toContainText(formatKyats(expected!.purchases.value));
+    await expect(cells.nth(2)).toContainText(String(expected!.sales.count));
+    await expect(cells.nth(2)).toContainText(formatKyats(expected!.sales.value));
+    await expect(cells.nth(3)).toContainText(String(expected!.payments.count));
+    await expect(cells.nth(3)).toContainText(formatKyats(expected!.payments.value));
+    await expect(cells.nth(4)).toContainText(String(expected!.expenses.count));
+    await expect(cells.nth(4)).toContainText(formatKyats(expected!.expenses.value));
+
+    expect(errors).toEqual([]);
   });
 });

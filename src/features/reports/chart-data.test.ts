@@ -2,12 +2,18 @@ import { describe, expect, it } from "vitest";
 
 import {
   hasProfitChartData,
+  hasRubberTypeChartData,
   mapExpenseCategoryChart,
   mapProfitSeries,
+  mapRubberTypeChart,
   rubberTypeName,
   type RubberTypeNameSource,
 } from "./chart-data";
-import type { ExpenseCategoryRow, ProfitSeriesRow } from "./types";
+import type {
+  ExpenseCategoryRow,
+  ProfitSeriesRow,
+  RubberTypeReportRow,
+} from "./types";
 
 function seriesRow(overrides: Partial<ProfitSeriesRow> = {}): ProfitSeriesRow {
   return {
@@ -150,5 +156,74 @@ describe("rubberTypeName", () => {
     expect(
       rubberTypeName({ rubber_type: null, rubber_type_id: 42 }, "en"),
     ).toBe("#42");
+  });
+});
+
+describe("mapRubberTypeChart", () => {
+  function row(overrides: Partial<RubberTypeReportRow> = {}): RubberTypeReportRow {
+    return {
+      rubber_type_id: 1,
+      rubber_type: {
+        id: 1,
+        code: "RSS1",
+        name_en: "RSS 1",
+        name_my: "အာရ်အက်စ်အက်စ် ၁",
+      },
+      bought_lb: "5.00",
+      sold_lb: "4.50",
+      weight_out_lb: "5.00",
+      shrinkage_lb: "0.50",
+      shrinkage_value: 2250,
+      average_buy_price_per_lb: "4500",
+      average_sell_price_per_lb: "5000",
+      revenue: 22500,
+      cogs: 22500,
+      gross_profit: 0,
+      ...overrides,
+    };
+  }
+
+  it("maps rows to chart points with localized labels and gross profit", () => {
+    const points = mapRubberTypeChart(
+      [row({ rubber_type_id: 3, gross_profit: -2000 })],
+      "en",
+    );
+
+    expect(points).toEqual([
+      { id: 3, label: "RSS 1", grossProfit: -2000 },
+    ]);
+  });
+
+  it("uses the Myanmar label in Myanmar", () => {
+    const [point] = mapRubberTypeChart([row()], "my");
+
+    expect(point.label).toBe("အာရ်အက်စ်အက်စ် ၁");
+  });
+
+  it("falls back to the id when the type is missing", () => {
+    const [point] = mapRubberTypeChart(
+      [row({ rubber_type: null, rubber_type_id: 42 })],
+      "en",
+    );
+
+    expect(point.label).toBe("#42");
+  });
+});
+
+describe("hasRubberTypeChartData", () => {
+  it("is false for an empty list or all zero gross profit", () => {
+    expect(hasRubberTypeChartData([])).toBe(false);
+    expect(
+      hasRubberTypeChartData([{ id: 1, label: "RSS 1", grossProfit: 0 }]),
+    ).toBe(false);
+  });
+
+  it("is true when any type has a non-zero gross profit", () => {
+    expect(
+      hasRubberTypeChartData([
+        { id: 1, label: "RSS 1", grossProfit: 0 },
+        { id: 2, label: "RSS 3", grossProfit: -2000 },
+      ]),
+    ).toBe(true);
   });
 });
