@@ -21,7 +21,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <TooltipProvider>
       <div className="flex min-h-svh bg-background">
-        <aside className="sticky top-0 hidden h-svh shrink-0 lg:block">
+        <aside
+          data-app-chrome
+          className="sticky top-0 hidden h-svh shrink-0 lg:block"
+        >
           <AppSidebar />
         </aside>
 

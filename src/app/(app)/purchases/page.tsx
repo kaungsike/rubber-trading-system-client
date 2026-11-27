@@ -1,5 +1,5 @@
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { PurchaseList } from "@/features/purchases/components/purchase-list";
 
 export default function PurchasesPage() {
-  return <PlaceholderPage titleKey="purchases" />;
+  return <PurchaseList />;
 }

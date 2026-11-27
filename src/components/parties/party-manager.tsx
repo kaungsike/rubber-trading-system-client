@@ -1,10 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import {
   BarChart3,
+  Eye,
   Pencil,
   Plus,
   RotateCcw,
@@ -47,6 +49,7 @@ const PER_PAGE_OPTIONS = [10, 20, 50, 100];
 export function PartyManager({ kind }: { kind: PartyKind }) {
   const t = useTranslations(kind);
   const tCommon = useTranslations("common");
+  const tSellers = useTranslations("sellers");
   const tFilters = useTranslations("filters");
   const tStatus = useTranslations("status");
   const queryClient = useQueryClient();
@@ -189,6 +192,17 @@ export function PartyManager({ kind }: { kind: PartyKind }) {
         <div className="flex justify-end gap-1">
           {!row.deleted_at ? (
             <>
+              {kind === "sellers" ? (
+                <Button type="button" variant="ghost" size="icon-sm" asChild>
+                  <Link
+                    href={`/sellers/${row.id}`}
+                    title={tSellers("viewDetails")}
+                    aria-label={tSellers("viewDetails")}
+                  >
+                    <Eye aria-hidden="true" />
+                  </Link>
+                </Button>
+              ) : null}
               <Button
                 type="button"
                 variant="ghost"

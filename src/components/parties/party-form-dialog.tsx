@@ -36,12 +36,14 @@ type PartyFormDialogProps = {
   kind: PartyKind;
   party: Party | null;
   onClose: () => void;
+  onCreated?: (party: Party) => void;
 };
 
 export function PartyFormDialog({
   kind,
   party,
   onClose,
+  onCreated,
 }: PartyFormDialogProps) {
   const t = useTranslations(kind);
   const tCommon = useTranslations("common");
@@ -105,7 +107,10 @@ export function PartyFormDialog({
           payload,
         );
       } else {
-        await (kind === "sellers" ? sellerApi : buyerApi).create(payload);
+        const created = await (kind === "sellers" ? sellerApi : buyerApi).create(
+          payload,
+        );
+        onCreated?.(created.data);
       }
 
       await queryClient.invalidateQueries({ queryKey: [kind] });

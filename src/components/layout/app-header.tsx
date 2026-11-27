@@ -28,7 +28,10 @@ export function AppHeader({ onOpenMobileMenu }: AppHeaderProps) {
   const title = currentItem ? tNav(currentItem.key) : tApp("name");
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur sm:gap-3 sm:px-6">
+    <header
+      data-app-chrome
+      className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur sm:gap-3 sm:px-6"
+    >
       <Button
         type="button"
         variant="ghost"

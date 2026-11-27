@@ -102,3 +102,30 @@
     font-family: var(--font-sans);
   }
 }
+
+.voucher-sheet {
+  font-family: var(--font-noto-sans-myanmar), var(--font-sans);
+}
+
+@media print {
+  [data-app-chrome],
+  .no-print,
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  .print-area {
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+  }
+}
