@@ -7,6 +7,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
@@ -25,6 +26,7 @@ type DataTableProps<T> = {
   rowKey: (row: T) => string | number;
   isLoading?: boolean;
   emptyText?: string;
+  footer?: ReactNode;
 };
 
 export function DataTable<T>({
@@ -33,6 +35,7 @@ export function DataTable<T>({
   rowKey,
   isLoading = false,
   emptyText,
+  footer,
 }: DataTableProps<T>) {
   const t = useTranslations("common");
 
@@ -80,6 +83,7 @@ export function DataTable<T>({
             ))
           )}
         </TableBody>
+        {footer ? <TableFooter>{footer}</TableFooter> : null}
       </Table>
     </div>
   );

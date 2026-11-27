@@ -1,5 +1,11 @@
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { Suspense } from "react";
+
+import { ReportsScreen } from "@/features/reports/components/reports-screen";
 
 export default function ReportsPage() {
-  return <PlaceholderPage titleKey="reports" />;
+  return (
+    <Suspense>
+      <ReportsScreen />
+    </Suspense>
+  );
 }

@@ -152,12 +152,14 @@ test("buyer statement, dashboard, and mobile layouts render", async ({
     page.getByRole("main").getByText("Recent sales", { exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByText(
-      "The API does not provide a dashboard summary endpoint. Recent activity is shown below.",
-    ),
+    page.getByRole("main").getByText("Today's activity, balances, and recent vouchers."),
   ).toBeVisible();
-  await expect(page.getByText(fixture.purchase.voucher_no).first()).toBeVisible();
-  await expect(page.getByText(sale.voucher_no).first()).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: fixture.purchase.voucher_no, exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: sale.voucher_no, exact: true }),
+  ).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/sales");

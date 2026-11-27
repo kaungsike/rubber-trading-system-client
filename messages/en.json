@@ -49,7 +49,8 @@
     "unsaved": "Unsaved changes",
     "rowsPerPage": "Rows per page",
     "next": "Next",
-    "remove": "Remove"
+    "remove": "Remove",
+    "retry": "Try again"
   },
   "language": {
     "label": "Language",
@@ -415,7 +416,48 @@
       "labor": "Labor",
       "loading": "Loading",
       "other": "Other"
-    }
+    },
+    "pageTitle": "Expenses",
+    "description": "Record general expenses or costs linked to a purchase or sale.",
+    "new": "New expense",
+    "newTitle": "New expense",
+    "editTitle": "Edit expense",
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "created": "Expense recorded.",
+    "updated": "Expense updated.",
+    "restored": "Expense restored.",
+    "empty": "No expenses found.",
+    "searchNote": "Search note...",
+    "linkFilter": "Link",
+    "general": "General",
+    "linked": "Linked",
+    "purchase": "Purchase",
+    "sale": "Sale",
+    "createdBy": "Created by",
+    "showDeleted": "Show deleted",
+    "activeOnly": "Active only",
+    "deletedOnly": "Deleted only",
+    "sortBy": "Sort by",
+    "createdAt": "Created at",
+    "updatedAt": "Updated at",
+    "sortAscending": "Ascending",
+    "sortDescending": "Descending",
+    "pageTotal": "Page total: {amount}",
+    "pageTotalLabel": "Page total",
+    "pageTotalHint": "This total covers the rows on the current page only.",
+    "deleteTitle": "Delete expense",
+    "restoreTitle": "Restore expense",
+    "restoreConfirm": "Restore this expense of {amount}?",
+    "linkVoucher": "Linked voucher (optional)",
+    "linkPlaceholder": "Select a purchase or sale",
+    "linkSearch": "Search voucher number...",
+    "linkEmpty": "No matching vouchers.",
+    "linkHint": "Leave empty for a general expense.",
+    "clearLink": "Clear link",
+    "linkedTo": "Linked to",
+    "allRecords": "All (including deleted)"
   },
   "voucher": {
     "title": "Purchase Voucher",
@@ -490,14 +532,37 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "description": "A quick view of recent activity.",
+    "description": "Today's activity, balances, and recent vouchers.",
     "unavailable": "This summary is not available.",
     "noEndpoint": "The API does not provide a dashboard summary endpoint. Recent activity is shown below.",
     "stockTitle": "Stock summary",
     "recentPurchases": "Recent purchases",
     "recentSales": "Recent sales",
     "viewPurchases": "View purchases",
-    "viewSales": "View sales"
+    "viewSales": "View sales",
+    "asOf": "Figures as of {date}",
+    "quickActions": {
+      "newPurchase": "New purchase",
+      "newSale": "New sale",
+      "prices": "Today's prices",
+      "newExpense": "New expense"
+    },
+    "pricesMissingTitle": "Today's prices are not set",
+    "pricesMissingDescription": "Set today's rubber prices so new purchases and sales use current prices.",
+    "setPrices": "Set prices",
+    "cards": {
+      "todayPurchases": "Today's purchases",
+      "todaySales": "Today's sales",
+      "todayNetProfit": "Today's net profit",
+      "monthRevenue": "This month's revenue",
+      "monthNetProfit": "This month's net profit",
+      "stock": "Current stock",
+      "unpaidToSellers": "Unpaid to sellers",
+      "unreceivedFromBuyers": "Unreceived from buyers",
+      "count": "{count, plural, one {# voucher} other {# vouchers}}"
+    },
+    "seller": "Seller",
+    "buyer": "Buyer"
   },
   "sales": {
     "title": "Sales",
@@ -599,6 +664,150 @@
       "saleHasPayments": "This sale already has payments.",
       "forbidden": "You do not have permission to perform this action.",
       "restoreFailed": "The sale could not be restored. Check available stock."
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "description": "Period reports for profit, sales, purchases, stock, balances, and expenses.",
+    "periods": {
+      "today": "Today",
+      "this_week": "This week",
+      "this_month": "This month",
+      "this_year": "This year",
+      "custom": "Custom"
+    },
+    "csvLanguage": "CSV language",
+    "languages": {
+      "en": "English",
+      "my": "Myanmar"
+    },
+    "dateBasisNote": "Revenue, COGS, gross profit, and shrinkage use the sale date. Expenses use the expense date. Payments use the payment date. Purchases and stock use the purchase date. Unpaid and unreceived balances use the document date with payments as of today.",
+    "exportCsv": "Export CSV",
+    "empty": "No data for this period.",
+    "totals": "Total",
+    "detailsLimited": "Showing the newest {shown} of {total} rows.",
+    "serverSideNote": "Figures are calculated by the server for the selected period.",
+    "tabs": {
+      "profit": "Profit",
+      "sales": "Sales",
+      "purchases": "Purchases",
+      "stock": "Stock",
+      "balances": "Sellers and buyers",
+      "expenses": "Expenses"
+    },
+    "groupings": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month",
+      "year": "Year"
+    },
+    "charts": {
+      "revenue": "Revenue",
+      "expenses": "Expenses",
+      "netProfit": "Net profit",
+      "grossProfit": "Gross profit",
+      "amount": "Amount",
+      "ks": "Ks",
+      "noData": "No data to chart.",
+      "emptyPeriod": "No activity in this period.",
+      "category": "Category"
+    },
+    "metrics": {
+      "totalPurchases": "Total purchases",
+      "paidToSellers": "Paid to sellers",
+      "unpaidToSellers": "Unpaid to sellers",
+      "totalSales": "Total sales",
+      "receivedFromBuyers": "Received from buyers",
+      "unreceivedFromBuyers": "Unreceived from buyers",
+      "cogs": "COGS",
+      "expenses": "Expenses",
+      "grossProfit": "Gross profit",
+      "netProfit": "Net profit",
+      "grossMargin": "Gross margin",
+      "netMargin": "Net margin",
+      "shrinkage": "Shrinkage (lb / value)",
+      "weightSold": "Weight sold"
+    },
+    "summary": {
+      "profitOverTime": "Profit over time",
+      "expensesByCategory": "Expenses by category",
+      "categoryTotals": "Category totals"
+    },
+    "sales": {
+      "groupTitle": "Sales groups",
+      "groupBy": "Group by",
+      "buyer": "Buyer",
+      "rubberType": "Rubber type",
+      "date": "Date",
+      "count": "Count",
+      "weightOut": "Weight out",
+      "weightSold": "Weight sold",
+      "shrinkage": "Shrinkage",
+      "revenue": "Revenue",
+      "cogs": "COGS",
+      "grossProfit": "Gross profit",
+      "voucher": "Voucher",
+      "detailsTitle": "Recent sale details"
+    },
+    "purchases": {
+      "groupTitle": "Purchase groups",
+      "groupBy": "Group by",
+      "seller": "Seller",
+      "rubberType": "Rubber type",
+      "date": "Date",
+      "count": "Count",
+      "weight": "Weight",
+      "amount": "Amount",
+      "paid": "Paid",
+      "balance": "Balance",
+      "voucher": "Voucher",
+      "detailsTitle": "Recent purchase details"
+    },
+    "stock": {
+      "summaryTitle": "Stock summary",
+      "snapshotNote": "Current stock snapshot; not limited to the selected period.",
+      "rubberType": "Rubber type",
+      "remaining": "Remaining",
+      "costValue": "Cost value",
+      "averageCost": "Average cost / lb",
+      "lotCount": "Lots",
+      "voucher": "Purchase voucher",
+      "purchaseDate": "Purchase date",
+      "seller": "Seller",
+      "weightIn": "Weight in",
+      "pricePerLb": "Price / lb",
+      "remainingValue": "Remaining value",
+      "age": "Age (days)",
+      "lotsTitle": "Stock lots"
+    },
+    "balances": {
+      "seller": "Seller",
+      "buyer": "Buyer",
+      "vouchers": "Vouchers",
+      "total": "Total",
+      "paid": "Paid / received",
+      "balance": "Balance",
+      "age0": "0–30 days",
+      "age31": "31–60 days",
+      "age61": "61+ days",
+      "showAll": "Include zero balances",
+      "payablesTitle": "Payables to sellers",
+      "receivablesTitle": "Receivables from buyers"
+    },
+    "expenses": {
+      "title": "Expense groups",
+      "groupBy": "Group by",
+      "category": "Category",
+      "date": "Date",
+      "count": "Count",
+      "amount": "Amount",
+      "total": "Total expenses"
+    },
+    "expenseCategories": {
+      "transport": "Transport",
+      "labor": "Labor",
+      "loading": "Loading",
+      "other": "Other"
     }
   }
 }
