@@ -6,6 +6,7 @@ import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { AuthProvider } from "@/components/providers/auth-provider";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { ErrorBoundary } from "@/components/shared/error-boundary";
 
 import "./globals.css";
 
@@ -31,6 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${t("name")}`,
     },
     description: t("description"),
+    icons: [{ url: "/favicon.svg" }],
   };
 }
 
@@ -49,7 +51,7 @@ export default async function RootLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <QueryProvider>
             <AuthProvider>
-              {children}
+              <ErrorBoundary>{children}</ErrorBoundary>
               <Toaster position="top-right" richColors closeButton />
             </AuthProvider>
           </QueryProvider>

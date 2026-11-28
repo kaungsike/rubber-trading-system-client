@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 export type SummaryCardItem = {
   key: string;
-  label: string;
+  label: ReactNode;
   value: ReactNode;
 };
 
@@ -34,7 +34,7 @@ export function SummaryCard({
   label,
   children,
 }: {
-  label: string;
+  label: ReactNode;
   children: ReactNode;
 }) {
   return (

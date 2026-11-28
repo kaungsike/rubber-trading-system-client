@@ -53,7 +53,7 @@ import type { ValidationMessages } from "@/lib/document-schemas";
 import { apiErrorCode } from "@/lib/form-errors";
 import { formatKyats, formatLb } from "@/lib/format";
 import { parseMoneyInput } from "@/lib/money";
-
+import { useWarnBeforeLeaving } from "@/lib/use-warn-before-leaving";
 
 import {
   buildSaleCreateInput,
@@ -194,7 +194,7 @@ export function SaleWizard({ mode: formMode, saleId }: SaleWizardProps) {
     defaultValues: emptyValues(),
   });
 
-  
+  useWarnBeforeLeaving(form.formState.isDirty);
 
   const { fields: costFields, append: appendCost, remove: removeCost } =
     useFieldArray({ control: form.control, name: "costs" });
