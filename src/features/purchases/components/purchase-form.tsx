@@ -40,6 +40,7 @@ import {
   sumLineTotals,
   sumWeights,
 } from "@/lib/money";
+import { useWarnBeforeLeaving } from "@/lib/use-warn-before-leaving";
 
 import { purchasesApi } from "../api";
 import { apiErrorCode, applyPurchaseApiErrors } from "../form-errors";
@@ -180,20 +181,7 @@ export function PurchaseForm({
     manualPrice.current = {};
   }, [purchaseDate]);
 
-  useEffect(() => {
-    if (!isDirty || form.formState.isSubmitting) {
-      return;
-    }
-
-    const warn = (event: BeforeUnloadEvent) => {
-      event.preventDefault();
-      event.returnValue = "";
-    };
-
-    window.addEventListener("beforeunload", warn);
-
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [isDirty, form.formState.isSubmitting]);
+  useWarnBeforeLeaving(isDirty);
 
   const lineAmounts = items.map((item) => {
     const weight = parseWeightInput(item.weightInLb);

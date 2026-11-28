@@ -30,6 +30,7 @@ import { authApi } from "@/lib/auth-api";
 import { localeCookie } from "@/i18n/config";
 import { applyApiErrors } from "@/lib/form-errors";
 import { authStore, useAuth } from "@/lib/auth-store";
+import { toast } from "sonner";
 
 export default function LoginPage() {
   const t = useTranslations("login");
@@ -62,6 +63,14 @@ export default function LoginPage() {
       router.replace("/dashboard");
     }
   }, [isAuthenticated, isReady, router]);
+
+  useEffect(() => {
+    const message = sessionStorage.getItem("rts.sessionExpired");
+    if (message) {
+      sessionStorage.removeItem("rts.sessionExpired");
+      toast.error(message);
+    }
+  }, []);
 
   async function onSubmit(values: LoginValues) {
     try {

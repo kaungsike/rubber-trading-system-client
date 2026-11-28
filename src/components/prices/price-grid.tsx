@@ -18,6 +18,7 @@ import { isLocale } from "@/i18n/config";
 import type { DailyPriceCell, PriceInput } from "@/lib/api-contracts";
 import { localizedName } from "@/lib/locale-name";
 import { dailyPricesApi } from "@/lib/master-data-api";
+import { useWarnBeforeLeaving } from "@/lib/use-warn-before-leaving";
 
 const PRICE_HISTORY_ROOT_KEY = ["daily-prices", "history"] as const;
 const LATEST_PRICES_ROOT_KEY = ["daily-prices", "latest"] as const;
@@ -43,6 +44,8 @@ export function PriceGrid({ date, onCopy }: PriceGridProps) {
   const [edits, setEdits] = useState<Record<string, Partial<PriceRow>>>({});
   const [rowErrors, setRowErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
+
+  useWarnBeforeLeaving(Object.keys(edits).length > 0);
 
   function displayedRow(item: DailyPriceCell): PriceRow {
     const key = String(item.rubber_type_id);

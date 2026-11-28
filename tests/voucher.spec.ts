@@ -167,3 +167,39 @@ test("buyer statement, dashboard, and mobile layouts render", async ({
   await page.goto("/sales/new");
   await expectNoHorizontalOverflow(page);
 });
+
+test("print layout hides app chrome and renders a single-page voucher", async ({
+  context,
+  page,
+  request,
+}) => {
+  const owner = await login(request, OWNER_CREDENTIALS);
+  const fixture = await seedFixture(request, owner);
+  const sale = await createSale(request, owner, fixture);
+  await signIn(context, page, owner);
+
+  for (const [url, receipt] of [
+    [`/sales/${sale.id}/print`, false] as const,
+    [`/purchases/${fixture.purchase.id}/print`, true] as const,
+  ]) {
+    // emulateMedia persists across navigations, so reset to screen before
+    // interacting with the (screen-visible) paper-size control.
+    await page.emulateMedia({ media: "screen" });
+    await page.goto(url);
+    await expect(page.locator("article.print-area")).toBeVisible();
+    await chooseSelect(page, "Paper size", receipt ? "80 mm receipt" : "A4");
+    await page.emulateMedia({ media: "print" });
+
+    // App chrome (sidebar, header, toolbar, toaster) is hidden when printing.
+    const chrome = page.locator("[data-app-chrome]");
+    await expect(chrome).toHaveCount(2);
+    await expect(chrome.first()).toBeHidden();
+    await expect(chrome.last()).toBeHidden();
+    await expect(page.locator(".no-print")).toBeHidden();
+    await expect(page.locator("[data-sonner-toaster]")).toBeHidden();
+
+    // The voucher print area is visible and fits a single page.
+    await expect(page.locator("article.print-area")).toBeVisible();
+  }
+});
+

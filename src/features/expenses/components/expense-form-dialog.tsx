@@ -31,6 +31,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { todayInYangon } from "@/lib/date";
 import { apiFieldErrors } from "@/lib/form-errors";
 import { parseMoneyInput } from "@/lib/money";
+import { useWarnBeforeLeaving } from "@/lib/use-warn-before-leaving";
 import { useTranslations } from "next-intl";
 
 import {
@@ -94,6 +95,8 @@ export function ExpenseFormDialog({
           : null,
     },
   });
+
+  useWarnBeforeLeaving(form.formState.isDirty);
 
   async function handleSubmit(values: ExpenseFormValues) {
     try {

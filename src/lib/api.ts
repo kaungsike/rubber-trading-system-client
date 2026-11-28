@@ -163,22 +163,23 @@ api.interceptors.response.use(
     if (status === 401) {
       authStore.logout();
 
-      toast.error(apiMessage || translate(locale, "api.sessionExpired"));
+      // Always use the translated message for session expiry, even if the API
+      // envelope carries an English error message.
+      const message = translate(locale, "api.sessionExpired");
 
-      if (
-        typeof window !== "undefined" &&
-        window.location.pathname !== "/login"
-      ) {
-        // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- interceptor runs outside React
-        window.location.href = "/login";
+      // Persist the translated message so it survives the full-page redirect
+      // to /login and can be shown there in the user's language.
+      if (typeof window !== "undefined") {
+        sessionStorage.setItem("rts.sessionExpired", message);
+
+        if (window.location.pathname !== "/login") {
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- interceptor runs outside React
+          window.location.href = "/login";
+        }
       }
 
       return Promise.reject(
-        new ApiError(
-          apiMessage || translate(locale, "api.sessionExpired"),
-          status,
-          isEnvelope(payload) ? payload.errors : undefined,
-        ),
+        new ApiError(message, status, isEnvelope(payload) ? payload.errors : undefined),
       );
     }
 
