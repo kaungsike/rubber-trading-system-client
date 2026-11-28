@@ -1,5 +1,6 @@
 import {
   BarChart3,
+  HelpCircle,
   LayoutDashboard,
   Package,
   Layers,
@@ -26,7 +27,8 @@ export type NavKey =
   | "prices"
   | "expenses"
   | "reports"
-  | "settings";
+  | "settings"
+  | "help";
 
 export type NavItem = {
   key: NavKey;
@@ -51,6 +53,11 @@ export const navigation: NavItem[] = [
     href: "/settings",
     icon: Settings,
     roles: ["owner"],
+  },
+  {
+    key: "help",
+    href: "/help",
+    icon: HelpCircle,
   },
 ];
 

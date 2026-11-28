@@ -20,6 +20,7 @@ import {
 import { toast } from "sonner";
 
 import { DateRangeFields } from "@/components/shared/date-range-fields";
+import { HelpTip } from "@/components/shared/help-tip";
 import { PageHeader } from "@/components/shared/page-header";
 import { SummaryCard } from "@/components/shared/summary-cards";
 import { Button } from "@/components/ui/button";
@@ -52,6 +53,7 @@ import type { ValidationMessages } from "@/lib/document-schemas";
 import { apiErrorCode } from "@/lib/form-errors";
 import { formatKyats, formatLb } from "@/lib/format";
 import { parseMoneyInput } from "@/lib/money";
+
 
 import {
   buildSaleCreateInput,
@@ -159,6 +161,7 @@ export function SaleWizard({ mode: formMode, saleId }: SaleWizardProps) {
   const tPayments = useTranslations("payments");
   const tExpenses = useTranslations("expenses");
   const tValidation = useTranslations("validation");
+  const tHelp = useTranslations("help");
   const router = useRouter();
 
   const [step, setStep] = useState(0);
@@ -190,6 +193,8 @@ export function SaleWizard({ mode: formMode, saleId }: SaleWizardProps) {
     resolver: zodResolver(schema),
     defaultValues: emptyValues(),
   });
+
+  
 
   const { fields: costFields, append: appendCost, remove: removeCost } =
     useFieldArray({ control: form.control, name: "costs" });
@@ -865,8 +870,18 @@ export function SaleWizard({ mode: formMode, saleId }: SaleWizardProps) {
                         <th className="p-2 text-left">{t("lot")}</th>
                         <th className="p-2 text-left">{t("rubberType")}</th>
                         <th className="p-2 text-right">{t("remaining")}</th>
-                        <th className="p-2 text-right">{t("weightOut")}</th>
-                        <th className="p-2 text-right">{t("weightSold")}</th>
+                        <th className="p-2 text-right">
+                          <HelpTip
+                            label={t("weightOut")}
+                            helpText={tHelp("tooltip.weightOut")}
+                          />
+                        </th>
+                        <th className="p-2 text-right">
+                          <HelpTip
+                            label={t("weightSold")}
+                            helpText={tHelp("tooltip.weightSold")}
+                          />
+                        </th>
                         <th className="p-2 text-right">{t("sellPrice")}</th>
                         <th className="p-2 text-right">{t("lineRevenue")}</th>
                         <th className="p-2 text-right">{t("lineCost")}</th>
@@ -978,7 +993,16 @@ export function SaleWizard({ mode: formMode, saleId }: SaleWizardProps) {
                   <SummaryCard label={t("totalWeightOut")}>{formatLb(totals.totalWeightOutLb)}</SummaryCard>
                   <SummaryCard label={t("totalWeightSold")}>{formatLb(totals.totalWeightSoldLb)}</SummaryCard>
                   <SummaryCard label={t("totalRevenue")}>{formatKyats(totals.totalRevenue)}</SummaryCard>
-                  <SummaryCard label={t("grossProfit")}>{formatKyats(totals.grossProfit)}</SummaryCard>
+                  <SummaryCard
+                    label={
+                      <HelpTip
+                        label={t("grossProfit")}
+                        helpText={tHelp("tooltip.grossProfit")}
+                      />
+                    }
+                  >
+                    {formatKyats(totals.grossProfit)}
+                  </SummaryCard>
                 </div>
               </CardContent>
             </Card>
@@ -995,11 +1019,47 @@ export function SaleWizard({ mode: formMode, saleId }: SaleWizardProps) {
                     <SummaryCard label={t("buyer")}>{String(buyerId)}</SummaryCard>
                     <SummaryCard label={t("date")}>{saleDate}</SummaryCard>
                     <SummaryCard label={t("totalRevenue")}>{formatKyats(totals.totalRevenue)}</SummaryCard>
-                    <SummaryCard label={t("grossProfit")}>{formatKyats(totals.grossProfit)}</SummaryCard>
+                    <SummaryCard
+                      label={
+                        <HelpTip
+                          label={t("grossProfit")}
+                          helpText={tHelp("tooltip.grossProfit")}
+                        />
+                      }
+                    >
+                      {formatKyats(totals.grossProfit)}
+                    </SummaryCard>
                     <SummaryCard label={t("linkedCosts")}>{formatKyats(totals.linkedCosts)}</SummaryCard>
-                    <SummaryCard label={t("netProfit")}>{formatKyats(totals.netProfit)}</SummaryCard>
-                    <SummaryCard label={t("weightOutShort")}>{formatLb(totals.totalWeightOutLb)}</SummaryCard>
-                    <SummaryCard label={t("weightSoldShort")}>{formatLb(totals.totalWeightSoldLb)}</SummaryCard>
+                    <SummaryCard
+                      label={
+                        <HelpTip
+                          label={t("netProfit")}
+                          helpText={tHelp("tooltip.netProfit")}
+                        />
+                      }
+                    >
+                      {formatKyats(totals.netProfit)}
+                    </SummaryCard>
+                    <SummaryCard
+                      label={
+                        <HelpTip
+                          label={t("weightOutShort")}
+                          helpText={tHelp("tooltip.weightOut")}
+                        />
+                      }
+                    >
+                      {formatLb(totals.totalWeightOutLb)}
+                    </SummaryCard>
+                    <SummaryCard
+                      label={
+                        <HelpTip
+                          label={t("weightSoldShort")}
+                          helpText={tHelp("tooltip.weightSold")}
+                        />
+                      }
+                    >
+                      {formatLb(totals.totalWeightSoldLb)}
+                    </SummaryCard>
                   </div>
 
                   {isEditing ? (

@@ -16,7 +16,8 @@
     "prices": "စျေးနှုန်းများ",
     "expenses": "အသုံးစရိတ်များ",
     "reports": "အစီရင်ခံစာများ",
-    "settings": "ဆက်တင်များ"
+    "settings": "ဆက်တင်များ",
+    "help": "gyi-yoke-lay hmat-tanyaza"
   },
   "common": {
     "save": "သိမ်းဆည်း",
@@ -848,6 +849,82 @@
       "linkedCosts": "သက်ဆိုင်ရာ ကုန်ကျစရိတ်",
       "netProfit": "အသားတင်အမြတ်",
       "empty": "ဤကာလအတွင်း ဆုံးရှုံးသော ရောင်းချမှု မရှိပါ။"
+    }
+  },
+  "help": {
+    "title": "gyi-yoke-lay hmat-tanyaza",
+    "description": "yin-pyu hnit-tan, ya-chaw hnit-tan hmat pwa-sa-lay hmat-tanyaza.",
+    "sections": {
+      "recordPurchase": "yin-pyu hnit-tan dar",
+      "recordSale": "ya-chaw hnit-tan dar",
+      "weightsAndProfit": "a-lay-hmin hmat net-mya pyi-lat",
+      "reports": "a-si-yin-kha-sa-mya",
+      "settings": "sa-kine-mya"
+    },
+    "guide": {
+      "recordPurchase": {
+        "intro": "yin-pyu hnit-tan dar hle seller hna ya, a-lay-hmin, price, payment hmat-tan pwa.",
+        "steps": [
+          "Purchases > New purchase tha-lay bu.",
+          "seller tha-lay, voucher date hta-hle-kya.",
+          "items hta-hle-kya: rubber type tha-lay, weight in lb hta-hle-kya, price per lb hta-hle-kya.",
+          "initial payment, costs (transport, labor, loading, other) hta-hle-kya ywa-ywa.",
+          "total review hle, save hle."
+        ]
+      },
+      "recordSale": {
+        "intro": "ya-chaw hnit-tan dar hle buyer hna ya sale weight, profit hmat-tan pwa.",
+        "steps": [
+          "Sales > New sale tha-lay bu.",
+          "buyer tha-lay, stock lots tha-lay ywa ywa weight out manual hta-hle-kya.",
+          "weight sold (lb) hta-hle-kya. weight sold weight out hta-hle-ywa hma-pya ywa.",
+          "shrinkage weight out minus weight sold (ah-nat-ywa-hle) auto hle.",
+          "sell price per lb hta-hle-kya. gross profit = revenue minus COGS.",
+          "linked costs hta-hle-kya ywa-ywa. net profit = gross profit minus linked costs.",
+          "review hle, ya-chaw save hle."
+        ]
+      },
+      "weightsAndProfit": {
+        "intro": "weight out = stock ka hle a-lay-hmin hni-she. weight sold = buyer hna ya sale a-lay-hmin. shrinkage = weight out minus weight sold. gross profit = revenue minus COGS. net profit = gross profit minus linked costs.",
+        "steps": []
+      },
+      "reports": {
+        "intro": "profit, sales, purchases, stock, balances, expenses, rubber types, staff activity, loss-making sales reports pwa.",
+        "steps": [
+          "Reports tha-lay, tab, period tha-lay bu.",
+          "CSV export data download hle.",
+          "selected period hna server-side totals hle."
+        ]
+      },
+      "settings": {
+        "intro": "shop details, logo, default language pwa-sa-lay. owner role ma-pya.",
+        "steps": [
+          "Settings tha-lay bu.",
+          "shop name, address, phone, default language edit hle.",
+          "shop logo upload ywa remove hle (PNG, JPG, WEBP, 2 MB shi ma-hpaut).",
+          "changes save hle."
+        ]
+      }
+    },
+    "workedExample": {
+      "title": "tha-lay-hle-kya: ya-chaw hnit-tan ka-tway",
+      "intro": "ya-chaw hnit-tan pwa hmat weight out, weight sold, shrinkage, gross profit, net profit pyi-lat hle.",
+      "steps": [
+        "Sales > ya-chaw hnit-tan tha-lay bu.",
+        "lot tha-lay ywa ywa weight out (lb) hta-hle-kya. weight out = stock ka hle a-lay-hmin hni-she.",
+        "weight sold (lb) hta-hle-kya. weight sold = buyer hna ya sale a-lay-hmin.",
+        "shrinkage = weight out minus weight sold (ah-nat-ywa-hle).",
+        "sell price per lb hta-hle-kya. gross profit = revenue minus COGS.",
+        "linked costs (transport, labor, loading, other) hta-hle-kya. net profit = gross profit minus linked costs.",
+        "figures review hle, ya-chaw save hle."
+      ]
+    },
+    "tooltip": {
+      "weightOut": "Weight out: stock ka ya sale-kwina take hle a-lay-hmin hni-she (lb).",
+      "weightSold": "Weight sold: buyer hna ya sale a-lay-hmin hni-she (lb).",
+      "shrinkage": "Shrinkage: weight out minus weight sold (ah-nat-ywa-hle).",
+      "grossProfit": "Gross profit: revenue minus COGS sale-lines hna.",
+      "netProfit": "Net profit: gross profit minus linked costs transport, labor, loading, other."
     }
   }
 }

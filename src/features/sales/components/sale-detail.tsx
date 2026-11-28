@@ -19,6 +19,7 @@ import { DataTable, type DataTableColumn } from "@/components/shared/data-table"
 import { DocumentPaymentStatusBadge } from "@/components/shared/document-payment-status-badge";
 import { DocumentPaymentDialog } from "@/components/shared/document-payment-dialog";
 import { DocumentExpenseDialog } from "@/components/shared/document-expense-dialog";
+import { HelpTip } from "@/components/shared/help-tip";
 import { PageHeader } from "@/components/shared/page-header";
 import { SummaryCard } from "@/components/shared/summary-cards";
 import { Button } from "@/components/ui/button";
@@ -55,6 +56,7 @@ export function SaleDetail({ id }: SaleDetailProps) {
   const tPayments = useTranslations("payments");
   const tExpenses = useTranslations("expenses");
   const tValidation = useTranslations("validation");
+  const tHelp = useTranslations("help");
   const { role } = useAuth();
   const isOwner = role === "owner";
 
@@ -457,12 +459,48 @@ export function SaleDetail({ id }: SaleDetailProps) {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <SummaryCard label={t("totalRevenue")}>{formatKyats(sale.total_revenue)}</SummaryCard>
         <SummaryCard label={t("totalCost")}>{formatKyats(sale.total_cost)}</SummaryCard>
-        <SummaryCard label={t("grossProfit")}>{formatKyats(sale.gross_profit)}</SummaryCard>
-        <SummaryCard label={t("netProfit")}>{formatKyats(sale.net_profit)}</SummaryCard>
+        <SummaryCard
+          label={
+            <HelpTip
+              label={t("grossProfit")}
+              helpText={tHelp("tooltip.grossProfit")}
+            />
+          }
+        >
+          {formatKyats(sale.gross_profit)}
+        </SummaryCard>
+        <SummaryCard
+          label={
+            <HelpTip
+              label={t("netProfit")}
+              helpText={tHelp("tooltip.netProfit")}
+            />
+          }
+        >
+          {formatKyats(sale.net_profit)}
+        </SummaryCard>
         <SummaryCard label={t("paid")}>{formatKyats(sale.paid_amount)}</SummaryCard>
         <SummaryCard label={t("balance")}>{formatKyats(sale.balance)}</SummaryCard>
-        <SummaryCard label={t("totalWeightOut")}>{formatLb(sale.total_weight_out_lb)}</SummaryCard>
-        <SummaryCard label={t("totalWeightSold")}>{formatLb(sale.total_weight_sold_lb)}</SummaryCard>
+        <SummaryCard
+          label={
+            <HelpTip
+              label={t("totalWeightOut")}
+              helpText={tHelp("tooltip.weightOut")}
+            />
+          }
+        >
+          {formatLb(sale.total_weight_out_lb)}
+        </SummaryCard>
+        <SummaryCard
+          label={
+            <HelpTip
+              label={t("totalWeightSold")}
+              helpText={tHelp("tooltip.weightSold")}
+            />
+          }
+        >
+          {formatLb(sale.total_weight_sold_lb)}
+        </SummaryCard>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -499,7 +537,10 @@ export function SaleDetail({ id }: SaleDetailProps) {
           </CardHeader>
           <CardContent className="grid gap-3 text-sm sm:grid-cols-2">
             <p>
-              <span className="text-muted-foreground">{t("shrinkage")}: </span>
+              <HelpTip
+                label={t("shrinkage")}
+                helpText={tHelp("tooltip.shrinkage")}
+              />:
               {formatLb(sale.total_shrinkage_lb)}
             </p>
             <p>

@@ -16,7 +16,8 @@
     "prices": "Prices",
     "expenses": "Expenses",
     "reports": "Reports",
-    "settings": "Settings"
+    "settings": "Settings",
+    "help": "Help"
   },
   "common": {
     "save": "Save",
@@ -848,6 +849,82 @@
       "linkedCosts": "Linked costs",
       "netProfit": "Net profit",
       "empty": "No loss-making sales in this period."
+    }
+  },
+  "help": {
+    "title": "Help & guide",
+    "description": "How to record purchases, sales, and manage your rubber trading records.",
+    "sections": {
+      "recordPurchase": "Record a purchase",
+      "recordSale": "Record a sale",
+      "weightsAndProfit": "Weights and profit explained",
+      "reports": "Reports",
+      "settings": "Settings"
+    },
+    "guide": {
+      "recordPurchase": {
+        "intro": "Record a purchase voucher to track rubber bought from a seller, including weight, price, and payments.",
+        "steps": [
+          "Go to Purchases > New purchase.",
+          "Choose a seller and enter the voucher date.",
+          "Add items: choose a rubber type, enter weight in lb and price per lb.",
+          "Optionally record an initial payment and costs (transport, labor, loading, other).",
+          "Review the total and save."
+        ]
+      },
+      "recordSale": {
+        "intro": "Record a sale voucher to track rubber sold to a buyer and calculate profit.",
+        "steps": [
+          "Go to Sales > New sale.",
+          "Choose a buyer and select stock lots, or enter weight out manually.",
+          "Enter the weight sold (lb). Weight sold must not exceed weight out.",
+          "Shrinkage is calculated automatically as weight out minus weight sold.",
+          "Set the sell price per lb. Gross profit is revenue minus cost of goods sold.",
+          "Add linked costs if needed. Net profit is gross profit minus linked costs.",
+          "Review and save the sale."
+        ]
+      },
+      "weightsAndProfit": {
+        "intro": "Weight out is the total rubber taken from stock. Weight sold is the rubber actually sold to the buyer. Shrinkage is weight out minus weight sold. Gross profit is revenue minus cost of goods sold. Net profit is gross profit minus linked costs.",
+        "steps": []
+      },
+      "reports": {
+        "intro": "View profit, sales, purchases, stock, balances, expenses, rubber types, staff activity, and loss-making sales reports.",
+        "steps": [
+          "Go to Reports and choose a tab and period.",
+          "Use CSV export to download the data.",
+          "Server-side totals are shown for the selected period."
+        ]
+      },
+      "settings": {
+        "intro": "Manage shop details, logo, and default language. Owner role only.",
+        "steps": [
+          "Go to Settings.",
+          "Edit shop name, address, phone, and default language.",
+          "Upload or remove the shop logo (PNG, JPG, WEBP, up to 2 MB).",
+          "Save your changes."
+        ]
+      }
+    },
+    "workedExample": {
+      "title": "Worked example: recording a sale",
+      "intro": "Follow these steps to record a sale and see how weight out, weight sold, shrinkage, gross profit, and net profit are calculated.",
+      "steps": [
+        "Open Sales > New sale and choose a buyer.",
+        "Choose a lot or enter the weight out (lb). Weight out is the total rubber you take from stock.",
+        "Enter the weight sold (lb). Weight sold is the rubber you actually sell to the buyer.",
+        "Shrinkage is calculated automatically: weight out minus weight sold.",
+        "Enter the sell price per lb. Gross profit is revenue minus cost of goods sold (COGS).",
+        "Add any linked costs (transport, labor, loading, other). Net profit is gross profit minus linked costs.",
+        "Review the figures and save the sale."
+      ]
+    },
+    "tooltip": {
+      "weightOut": "Weight out: the total rubber taken from stock for this sale, in pounds (lb).",
+      "weightSold": "Weight sold: the rubber actually sold to the buyer, in pounds (lb).",
+      "shrinkage": "Shrinkage: weight out minus weight sold. Represents rubber lost, wasted, or not sold.",
+      "grossProfit": "Gross profit: revenue minus cost of goods sold (COGS) for the sale lines.",
+      "netProfit": "Net profit: gross profit minus linked costs such as transport, labor, loading, and other expenses."
     }
   }
 }

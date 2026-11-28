@@ -19,6 +19,7 @@ import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { DateRangeFields } from "@/components/shared/date-range-fields";
 import { DataTable, type DataTableColumn } from "@/components/shared/data-table";
 import { DocumentPaymentStatusBadge } from "@/components/shared/document-payment-status-badge";
+import { HelpTip } from "@/components/shared/help-tip";
 import { PageHeader } from "@/components/shared/page-header";
 import { Pagination } from "@/components/shared/pagination";
 import { SummaryCard } from "@/components/shared/summary-cards";
@@ -51,6 +52,7 @@ const PER_PAGE_OPTIONS = [10, 20, 50, 100];
 export function SaleList() {
   const t = useTranslations("sales");
   const tCommon = useTranslations("common");
+  const tHelp = useTranslations("help");
   const { role } = useAuth();
   const isOwner = role === "owner";
 
@@ -184,7 +186,12 @@ export function SaleList() {
     },
     {
       key: "weightOut",
-      header: t("weightOutShort"),
+      header: (
+        <HelpTip
+          label={t("weightOutShort")}
+          helpText={tHelp("tooltip.weightOut")}
+        />
+      ),
       cell: (row) => formatLb(row.total_weight_out_lb),
       className: "text-right whitespace-nowrap",
     },
@@ -196,13 +203,23 @@ export function SaleList() {
     },
     {
       key: "grossProfit",
-      header: t("grossProfit"),
+      header: (
+        <HelpTip
+          label={t("grossProfit")}
+          helpText={tHelp("tooltip.grossProfit")}
+        />
+      ),
       cell: (row) => formatKyats(row.gross_profit),
       className: "text-right whitespace-nowrap",
     },
     {
       key: "netProfit",
-      header: t("netProfit"),
+      header: (
+        <HelpTip
+          label={t("netProfit")}
+          helpText={tHelp("tooltip.netProfit")}
+        />
+      ),
       cell: (row) => formatKyats(row.net_profit),
       className: "text-right whitespace-nowrap",
     },
@@ -349,8 +366,26 @@ export function SaleList() {
 
       <div className="grid gap-3 sm:grid-cols-3">
         <SummaryCard label={t("summaryRevenue")}>{formatKyats(totals.revenue)}</SummaryCard>
-        <SummaryCard label={t("grossProfit")}>{formatKyats(totals.profit)}</SummaryCard>
-        <SummaryCard label={t("netProfit")}>{formatKyats(totals.netProfit)}</SummaryCard>
+        <SummaryCard
+          label={
+            <HelpTip
+              label={t("grossProfit")}
+              helpText={tHelp("tooltip.grossProfit")}
+            />
+          }
+        >
+          {formatKyats(totals.profit)}
+        </SummaryCard>
+        <SummaryCard
+          label={
+            <HelpTip
+              label={t("netProfit")}
+              helpText={tHelp("tooltip.netProfit")}
+            />
+          }
+        >
+          {formatKyats(totals.netProfit)}
+        </SummaryCard>
       </div>
       <p className="-mt-3 text-xs text-muted-foreground">{t("summaryScope")}</p>
 
