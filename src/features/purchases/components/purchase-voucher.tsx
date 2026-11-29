@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { VoucherField, voucherLabel, voucherPaperClass } from "@/components/shared/voucher-paper";
@@ -31,6 +31,17 @@ export function PurchaseVoucher({
     appLocale === "my" ? "my" : "en",
   );
   const [size, setSize] = useState<VoucherSize>("a4");
+
+  // Bind the named print page to <body> so the whole voucher document uses a
+  // single page box from page 1 (no blank transition page between <body> and
+  // the voucher <article>).
+  useEffect(() => {
+    document.body.classList.remove("print-page-a4", "print-page-receipt");
+    document.body.classList.add(`print-page-${size}`);
+    return () => {
+      document.body.classList.remove("print-page-a4", "print-page-receipt");
+    };
+  }, [size]);
 
   const printedAt = useSyncExternalStore(
     noopSubscribe,
@@ -85,7 +96,10 @@ export function PurchaseVoucher({
 
       {voucher ? (
         <div className="flex justify-center">
-          <article className={voucherPaperClass(size)}>
+          <article
+            className={voucherPaperClass(size)}
+            data-print-size={size}
+          >
             <header className="flex items-start justify-between gap-4 border-b border-dashed pb-4">
               <div className="flex items-center gap-3">
                 {voucher.shop.logo_url ? (

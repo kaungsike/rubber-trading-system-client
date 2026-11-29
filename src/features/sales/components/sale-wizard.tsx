@@ -337,19 +337,8 @@ export function SaleWizard({ mode: formMode, saleId }: SaleWizardProps) {
   async function goNext() {
     setBlockedReason(null);
 
-    const valid = await form.trigger(STEP_FIELDS[step], { shouldFocus: true });
-
-    if (!valid) {
-      return;
-    }
-
     if (step === 1) {
       const values = form.getValues();
-
-      if (isEditing && !allocationDirty()) {
-        setStep(2);
-        return;
-      }
 
       if (values.mode !== "manual" && !parseMoneyInput(values.sellPricePerLb)) {
         form.setError("sellPricePerLb", {
@@ -381,6 +370,12 @@ export function SaleWizard({ mode: formMode, saleId }: SaleWizardProps) {
         applyErrors(error);
         return;
       }
+    }
+
+    const valid = await form.trigger(STEP_FIELDS[step], { shouldFocus: true });
+
+    if (!valid) {
+      return;
     }
 
     setStep((current) => Math.min(current + 1, 3));

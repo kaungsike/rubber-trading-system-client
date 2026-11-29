@@ -42,8 +42,11 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "pdf-lib": "^1.17.1",
+    "pdf-parse": "^1.1.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
+    "vite": "^8.4.0",
     "vitest": "^5.1.2"
   },
   "allowScripts": {

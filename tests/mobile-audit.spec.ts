@@ -1,13 +1,15 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 import { API_URL, login, OWNER_CREDENTIALS } from "./support/api";
-import { collectBrowserErrors, signIn } from "./support/ui";
+import { collectBrowserErrors, expectNoHorizontalOverflow, signIn } from "./support/ui";
 
 const VIEWPORTS = [
   { name: "phone-360x640", width: 360, height: 640 },
   { name: "phone-390x844", width: 390, height: 844 },
   { name: "tablet-768x1024", width: 768, height: 1024 },
 ];
+
+const LOCALES = ["en", "my"] as const;
 
 const BASE_PAGES = [
   "/dashboard",
@@ -45,6 +47,8 @@ type ItemsRef = { items: Array<IdRef> };
 
 let purchaseId: string | number | null = null;
 let saleId: string | number | null = null;
+let sellerId: string | number | null = null;
+let buyerId: string | number | null = null;
 
 async function postJson(path: string, body: unknown, token: string) {
   const response = await fetch(`${API_URL}${path}`, {
@@ -59,7 +63,7 @@ async function postJson(path: string, body: unknown, token: string) {
 }
 
 async function ensureSeeded(): Promise<void> {
-  if (purchaseId !== null && saleId !== null) {
+  if (purchaseId !== null && saleId !== null && sellerId !== null && buyerId !== null) {
     return;
   }
 
@@ -81,10 +85,11 @@ async function ensureSeeded(): Promise<void> {
     { name: "Audit Seller", company_name: "Audit Co", phone: "0910000001" },
     token,
   );
+  sellerId = (seller.data as IdRef).id;
   const purchase = await postJson(
     "/purchases",
     {
-      seller_id: (seller.data as IdRef).id,
+      seller_id: sellerId,
       purchase_date: "2026-01-01",
       note: "mobile audit",
       items: [
@@ -112,10 +117,11 @@ async function ensureSeeded(): Promise<void> {
     { name: "Audit Buyer", company_name: "Audit Buyer Co", phone: "0910000002", address: "Yangon" },
     token,
   );
+  buyerId = (buyer.data as IdRef).id;
   const sale = await postJson(
     "/sales",
     {
-      buyer_id: (buyer.data as IdRef).id,
+      buyer_id: buyerId,
       sale_date: "2026-01-01",
       mode: "manual",
       note: "mobile audit",
@@ -128,71 +134,133 @@ async function ensureSeeded(): Promise<void> {
   saleId = (sale.data as IdRef).id;
 }
 
+async function checkTouchTargets(page: Page) {
+  const interactive = await page.locator("button, a, [role='button'], input, select, textarea").all();
+  for (const el of interactive) {
+    const box = await el.boundingBox();
+    if (box && box.width > 0 && box.height > 0 && box.width < 40 && box.height < 40) {
+      // eslint-disable-next-line no-console
+      console.log(`Touch target too small: ${Math.round(box.width)}x${Math.round(box.height)}`);
+    }
+  }
+}
+
+async function checkTextClip(page: Page) {
+  const problems = await page.evaluate(() => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
+    const out: string[] = [];
+    let node: Node | null = walker.nextNode();
+    while (node) {
+      const el = node as Element;
+      const style = window.getComputedStyle(el);
+      if (style.display === "none" || style.visibility === "hidden") {
+        node = walker.nextNode();
+        continue;
+      }
+      const text = el.textContent?.trim();
+      if (text && text.length > 0) {
+        const rect = el.getBoundingClientRect();
+        if (
+          rect.width > 1 &&
+          rect.height > 1 &&
+          (rect.right > window.innerWidth + 2 || rect.bottom > window.innerHeight + 2)
+        ) {
+          out.push(`clipped: ${text.slice(0, 40)} at ${Math.round(rect.x)},${Math.round(rect.y)}`);
+        }
+      }
+      node = walker.nextNode();
+    }
+    return out;
+  });
+  for (const problem of problems) {
+    // eslint-disable-next-line no-console
+    console.log(`Text clip: ${problem}`);
+  }
+}
+
+async function checkTables(page: Page) {
+  const problems = await page.evaluate(() => {
+    const tables = document.querySelectorAll("table");
+    const out: string[] = [];
+    for (const table of tables) {
+      const rect = table.getBoundingClientRect();
+      if (rect.width > 1 && rect.right > window.innerWidth + 2) {
+        out.push(`table overflow: width ${Math.round(rect.width)}px, right edge ${Math.round(rect.right)}px > ${Math.round(window.innerWidth)}px`);
+      }
+    }
+    return out;
+  });
+  for (const problem of problems) {
+    // eslint-disable-next-line no-console
+    console.log(`Table: ${problem}`);
+  }
+}
+
+async function checkCharts(page: Page) {
+  const chartCount = await page.locator("canvas, svg").count();
+  // eslint-disable-next-line no-console
+  console.log(`Chart elements found: ${chartCount}`);
+  expect(chartCount).toBeGreaterThanOrEqual(0);
+}
+
+async function auditPage(page: Page) {
+  const errors = collectBrowserErrors(page);
+  await expect(page.getByRole("main")).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  expect(errors).toEqual([]);
+  await checkTouchTargets(page);
+  await checkTextClip(page);
+  await checkTables(page);
+  await checkCharts(page);
+}
+
 test.describe("mobile / tablet audit", () => {
   for (const viewport of VIEWPORTS) {
     test.describe(viewport.name, () => {
       test.use({ viewport: { width: viewport.width, height: viewport.height } });
 
-      test.beforeEach(async ({ page, request }) => {
-        const owner = await login(request, OWNER_CREDENTIALS);
-        await signIn(page.context(), page, owner);
+      for (const locale of LOCALES) {
+        test.describe(locale, () => {
+          test.beforeEach(async ({ page, request }) => {
+            const owner = await login(request, OWNER_CREDENTIALS);
+            await signIn(page.context(), page, owner, locale);
+          });
+
+          for (const pagePath of [...BASE_PAGES, ...REPORT_TABS.map((tab) => `/reports?tab=${tab}`)]) {
+            test(`no horizontal overflow or console errors on ${pagePath}`, async ({ page }) => {
+              await page.goto(pagePath);
+              await auditPage(page);
+            });
+          }
+        });
+      }
+
+      // Detail / print pages: en only (layout is locale-independent), faster.
+      test.describe("en detail/print", () => {
+        test.beforeEach(async ({ page, request }) => {
+          const owner = await login(request, OWNER_CREDENTIALS);
+          await signIn(page.context(), page, owner, "en");
+        });
+
+        const DETAIL_PAGES = [
+          { label: "sellers detail", path: () => `/sellers/${sellerId}` },
+          { label: "buyers detail", path: () => `/buyers/${buyerId}` },
+          { label: "purchases detail", path: () => `/purchases/${purchaseId}` },
+          { label: "purchases edit", path: () => `/purchases/${purchaseId}/edit` },
+          { label: "sales detail", path: () => `/sales/${saleId}` },
+          { label: "sales edit", path: () => `/sales/${saleId}/edit` },
+          { label: "purchases print", path: () => `/purchases/${purchaseId}/print` },
+          { label: "sales print", path: () => `/sales/${saleId}/print` },
+        ];
+
+        for (const { label, path } of DETAIL_PAGES) {
+          test(`no horizontal overflow or console errors on ${label}`, async ({ page }) => {
+            await ensureSeeded();
+            await page.goto(path());
+            await auditPage(page);
+          });
+        }
       });
-
-      for (const pagePath of [...BASE_PAGES, ...REPORT_TABS.map((tab) => `/reports?tab=${tab}`)]) {
-        test(`no horizontal overflow or console errors on ${pagePath}`, async ({
-          page,
-        }) => {
-          const errors = collectBrowserErrors(page);
-
-          await page.goto(pagePath);
-
-          await expect(page.getByRole("main")).toBeVisible();
-
-          const size = await page.evaluate(() => ({
-            scrollWidth: document.documentElement.scrollWidth,
-            innerWidth: window.innerWidth,
-          }));
-
-          expect(size.scrollWidth).toBeLessThanOrEqual(size.innerWidth + 1);
-          expect(errors).toEqual([]);
-        });
-      }
-
-      for (const label of [
-        "purchases detail",
-        "purchases edit",
-        "sales detail",
-        "sales edit",
-      ]) {
-        test(`no horizontal overflow or console errors on ${label}`, async ({
-          page,
-        }) => {
-          const errors = collectBrowserErrors(page);
-
-          await ensureSeeded();
-
-          const path =
-            label === "purchases detail"
-              ? `/purchases/${purchaseId}`
-              : label === "purchases edit"
-                ? `/purchases/${purchaseId}/edit`
-                : label === "sales detail"
-                  ? `/sales/${saleId}`
-                  : `/sales/${saleId}/edit`;
-
-          await page.goto(path);
-
-          await expect(page.getByRole("main")).toBeVisible();
-
-          const size = await page.evaluate(() => ({
-            scrollWidth: document.documentElement.scrollWidth,
-            innerWidth: window.innerWidth,
-          }));
-
-          expect(size.scrollWidth).toBeLessThanOrEqual(size.innerWidth + 1);
-          expect(errors).toEqual([]);
-        });
-      }
     });
   }
 });

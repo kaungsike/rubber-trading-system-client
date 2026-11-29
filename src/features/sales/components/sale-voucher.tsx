@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { VoucherToolbar } from "@/components/shared/voucher-toolbar";
 import { VoucherField, voucherPaperClass } from "@/components/shared/voucher-paper";
@@ -25,6 +25,17 @@ export function SaleVoucher({ id, autoDownload = false }: SaleVoucherProps) {
     appLocale === "my" ? "my" : "en",
   );
   const [size, setSize] = useState<VoucherSize>("a4");
+
+  // Bind the named print page to <body> so the whole voucher document uses a
+  // single page box from page 1 (no blank transition page between <body> and
+  // the voucher <article>).
+  useEffect(() => {
+    document.body.classList.remove("print-page-a4", "print-page-receipt");
+    document.body.classList.add(`print-page-${size}`);
+    return () => {
+      document.body.classList.remove("print-page-a4", "print-page-receipt");
+    };
+  }, [size]);
 
   const query = useSaleVoucher(id, language);
   const voucher = query.data;
@@ -78,7 +89,10 @@ export function SaleVoucher({ id, autoDownload = false }: SaleVoucherProps) {
 
       {voucher ? (
         <div className="flex justify-center">
-          <article className={voucherPaperClass(size)}>
+          <article
+            className={voucherPaperClass(size)}
+            data-print-size={size}
+          >
             <header className="flex items-start justify-between gap-4 border-b border-dashed pb-4">
               <div className="flex items-center gap-3">
                 {voucher.shop.logo_url ? (
@@ -152,79 +166,81 @@ export function SaleVoucher({ id, autoDownload = false }: SaleVoucherProps) {
               />
             </dl>
 
-            <table className="w-full border-collapse text-left">
-              <thead>
-                <tr className="border-y border-black/40 text-xs uppercase">
-                  <th className="py-1.5">{label("rubber_type", t("rubberType"))}</th>
-                  <th className="py-1.5 text-xs">
-                    {label("lot_reference", t("lotReference"))}
-                  </th>
-                  <th className="py-1.5 text-right">
-                    {label("weight_out", t("weightOut"))}
-                  </th>
-                  <th className="py-1.5 text-right">
-                    {label("weight_sold", t("weightSold"))}
-                  </th>
-                  <th className="py-1.5 text-right">
-                    {label("shrinkage", t("shrinkage"))}
-                  </th>
-                  <th className="py-1.5 text-right">{label("price", t("price"))}</th>
-                  <th className="py-1.5 text-right">{label("amount", t("amount"))}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {voucher.items.map((item, index) => (
-                  <tr key={`${item.rubber_type_id}-${index}`} className="border-b border-dashed">
-                    <td className="py-1.5">
-                      {item.rubber_type_name ?? item.code ?? "—"}
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left">
+                <thead>
+                  <tr className="border-y border-black/40 text-xs uppercase">
+                    <th className="py-1.5">{label("rubber_type", t("rubberType"))}</th>
+                    <th className="py-1.5 text-xs">
+                      {label("lot_reference", t("lotReference"))}
+                    </th>
+                    <th className="py-1.5 text-right">
+                      {label("weight_out", t("weightOut"))}
+                    </th>
+                    <th className="py-1.5 text-right">
+                      {label("weight_sold", t("weightSold"))}
+                    </th>
+                    <th className="py-1.5 text-right">
+                      {label("shrinkage", t("shrinkage"))}
+                    </th>
+                    <th className="py-1.5 text-right">{label("price", t("price"))}</th>
+                    <th className="py-1.5 text-right">{label("amount", t("amount"))}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {voucher.items.map((item, index) => (
+                    <tr key={`${item.rubber_type_id}-${index}`} className="border-b border-dashed">
+                      <td className="py-1.5">
+                        {item.rubber_type_name ?? item.code ?? "—"}
+                      </td>
+                      <td className="py-1.5 text-xs">
+                        {item.lot_voucher_no ?? "—"}
+                        {item.lot_purchase_date ? (
+                          <span className="block text-[10px]">
+                            {item.lot_purchase_date}
+                          </span>
+                        ) : null}
+                      </td>
+                      <td className="py-1.5 text-right tabular-nums">
+                        {formatLb(item.weight_out_lb)}
+                      </td>
+                      <td className="py-1.5 text-right tabular-nums">
+                        {formatLb(item.weight_sold_lb)}
+                      </td>
+                      <td className="py-1.5 text-right tabular-nums">
+                        {formatLb(item.shrinkage_lb)}
+                      </td>
+                      <td className="py-1.5 text-right tabular-nums">
+                        {formatKyats(item.price_per_lb)}
+                      </td>
+                      <td className="py-1.5 text-right font-medium tabular-nums">
+                        {formatKyats(item.line_revenue)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr className="border-b-2 border-black font-semibold">
+                    <td className="py-2" colSpan={2}>
+                      {label("total", t("total"))}
                     </td>
-                    <td className="py-1.5 text-xs">
-                      {item.lot_voucher_no ?? "—"}
-                      {item.lot_purchase_date ? (
-                        <span className="block text-[10px]">
-                          {item.lot_purchase_date}
-                        </span>
-                      ) : null}
+                    <td className="py-2 text-right tabular-nums">
+                      {formatLb(voucher.totals.total_weight_out_lb)}
                     </td>
-                    <td className="py-1.5 text-right tabular-nums">
-                      {formatLb(item.weight_out_lb)}
+                    <td className="py-2 text-right tabular-nums">
+                      {formatLb(voucher.totals.total_weight_sold_lb)}
                     </td>
-                    <td className="py-1.5 text-right tabular-nums">
-                      {formatLb(item.weight_sold_lb)}
+                    <td className="py-2 text-right tabular-nums">
+                      {formatLb(voucher.totals.total_shrinkage_lb)}
                     </td>
-                    <td className="py-1.5 text-right tabular-nums">
-                      {formatLb(item.shrinkage_lb)}
-                    </td>
-                    <td className="py-1.5 text-right tabular-nums">
-                      {formatKyats(item.price_per_lb)}
-                    </td>
-                    <td className="py-1.5 text-right font-medium tabular-nums">
-                      {formatKyats(item.line_revenue)}
+                    <td />
+                    <td className="py-2 text-right tabular-nums">
+                      {formatKyats(voucher.totals.total_revenue)}
                     </td>
                   </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr className="border-b-2 border-black font-semibold">
-                  <td className="py-2" colSpan={2}>
-                    {label("total", t("total"))}
-                  </td>
-                  <td className="py-2 text-right tabular-nums">
-                    {formatLb(voucher.totals.total_weight_out_lb)}
-                  </td>
-                  <td className="py-2 text-right tabular-nums">
-                    {formatLb(voucher.totals.total_weight_sold_lb)}
-                  </td>
-                  <td className="py-2 text-right tabular-nums">
-                    {formatLb(voucher.totals.total_shrinkage_lb)}
-                  </td>
-                  <td />
-                  <td className="py-2 text-right tabular-nums">
-                    {formatKyats(voucher.totals.total_revenue)}
-                  </td>
-                </tr>
-              </tfoot>
-            </table>
+                </tfoot>
+              </table>
+            </div>
 
             {size === "a4" && voucher.subtotals.length > 0 ? (
               <section className="mt-5">

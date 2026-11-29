@@ -6,7 +6,7 @@ const VOUCHER_PAPER_BASE_CLASS =
 /** Shared paper classes for both purchase and sale voucher previews. */
 export function voucherPaperClass(size: VoucherPaperSize): string {
   if (size === "receipt") {
-    return `${VOUCHER_PAPER_BASE_CLASS} max-w-[80mm] p-3 text-xs`;
+    return `${VOUCHER_PAPER_BASE_CLASS} max-w-[80mm] p-2 text-xs`;
   }
 
   return `${VOUCHER_PAPER_BASE_CLASS} max-w-4xl p-6`;

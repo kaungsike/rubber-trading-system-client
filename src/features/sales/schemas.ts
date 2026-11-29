@@ -77,7 +77,7 @@ export function saleFormSchema(messages: ValidationMessages) {
             sellPricePerLb: moneySchema(messages),
           }),
         )
-        .max(50, messages.maxItems),
+        .max(200, messages.maxItems),
       initialPayment: z
         .object({
           enabled: z.boolean(),
