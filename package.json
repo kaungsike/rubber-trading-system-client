@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:core": "playwright test --project=core",
+    "test:e2e:audit": "playwright test --project=audit"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",

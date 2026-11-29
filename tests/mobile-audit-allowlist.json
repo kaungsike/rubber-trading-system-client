@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "description": "Known mobile/audit violations that are allowed (temporarily). Violations NOT in this list will fail the test.",
+  "touchTargets": [],
+  "textClips": [],
+  "tableOverflows": []
+}

@@ -95,6 +95,7 @@ export type Fixture = {
   purchase: PurchaseRecord;
   purchaseDate: string;
   lot: StockLot;
+  lots: StockLot[];
 };
 
 export async function login(
@@ -179,6 +180,7 @@ export async function seedFixture(
     weight?: string;
     price?: number;
     purchaseDate?: string;
+    itemCount?: number;
   } = {},
 ): Promise<Fixture> {
   const suffix = `${Date.now()}${Math.floor(Math.random() * 1000)}`;
@@ -215,13 +217,11 @@ export async function seedFixture(
       seller_id: seller.id,
       purchase_date: purchaseDate,
       note: `E2E fixture ${suffix}`,
-      items: [
-        {
-          rubber_type_id: rubberType.id,
-          weight_in_lb: options.weight ?? "5.00",
-          price_per_lb: options.price ?? 4500,
-        },
-      ],
+      items: Array.from({ length: options.itemCount ?? 1 }, (_, i) => ({
+        rubber_type_id: rubberType.id,
+        weight_in_lb: options.weight ?? "5.00",
+        price_per_lb: options.price ?? 4500 + i * 100,
+      })),
     },
   );
   const stock = await apiCall<Paginated<StockLot>>(
@@ -230,10 +230,9 @@ export async function seedFixture(
     "GET",
     `/stock/lots?q=${encodeURIComponent(purchase.voucher_no)}&per_page=100`,
   );
-  const lot =
-    stock.items.find(
-      (item) => item.voucher_no === purchase.voucher_no,
-    ) ?? stock.items[0];
+  const lots =
+    stock.items.filter((item) => item.voucher_no === purchase.voucher_no);
+  const lot = lots[0] ?? stock.items[0];
 
   if (!lot) {
     throw new Error(`No stock lot found for ${purchase.voucher_no}.`);
@@ -247,6 +246,7 @@ export async function seedFixture(
     purchase,
     purchaseDate,
     lot,
+    lots,
   };
 }
 

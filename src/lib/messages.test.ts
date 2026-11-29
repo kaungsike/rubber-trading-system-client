@@ -46,4 +46,44 @@ describe("message catalogues", () => {
       netProfit: expect.any(String),
     });
   });
+
+  it("no Cyrillic characters in any message catalogue", () => {
+    const cyrillicRe = /[\u0400-\u04FF]/;
+    for (const [, messages] of Object.entries({ en: enMessages, my: myMessages })) {
+      const flat: string[] = [];
+      function walk(value: unknown) {
+        if (typeof value === "string") flat.push(value);
+        else if (value && typeof value === "object" && !Array.isArray(value)) {
+          Object.values(value as Record<string, unknown>).forEach(walk);
+        }
+      }
+      walk(messages);
+      for (const s of flat) {
+        expect(cyrillicRe.test(s)).toBe(false);
+      }
+    }
+  });
+
+  it("U+1031 (MYANMAR VOWEL SIGN E) never appears without a base consonant in my messages", () => {
+    const u1031 = "\u1031";
+    const myFlat: string[] = [];
+    function walk(value: unknown) {
+      if (typeof value === "string") myFlat.push(value);
+      else if (value && typeof value === "object" && !Array.isArray(value)) {
+        Object.values(value as Record<string, unknown>).forEach(walk);
+      }
+    }
+    walk(myMessages);
+    // U+1031 must always be preceded by a Myanmar base consonant (U+1000-U+109F)
+    // or another combining character that can host a vowel sign.
+    const baseConsonantRe = /[\u1000-\u109F\u103E\u103F]/;
+    for (const s of myFlat) {
+      let idx = s.indexOf(u1031);
+      while (idx !== -1) {
+        const before = idx > 0 ? s[idx - 1] : "";
+        expect(baseConsonantRe.test(before)).toBe(true);
+        idx = s.indexOf(u1031, idx + 1);
+      }
+    }
+  });
 });

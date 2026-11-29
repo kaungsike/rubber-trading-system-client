@@ -113,13 +113,13 @@
    never affect the rest of the app. @page rules only take effect in
    paged (print) media, so they are safe at the top level. */
 @page receipt {
-  size: 80mm auto;
-  margin: 5mm 4mm;
+  size: 80mm 297mm;
+  margin: 3mm 2mm;
 }
 
 @page a4 {
   size: A4;
-  margin: 6mm;
+  margin: 3mm;
 }
 
 @media print {
@@ -142,13 +142,107 @@
     width: 100% !important;
     max-width: none !important;
     box-shadow: none !important;
-    padding: 6mm !important;
+    padding: 3mm !important;
+    break-inside: avoid;
+  }
+
+  /* Compact voucher print layout so a typical voucher (3 items, 2 payments)
+     fits on a single A4 page without sacrificing readability (>= ~9pt text). */
+  .print-area header {
+    margin-bottom: 1mm !important;
+    padding-bottom: 1mm !important;
+  }
+
+  .print-area header h1 {
+    font-size: 12pt !important;
+    margin: 0 !important;
+  }
+
+  .print-area header p {
+    font-size: 9pt !important;
+    margin: 0 !important;
+  }
+
+  .print-area dl {
+    margin: 0.5mm 0 !important;
+    gap: 1mm !important;
+  }
+
+  .print-area dt {
+    font-size: 7.5pt !important;
+    margin: 0 !important;
+  }
+
+  .print-area dd {
+    font-size: 9pt !important;
+    margin: 0 !important;
+    line-height: 1.25 !important;
+  }
+
+  .print-area table {
+    font-size: 9pt !important;
+    margin: 0.5mm 0 !important;
+  }
+
+  .print-area table thead {
+    font-size: 7.5pt !important;
+  }
+
+  .print-area table th,
+  .print-area table td {
+    padding: 1.5pt 3pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .print-area section {
+    margin: 1mm 0 !important;
+  }
+
+  .print-area section h2 {
+    font-size: 8pt !important;
+    margin: 0 0 1mm 0 !important;
+    padding-bottom: 1mm !important;
+  }
+
+  .print-area p {
+    font-size: 9pt !important;
+    margin: 0.5mm 0 !important;
+    line-height: 1.25 !important;
+  }
+
+  .print-area .text-center {
+    text-align: center !important;
+  }
+
+  .print-area .border-t {
+    border-top-width: 1px !important;
+    padding-top: 2pt !important;
+    margin-top: 1mm !important;
   }
 
   /* Keep table rows intact across pages and repeat the header row on
      every page of a multi-page voucher. */
   .print-area table tr {
+    page-break-inside: avoid;
     break-inside: avoid;
+  }
+
+  /* Keep small tables (typical vouchers) on one page; long tables still break
+     between rows since page-break-inside: avoid on tr only prevents mid-row splits. */
+  .print-area table {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Keep totals row with table body on the same page. */
+  .print-area table tbody {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .print-area table tfoot {
+    page-break-before: avoid;
+    break-before: avoid;
   }
 
   .print-area table thead {
@@ -172,14 +266,4 @@
   body.print-page-receipt {
     page: receipt;
   }
-
-  /* Keep table rows intact across pages and repeat the header row on
-     every page of a multi-page voucher. */
-  /* article[data-print-size] table tr {
-     break-inside: avoid;
-   }
-
-   article[data-print-size] thead {
-     display: table-header-group;
-   } */
 }

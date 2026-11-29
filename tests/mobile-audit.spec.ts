@@ -50,6 +50,20 @@ let saleId: string | number | null = null;
 let sellerId: string | number | null = null;
 let buyerId: string | number | null = null;
 
+type Allowlist = {
+  version: number;
+  touchTargets: string[];
+  textClips: string[];
+  tableOverflows: string[];
+};
+
+let allowlist: Allowlist;
+
+async function loadAllowlist(): Promise<Allowlist> {
+  const response = await fetch(new URL("./mobile-audit-allowlist.json", import.meta.url).href);
+  return (await response.json()) as Allowlist;
+}
+
 async function postJson(path: string, body: unknown, token: string) {
   const response = await fetch(`${API_URL}${path}`, {
     method: "POST",
@@ -134,15 +148,33 @@ async function ensureSeeded(): Promise<void> {
   saleId = (sale.data as IdRef).id;
 }
 
+function touchTargetKey(box: { width: number; height: number }): string {
+  return `${Math.round(box.width)}x${Math.round(box.height)}`;
+}
+
 async function checkTouchTargets(page: Page) {
   const interactive = await page.locator("button, a, [role='button'], input, select, textarea").all();
+  const violations: string[] = [];
   for (const el of interactive) {
     const box = await el.boundingBox();
     if (box && box.width > 0 && box.height > 0 && box.width < 40 && box.height < 40) {
-      // eslint-disable-next-line no-console
-      console.log(`Touch target too small: ${Math.round(box.width)}x${Math.round(box.height)}`);
+      violations.push(`Touch target too small: ${touchTargetKey(box)}`);
     }
   }
+  const unexpected = violations.filter((v) => !allowlist.touchTargets.includes(v));
+  for (const v of violations) {
+    if (unexpected.includes(v)) {
+      console.log(`VIOLATION (not allowlisted): ${v}`);
+    } else {
+      console.log(`Touch target too small (allowlisted): ${touchTargetKey(boxSize(v))}`);
+    }
+  }
+  expect(unexpected).toEqual([]);
+}
+
+function boxSize(v: string): { width: number; height: number } {
+  const m = v.match(/(\d+)x(\d+)/);
+  return m ? { width: parseInt(m[1], 10), height: parseInt(m[2], 10) } : { width: 0, height: 0 };
 }
 
 async function checkTextClip(page: Page) {
@@ -172,10 +204,15 @@ async function checkTextClip(page: Page) {
     }
     return out;
   });
-  for (const problem of problems) {
-    // eslint-disable-next-line no-console
-    console.log(`Text clip: ${problem}`);
+  const unexpected = problems.filter((p) => !allowlist.textClips.includes(p));
+  for (const p of problems) {
+    if (unexpected.includes(p)) {
+      console.log(`VIOLATION (not allowlisted): Text clip: ${p}`);
+    } else {
+      console.log(`Text clip (allowlisted): ${p}`);
+    }
   }
+  expect(unexpected).toEqual([]);
 }
 
 async function checkTables(page: Page) {
@@ -190,15 +227,19 @@ async function checkTables(page: Page) {
     }
     return out;
   });
-  for (const problem of problems) {
-    // eslint-disable-next-line no-console
-    console.log(`Table: ${problem}`);
+  const unexpected = problems.filter((p) => !allowlist.tableOverflows.includes(p));
+  for (const p of problems) {
+    if (unexpected.includes(p)) {
+      console.log(`VIOLATION (not allowlisted): Table: ${p}`);
+    } else {
+      console.log(`Table overflow (allowlisted): ${p}`);
+    }
   }
+  expect(unexpected).toEqual([]);
 }
 
 async function checkCharts(page: Page) {
   const chartCount = await page.locator("canvas, svg").count();
-  // eslint-disable-next-line no-console
   console.log(`Chart elements found: ${chartCount}`);
   expect(chartCount).toBeGreaterThanOrEqual(0);
 }
@@ -215,6 +256,10 @@ async function auditPage(page: Page) {
 }
 
 test.describe("mobile / tablet audit", () => {
+  test.beforeAll(async () => {
+    allowlist = await loadAllowlist();
+  });
+
   for (const viewport of VIEWPORTS) {
     test.describe(viewport.name, () => {
       test.use({ viewport: { width: viewport.width, height: viewport.height } });
