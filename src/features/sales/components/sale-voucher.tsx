@@ -37,6 +37,19 @@ export function SaleVoucher({ id, autoDownload = false }: SaleVoucherProps) {
     };
   }, [size]);
 
+  // Set CSS custom property for @page size so page.pdf(preferCSSPageSize: true)
+  // picks up the correct size. This must be on :root before print media is emulated.
+  useEffect(() => {
+    document.documentElement.style.setProperty("--voucher-page-width", size === "receipt" ? "80mm" : "210mm");
+    document.documentElement.style.setProperty("--voucher-page-height", size === "receipt" ? "auto" : "297mm");
+    document.documentElement.style.setProperty("--voucher-page-margin", size === "receipt" ? "3mm 2mm" : "3mm");
+    return () => {
+      document.documentElement.style.removeProperty("--voucher-page-width");
+      document.documentElement.style.removeProperty("--voucher-page-height");
+      document.documentElement.style.removeProperty("--voucher-page-margin");
+    };
+  }, [size]);
+
   const query = useSaleVoucher(id, language);
   const voucher = query.data;
 
@@ -166,7 +179,8 @@ export function SaleVoucher({ id, autoDownload = false }: SaleVoucherProps) {
               />
             </dl>
 
-            <table className="w-full border-collapse text-left">
+            <div className="overflow-x-auto no-print">
+              <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-y border-black/40 text-xs uppercase">
                     <th className="py-0.5">{label("rubber_type", t("rubberType"))}</th>
@@ -237,6 +251,7 @@ export function SaleVoucher({ id, autoDownload = false }: SaleVoucherProps) {
                   </tr>
                 </tbody>
               </table>
+            </div>
 
             {size === "a4" && voucher.subtotals.length > 1 ? (
               <section className="mt-0" style={{ breakInside: "avoid" }}>

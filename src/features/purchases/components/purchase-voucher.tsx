@@ -43,6 +43,19 @@ export function PurchaseVoucher({
     };
   }, [size]);
 
+  // Set CSS custom property for @page size so page.pdf(preferCSSPageSize: true)
+  // picks up the correct size. This must be on :root before print media is emulated.
+  useEffect(() => {
+    document.documentElement.style.setProperty("--voucher-page-width", size === "receipt" ? "80mm" : "210mm");
+    document.documentElement.style.setProperty("--voucher-page-height", size === "receipt" ? "auto" : "297mm");
+    document.documentElement.style.setProperty("--voucher-page-margin", size === "receipt" ? "3mm 2mm" : "3mm");
+    return () => {
+      document.documentElement.style.removeProperty("--voucher-page-width");
+      document.documentElement.style.removeProperty("--voucher-page-height");
+      document.documentElement.style.removeProperty("--voucher-page-margin");
+    };
+  }, [size]);
+
   const printedAt = useSyncExternalStore(
     noopSubscribe,
     () => formatPrintedAt(language),
@@ -167,7 +180,8 @@ export function PurchaseVoucher({
               ) : null}
             </dl>
 
-            <table className="w-full border-collapse text-left">
+            <div className="overflow-x-auto no-print">
+              <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-y border-black/40 text-xs uppercase">
                     <th className="py-0.5">
@@ -213,6 +227,7 @@ export function PurchaseVoucher({
                   </tr>
                 </tbody>
               </table>
+            </div>
 
             <div className="mt-0 grid gap-2 sm:grid-cols-3" style={{ breakInside: "avoid" }}>
               <dl className="grid gap-0 grid-cols-1">

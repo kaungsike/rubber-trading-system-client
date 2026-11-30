@@ -107,11 +107,17 @@
   font-family: var(--font-noto-sans-myanmar), var(--font-sans);
 }
 
-/* Named page boxes used only by the voucher print pages. The
-   data-print-size attribute is set on the <article> in both voucher
-   previews (sale-voucher.tsx and purchase-voucher.tsx) so these rules
-   never affect the rest of the app. @page rules only take effect in
-   paged (print) media, so they are safe at the top level. */
+/* Default @page rule using CSS custom properties so page.pdf(preferCSSPageSize: true)
+   picks up the correct size set by the voucher components. Named @page rules
+   (e.g. @page receipt) are ignored by page.pdf(); only the default @page is honored. */
+@page {
+  size: var(--voucher-page-width, A4) var(--voucher-page-height, 297mm);
+  margin: var(--voucher-page-margin, 3mm);
+}
+
+/* Named page boxes used only by the voucher print pages for window.print().
+   The data-print-size attribute is set on the <article> in both voucher
+   previews (sale-voucher.tsx and purchase-voucher.tsx). */
 @page receipt {
   size: 80mm 297mm;
   margin: 3mm 2mm;
