@@ -27,5 +27,18 @@ export default defineConfig({
       testMatch: /mobile-audit\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
     },
+    {
+      name: "clean-data",
+      testMatch: /clean-data\.spec\.ts/,
+      use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:3001" },
+      webServer: {
+        command: "npm run dev:clean",
+        url: "http://localhost:3001",
+        port: 3001,
+        reuseExistingServer: true,
+        timeout: 180_000,
+      },
+      globalSetup: "./tests/global-setup-clean-data.ts",
+    },
   ],
 });

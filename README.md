@@ -56,12 +56,68 @@ Useful routes:
 ## Scripts
 
 ```bash
-npm run dev        # Start the development server
-npm run build      # Production build
-npm run start      # Serve the production build
-npm run lint       # ESLint
-npm run typecheck  # TypeScript with --noEmit
+npm run dev           # Start the development server (port 3000)
+npm run build         # Production build
+npm run start         # Serve the production build
+npm run lint          # ESLint
+npm run typecheck     # TypeScript with --noEmit
+npm run test:e2e      # Run all Playwright tests (core + audit)
+npm run test:e2e:core # Run core tests (form-flow, print)
+npm run test:e2e:audit # Run mobile/tablet audit tests
+npm run test:e2e:clean # Run clean-data tests against e2e API
 ```
+
+## End-to-end (clean-data) testing
+
+The **clean-data** Playwright project tests the client against a **read-only, fixed e2e dataset** provided by the API. It does not modify the database.
+
+### Prerequisites (run once)
+
+1. Create the e2e database in MySQL:
+   ```bash
+   mysql -u root -p -e "CREATE DATABASE rubber_shop_e2e CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+   ```
+
+2. In the API directory, copy the example env, generate a key, and reset the dataset:
+   ```bash
+   cd ../rubber-trading-system-api
+   cp .env.e2e.example .env.e2e
+   php artisan key:generate --env=e2e
+   php artisan e2e:reset --env=e2e
+   ```
+
+3. Start the e2e API (keep it running):
+   ```bash
+   php artisan serve --env=e2e --port=8001
+   ```
+   The API runs on `http://127.0.0.1:8001` with `APP_ENV=e2e` and connects to `rubber_shop_e2e`.
+
+### Running the clean-data tests
+
+```bash
+cd ../rubber-trading-system-client
+npm run test:e2e:clean
+```
+
+This starts a separate Next.js dev server on **port 3001** with `NEXT_PUBLIC_API_URL=http://127.0.0.1:8001/api/v1` passed as a runtime environment variable. The `.env.local` file is **not** modified.
+
+The test suite verifies the exact known dataset:
+- Sale **S-2026-0001**: revenue 22,500, cost 22,500, shrinkage 0.5 lb, gross profit 0, net profit -2,000
+- Profit report (today): revenue 22,500, COGS 22,500, shrinkage 0.5 lb, gross profit 0, net profit -2,000
+- Loss-making sales tab lists S-2026-0001
+- Stock page shows only the unsold 2.00 lb RSS1 lot from P-2026-0002
+- Staff tab shows correct counts per user
+- Sale voucher (JSON and print) shows no cost and no profit fields
+- All assertions pass in both English and Myanmar
+- Dashboard today figures match the dataset
+
+If the global setup fails, it prints a clear message telling you to run `php artisan e2e:reset --env=e2e` and start the API with `php artisan serve --env=e2e --port=8001`.
+
+### Important notes
+
+- The existing `test:e2e:core` and `test:e2e:audit` projects run against the **local development API** (port 8000) and are **never** run against the e2e API.
+- The clean-data tests are read-only. They can be re-run without resetting the database.
+- The e2e API CORS origins include `http://localhost:3001` (configured in `.env.e2e.example`).
 
 ## Project structure
 

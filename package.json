@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:clean": "cross-env NEXT_PUBLIC_API_URL=http://127.0.0.1:8001/api/v1 next dev -p 3001",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -12,7 +13,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:core": "playwright test --project=core",
-    "test:e2e:audit": "playwright test --project=audit"
+    "test:e2e:audit": "playwright test --project=audit",
+    "test:e2e:clean": "playwright test --project=clean-data"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",
@@ -42,6 +44,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cross-env": "^10.1.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "pdf-lib": "^1.17.1",
