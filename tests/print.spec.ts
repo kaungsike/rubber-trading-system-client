@@ -220,7 +220,7 @@ test.describe("voucher print page sizes (@page rules)", () => {
     }
   }
 
-  test("long voucher (25 items) prints at correct A4 page size", async ({ page, request }) => {
+test("long voucher (25 items) prints at correct A4 page size", async ({ page, request }) => {
     const owner = await login(request, OWNER_CREDENTIALS);
     const purchase = await createPrintPurchase(request, owner, { itemCount: 25, paymentCount: 1 });
 
@@ -245,9 +245,47 @@ test.describe("voucher print page sizes (@page rules)", () => {
       const pagesWithHeader = pageTexts.filter((t) =>
         t.replace(/\s+/g, " ").toLowerCase().includes(headerText),
       );
-       
+        
       console.log(`HEADER ON PAGES: ${pagesWithHeader.length}`);
       expect(pagesWithHeader.length).toBeGreaterThan(1);
     }
+  });
+
+  test("very long voucher (50 items) prints with correct A4 page size and header repeat", async ({ page, request }) => {
+    const owner = await login(request, OWNER_CREDENTIALS);
+    const purchase = await createPrintPurchase(request, owner, { itemCount: 50, paymentCount: 1 });
+
+    await signIn(page.context(), page, owner);
+    await openPrintPage(page, `/purchases/${purchase.id}/print`, "a4", "en");
+
+    const buffer = await page.pdf({ printBackground: true, preferCSSPageSize: true });
+    const sizes = await pdfPageSizes(buffer);
+    const pageTexts = await pdfPagesText(buffer);
+
+    console.log(`VERY LONG VOUCHER (50 items, A4): ${sizes.length} page(s)`);
+
+    expect(sizes.length).toBeGreaterThanOrEqual(1);
+    for (const size of sizes) {
+      expect(size.width).toBeCloseTo(A4_WIDTH_PT, 0);
+    }
+
+    // If multi-page, the table header should repeat on subsequent pages.
+    if (sizes.length > 1) {
+      const headerText = "rubber type";
+      const pagesWithHeader = pageTexts.filter((t) =>
+        t.replace(/\s+/g, " ").toLowerCase().includes(headerText),
+      );
+        
+      console.log(`HEADER ON PAGES: ${pagesWithHeader.length}`);
+      expect(pagesWithHeader.length).toBe(sizes.length);
+    }
+
+    // Totals should appear only on the last page.
+    const totalText = "total";
+    const pagesWithTotal = pageTexts.filter((t) =>
+      t.replace(/\s+/g, " ").toLowerCase().includes(totalText),
+    );
+    console.log(`TOTAL ON PAGES: ${pagesWithTotal.length}`);
+    expect(pagesWithTotal.length).toBe(1);
   });
 });

@@ -7,22 +7,14 @@
     "Touch target too small: 32x32",
     "Touch target too small: 1x1",
     "Touch target too small: 16x16",
-    "Touch target too small: 32x36",
     "Touch target too small: 20x20"
   ],
   "textClips": [
+    "clipped: 59,423,747 Ks at 33,618",
     "clipped: 162,636 Ks at 33,618",
-    "clipped: 162,636 Ks at 407,1014",
-    "clipped: 51,236,547 Ks at 33,618",
-    "clipped: 92,329,046 Ks at 41,1014",
-    "clipped: linked costs (transport, labor, loading, at 49,1002",
     "clipped: Note at 41,629",
     "clipped: To at 173,629",
     "clipped: မှတ်ချက် at 41,629"
   ],
-  "tableOverflows": [
-    "table overflow: width 566px, right edge 583px > 390px",
-    "table overflow: width 413px, right edge 455px > 390px",
-    "table overflow: width 595px, right edge 612px > 390px"
-  ]
+  "tableOverflows": []
 }
