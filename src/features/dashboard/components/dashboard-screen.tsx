@@ -8,6 +8,7 @@ import {
   ShoppingCart,
   Tags,
   TrendingUp,
+  Package,
 } from "lucide-react";
 
 import { DocumentPaymentStatusBadge } from "@/components/shared/document-payment-status-badge";
@@ -259,6 +260,13 @@ export function DashboardScreen() {
           value={formatLb(data.stock.remaining_lb)}
           hint={formatKyats(data.stock.cost_value)}
         />
+        <Link href="/stock" className="no-underline">
+          <StatCard
+            label={t("cards.stockValue")}
+            value={formatKyats(data.stock.cost_value)}
+            hint={formatLb(data.stock.remaining_lb)}
+          />
+        </Link>
         <StatCard
           label={t("cards.unpaidToSellers")}
           value={formatKyats(data.balances.unpaid_to_sellers)}

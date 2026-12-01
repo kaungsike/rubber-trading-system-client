@@ -558,6 +558,7 @@
       "monthRevenue": "This month's revenue",
       "monthNetProfit": "This month's net profit",
       "stock": "Current stock",
+      "stockValue": "Stock value",
       "unpaidToSellers": "Unpaid to sellers",
       "unreceivedFromBuyers": "Unreceived from buyers",
       "count": "{count, plural, one {# voucher} other {# vouchers}}"
@@ -849,6 +850,80 @@
       "linkedCosts": "Linked costs",
       "netProfit": "Net profit",
       "empty": "No loss-making sales in this period."
+    }
+  },
+  "stock": {
+    "title": "Stock",
+    "description": "View current stock by rubber type and lot.",
+    "summary": {
+      "remainingLb": "Remaining (lb)",
+      "stockValue": "Stock value",
+      "lotCount": "Lots",
+      "avgCostPerLb": "Avg cost / lb",
+      "grandTotal": "Grand total"
+    },
+    "lots": {
+      "purchaseVoucher": "Purchase voucher",
+      "purchaseDate": "Purchase date",
+      "age": "Age",
+      "days": "days",
+      "seller": "Seller",
+      "rubberType": "Rubber type",
+      "weightIn": "Weight in (lb)",
+      "remainingLb": "Remaining (lb)",
+      "pricePerLb": "Buy price / lb",
+      "remainingValue": "Remaining value",
+      "oldStock": "Old stock",
+      "oldStockBadge": "Stock older than 30 days",
+      "deletedTag": "Deleted",
+      "noLots": "No lots found."
+    },
+    "filters": {
+      "title": "Filters",
+      "rubberType": "Rubber type",
+      "seller": "Seller",
+      "voucherNo": "Voucher no.",
+      "voucherPlaceholder": "Search voucher no.",
+      "includeEmpty": "Include empty lots",
+      "includeEmptyLabel": "Show exhausted lots",
+      "dateRange": "Purchase date range",
+      "fromPlaceholder": "From date",
+      "toPlaceholder": "To date",
+      "allTypes": "All rubber types",
+      "allSellers": "All sellers",
+      "showEmpty": "Show empty types"
+    },
+    "drawer": {
+      "title": "Lot details: {voucher}",
+      "purchaseVoucher": "Purchase voucher",
+      "purchaseDate": "Purchase date",
+      "seller": "Seller",
+      "rubberType": "Rubber type",
+      "weightIn": "Weight in (lb)",
+      "remainingLb": "Remaining (lb)",
+      "buyPrice": "Buy price / lb",
+      "remainingValue": "Remaining value",
+      "age": "Age (days)",
+      "days": "days",
+      "deletedTag": "Deleted",
+      "saleHistory": "Sale history",
+      "saleVoucher": "Sale voucher",
+      "saleDate": "Sale date",
+      "buyer": "Buyer",
+      "weightOut": "Weight out (lb)",
+      "weightSold": "Weight sold (lb)",
+      "shrinkage": "Shrinkage (lb)",
+      "sellPrice": "Sell price / lb",
+      "revenue": "Revenue",
+      "cost": "Cost",
+      "noSales": "No sales have used this lot."
+    },
+    "emptyState": {
+      "noStock": "No stock available."
+    },
+    "exportCsv": "Export CSV",
+    "error": {
+      "loading": "Failed to load stock data."
     }
   },
   "help": {
