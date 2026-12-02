@@ -86,4 +86,74 @@ describe("message catalogues", () => {
       }
     }
   });
+
+  it("no my value is written in Latin letters without Myanmar script", () => {
+    const myanmarRe = /[\u1000-\u109F]/;
+    const latinRe = /[A-Za-z]/;
+
+    // Short allowlist of technical tokens and proper nouns that may stay in
+    // Latin letters, each with the reason it is allowed.
+    const allowed: { token: string; reason: string }[] = [
+      { token: "lb", reason: "pound unit" },
+      { token: "Ks", reason: "kyat currency symbol" },
+      { token: "MMK", reason: "kyat ISO currency code" },
+      { token: "RSS1", reason: "rubber grade code" },
+      { token: "RSS2", reason: "rubber grade code" },
+      { token: "RSS3", reason: "rubber grade code" },
+      { token: "RSS4", reason: "rubber grade code" },
+      { token: "RSS5", reason: "rubber grade code" },
+      { token: "PDF", reason: "document file format" },
+      { token: "CSV", reason: "spreadsheet file format" },
+      { token: "A4", reason: "paper size" },
+      { token: "80mm", reason: "receipt paper width" },
+      { token: "COGS", reason: "accounting acronym for cost of goods sold" },
+      { token: "RTS", reason: "application brand acronym" },
+      { token: "English", reason: "proper name of the English language" },
+    ];
+
+    function stripAllowed(value: string): string {
+      let out = value;
+      // Drop email addresses and URLs first.
+      out = out.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "");
+      out = out.replace(/https?:\/\/\S+/g, "");
+      out = out.replace(/www\.\S+/g, "");
+      for (const { token } of allowed) {
+        out = out.split(token).join("");
+      }
+      // Drop digits, spaces and punctuation; only letters matter here.
+      out = out.replace(/[0-9]/g, "");
+      out = out.replace(/[\s.,:%/\\\-–—()\[\]{}$€£¥₩]/g, "");
+      return out;
+    }
+
+    const offenders: { key: string; value: string }[] = [];
+    function walk(value: unknown, prefix: string) {
+      if (typeof value === "string") {
+        if (
+          latinRe.test(value) &&
+          !myanmarRe.test(value) &&
+          latinRe.test(stripAllowed(value))
+        ) {
+          offenders.push({ key: prefix, value });
+        }
+      } else if (value && typeof value === "object" && !Array.isArray(value)) {
+        for (const [key, nested] of Object.entries(
+          value as Record<string, unknown>,
+        )) {
+          walk(nested, prefix ? `${prefix}.${key}` : key);
+        }
+      } else if (Array.isArray(value)) {
+        value.forEach((nested, index) => walk(nested, `${prefix}[${index}]`));
+      }
+    }
+    walk(myMessages, "");
+
+    const summary = offenders
+      .map((o) => `${o.key} = ${JSON.stringify(o.value)}`)
+      .join("\n");
+    expect(
+      offenders,
+      `my.json values without Myanmar script (rewrite in Burmese):\n${summary}`,
+    ).toEqual([]);
+  });
 });

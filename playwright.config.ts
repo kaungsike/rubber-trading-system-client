@@ -19,7 +19,7 @@ export default defineConfig({
   projects: [
     {
       name: "core",
-      testMatch: /.*(form-flow|print).*\.spec\.ts/,
+      testMatch: /.*(form-flow|print|help).*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
     },
     {

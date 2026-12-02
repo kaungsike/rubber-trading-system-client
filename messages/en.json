@@ -929,77 +929,134 @@
   "help": {
     "title": "Help & guide",
     "description": "How to record purchases, sales, and manage your rubber trading records.",
+    "searchPlaceholder": "Search the guide...",
+    "noResults": "No sections match your search.",
+    "fieldHelpTitle": "Field help",
     "sections": {
-      "recordPurchase": "Record a purchase",
-      "recordSale": "Record a sale",
-      "weightsAndProfit": "Weights and profit explained",
-      "reports": "Reports",
-      "settings": "Settings"
+      "gettingStarted": "Getting started and roles",
+      "dailyPrices": "Setting daily prices",
+      "recordPurchase": "Recording a purchase and paying a seller",
+      "printingVouchers": "Printing vouchers (A4 and 80mm)",
+      "stockAndLots": "Understanding stock and lots",
+      "sellingToCompany": "Selling to a company",
+      "costsAndExpenses": "Costs and expenses",
+      "profitReports": "Reading profit reports",
+      "staffAccountability": "Staff accountability",
+      "backupsAndHelp": "Backups and what to do if something looks wrong"
     },
     "guide": {
+      "gettingStarted": {
+        "intro": "The system has two roles. The owner manages everything; the accountant records daily work. Sign in with the account the owner gives you.",
+        "steps": [
+          "Ask the owner for your login email and password.",
+          "Sign in on the login page. The owner sees every page; the accountant sees the daily work pages but not the owner-only settings.",
+          "Use the sidebar to open a page. Use the language menu to switch between English and Myanmar.",
+          "If a page says you have no permission, ask the owner to change your role."
+        ]
+      },
+      "dailyPrices": {
+        "intro": "Set a price per lb for each active rubber type every day. Purchases and sales use the price for their own date.",
+        "steps": [
+          "Open Prices.",
+          "Choose the date. The grid shows every active rubber type.",
+          "Type the price per lb (Ks) for each type.",
+          "Use Copy prices to copy an earlier date, or Save prices to keep the day.",
+          "If a type is missing, add it in Rubber types first."
+        ]
+      },
       "recordPurchase": {
-        "intro": "Record a purchase voucher to track rubber bought from a seller, including weight, price, and payments.",
+        "intro": "Record what you buy from a seller. You can pay in full now, pay part now, or pay later.",
         "steps": [
-          "Go to Purchases > New purchase.",
-          "Choose a seller and enter the voucher date.",
-          "Add items: choose a rubber type, enter weight in lb and price per lb.",
-          "Optionally record an initial payment and costs (transport, labor, loading, other).",
-          "Review the total and save."
+          "Open Purchases > New purchase.",
+          "Choose the seller and the voucher date.",
+          "Add items: pick a rubber type, then enter weight in lb and price per lb.",
+          "Enter an initial payment. Leave it at 0 to pay later; a smaller amount is a partial payment.",
+          "Add costs (transport, labor, loading, other) if there are any.",
+          "Review the total and save. The voucher number is created for you.",
+          "To pay later, open the purchase and use Add payment. Each payment lowers the balance."
         ]
       },
-      "recordSale": {
-        "intro": "Record a sale voucher to track rubber sold to a buyer and calculate profit.",
+      "printingVouchers": {
+        "intro": "Print a voucher for the seller or the buyer. Choose A4 for a full page or 80mm for a receipt.",
         "steps": [
-          "Go to Sales > New sale.",
-          "Choose a buyer and select stock lots, or enter weight out manually.",
-          "Enter the weight sold (lb). Weight sold must not exceed weight out.",
-          "Shrinkage is calculated automatically as weight out minus weight sold.",
-          "Set the sell price per lb. Gross profit is revenue minus cost of goods sold.",
-          "Add linked costs if needed. Net profit is gross profit minus linked costs.",
-          "Review and save the sale."
+          "Open the purchase or the sale.",
+          "Click Print voucher.",
+          "Choose the paper size: A4 or 80mm receipt.",
+          "Choose the voucher language (English or Myanmar).",
+          "Print, or download as PDF. The buttons are hidden on the printed copy."
         ]
       },
-      "weightsAndProfit": {
-        "intro": "Weight out is the total rubber taken from stock. Weight sold is the rubber actually sold to the buyer. Shrinkage is weight out minus weight sold. Gross profit is revenue minus cost of goods sold. Net profit is gross profit minus linked costs.",
-        "steps": []
-      },
-      "reports": {
-        "intro": "View profit, sales, purchases, stock, balances, expenses, rubber types, staff activity, and loss-making sales reports.",
+      "stockAndLots": {
+        "intro": "Stock is the rubber you still have. Each purchase creates a lot with its own buy price and age.",
         "steps": [
-          "Go to Reports and choose a tab and period.",
-          "Use CSV export to download the data.",
-          "Server-side totals are shown for the selected period."
+          "Open Stock to see the remaining weight and value by rubber type.",
+          "Each lot shows its purchase voucher, date, seller, weight in, and remaining weight.",
+          "Age is how many days the lot has been in stock. Lots older than 30 days are marked as old stock.",
+          "Open a lot to see its sale history and remaining value.",
+          "A lot with zero remaining is used up; turn on Show empty lots to include it."
         ]
       },
-      "settings": {
-        "intro": "Manage shop details, logo, and default language. Owner role only.",
+      "sellingToCompany": {
+        "intro": "Sell to a company (buyer). Choose which stock to sell in one of four ways, then enter weight out and weight sold.",
         "steps": [
-          "Go to Settings.",
-          "Edit shop name, address, phone, and default language.",
-          "Upload or remove the shop logo (PNG, JPG, WEBP, up to 2 MB).",
-          "Save your changes."
+          "Open Sales > New sale and choose the company (buyer).",
+          "Choose how to pick the stock: all stock, a date range, a rubber type, or manual selection.",
+          "Weight out is the total rubber taken from stock. Weight sold is what the buyer actually receives.",
+          "Enter the weight sold (lb). It cannot be more than weight out.",
+          "Shrinkage is weight out minus weight sold, worked out for you.",
+          "Enter the sell price per lb and add any linked costs.",
+          "Review gross profit and net profit, then save."
+        ]
+      },
+      "costsAndExpenses": {
+        "intro": "Costs are the extra money you spend, such as transport, labor, or loading. Link a cost to a purchase or sale, or keep it general.",
+        "steps": [
+          "Open Expenses > New expense.",
+          "Choose a category: transport, labor, loading, or other.",
+          "Enter the amount (Ks) and the date.",
+          "Optionally link it to a purchase or sale voucher.",
+          "Save. A linked cost reduces the profit of that voucher."
+        ]
+      },
+      "profitReports": {
+        "intro": "Profit reports show what you earned and spent. Gross profit is revenue minus cost of goods sold. Net profit is gross profit minus linked costs. A sale is loss-making when its net profit is below zero.",
+        "steps": [
+          "Open Reports > Profit and choose a period.",
+          "Revenue, COGS, gross profit, and shrinkage use the sale date. Expenses use the expense date.",
+          "Worked example: buy 5 lb of RSS1 at 4,500 Ks per lb (22,500 Ks in total).",
+          "Sell with weight out 5 lb and weight sold 4.5 lb at 5,000 Ks per lb. Revenue is 4.5 x 5,000 = 22,500 Ks.",
+          "Cost of goods sold is the weight out, 5 x 4,500 = 22,500 Ks, so gross profit is 0 Ks.",
+          "Add 2,000 Ks for transport. Net profit is 0 - 2,000 = -2,000 Ks, which is a loss.",
+          "Use the Loss-making sales tab to find sales whose net profit is negative."
+        ]
+      },
+      "staffAccountability": {
+        "intro": "Every record shows who made it. The owner can see which staff member recorded each purchase, sale, payment, and expense.",
+        "steps": [
+          "Open Reports > Staff.",
+          "Choose a period to see the activity of each user.",
+          "Each row shows the user, the role, and the counts of purchases, sales, payments, and expenses.",
+          "Open a voucher to see the name of the person who prepared it.",
+          "If a record looks wrong, ask the owner to review the staff report."
+        ]
+      },
+      "backupsAndHelp": {
+        "intro": "Keep your data safe. If a figure looks wrong, check the date and the linked vouchers before changing anything.",
+        "steps": [
+          "Ask the owner to back up the database regularly.",
+          "If a total looks wrong, check that the date and the period are correct.",
+          "Open the voucher and check its payments and linked costs.",
+          "Do not delete a record that has payments or used stock; ask the owner.",
+          "If something still looks wrong, tell the owner which voucher it is and what you expected."
         ]
       }
-    },
-    "workedExample": {
-      "title": "Worked example: recording a sale",
-      "intro": "Follow these steps to record a sale and see how weight out, weight sold, shrinkage, gross profit, and net profit are calculated.",
-      "steps": [
-        "Open Sales > New sale and choose a buyer.",
-        "Choose a lot or enter the weight out (lb). Weight out is the total rubber you take from stock.",
-        "Enter the weight sold (lb). Weight sold is the rubber you actually sell to the buyer.",
-        "Shrinkage is calculated automatically: weight out minus weight sold.",
-        "Enter the sell price per lb. Gross profit is revenue minus cost of goods sold (COGS).",
-        "Add any linked costs (transport, labor, loading, other). Net profit is gross profit minus linked costs.",
-        "Review the figures and save the sale."
-      ]
     },
     "tooltip": {
       "weightOut": "Weight out: the total rubber taken from stock for this sale, in pounds (lb).",
       "weightSold": "Weight sold: the rubber actually sold to the buyer, in pounds (lb).",
-      "shrinkage": "Shrinkage: weight out minus weight sold. Represents rubber lost, wasted, or not sold.",
+      "shrinkage": "Shrinkage: weight out minus weight sold. Rubber lost, wasted, or not sold.",
       "grossProfit": "Gross profit: revenue minus cost of goods sold (COGS) for the sale lines.",
-      "netProfit": "Net profit: gross profit minus linked costs such as transport, labor, loading, and other expenses."
+      "netProfit": "Net profit: gross profit minus linked costs such as transport, labor, loading, and other."
     }
   }
 }

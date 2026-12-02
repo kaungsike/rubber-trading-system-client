@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
-import { ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
+import { ChevronDown, ChevronUp, HelpCircle, Search } from "lucide-react";
 
 import enMessages from "../../../../messages/en.json";
 import myMessages from "../../../../messages/my.json";
@@ -15,12 +15,11 @@ type Locale = "en" | "my";
 type HelpMessages = {
   title: string;
   description: string;
+  searchPlaceholder: string;
+  noResults: string;
+  fieldHelpTitle: string;
   sections: Record<string, string>;
-  guide: Record<
-    string,
-    { intro: string; steps: string[] }
-  >;
-  workedExample: { title: string; intro: string; steps: string[] };
+  guide: Record<string, { intro: string; steps: string[] }>;
   tooltip: Record<string, string>;
 };
 
@@ -37,6 +36,7 @@ function getMessages(locale: Locale): HelpMessages {
 
 export default function HelpPage() {
   const [openIds, setOpenIds] = useState<Set<string>>(new Set());
+  const [query, setQuery] = useState("");
 
   // The <html lang> attribute is set by next-intl from the locale cookie.
   const locale = ((typeof window !== "undefined"
@@ -45,38 +45,27 @@ export default function HelpPage() {
 
   const messages = getMessages(locale);
 
-  const items: AccordionItem[] = [
-    {
-      id: "recordPurchase",
-      label: messages.sections.recordPurchase,
-      intro: messages.guide.recordPurchase.intro,
-      steps: messages.guide.recordPurchase.steps,
-    },
-    {
-      id: "recordSale",
-      label: messages.sections.recordSale,
-      intro: messages.guide.recordSale.intro,
-      steps: messages.guide.recordSale.steps,
-    },
-    {
-      id: "weightsAndProfit",
-      label: messages.sections.weightsAndProfit,
-      intro: messages.guide.weightsAndProfit.intro,
-      steps: messages.guide.weightsAndProfit.steps,
-    },
-    {
-      id: "reports",
-      label: messages.sections.reports,
-      intro: messages.guide.reports.intro,
-      steps: messages.guide.reports.steps,
-    },
-    {
-      id: "settings",
-      label: messages.sections.settings,
-      intro: messages.guide.settings.intro,
-      steps: messages.guide.settings.steps,
-    },
-  ];
+  const items: AccordionItem[] = useMemo(
+    () =>
+      Object.keys(messages.sections).map((id) => ({
+        id,
+        label: messages.sections[id],
+        intro: messages.guide[id].intro,
+        steps: messages.guide[id].steps,
+      })),
+    [messages],
+  );
+
+  const visibleItems = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return items;
+    return items.filter((item) =>
+      [item.label, item.intro, ...item.steps]
+        .join(" ")
+        .toLowerCase()
+        .includes(needle),
+    );
+  }, [items, query]);
 
   const isOpen = (id: string) => openIds.has(id);
   const toggle = (id: string) =>
@@ -100,9 +89,27 @@ export default function HelpPage() {
         description={messages.description}
       />
 
+      <div className="relative">
+        <Search
+          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          aria-hidden="true"
+        />
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={messages.searchPlaceholder}
+          aria-label={messages.searchPlaceholder}
+          className="w-full rounded-md border bg-background py-2 pl-9 pr-3 text-sm outline-none focus:ring-2 focus:ring-ring"
+        />
+      </div>
+
       <Card>
         <CardContent className="space-y-3">
-          {items.map((item) => {
+          {visibleItems.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{messages.noResults}</p>
+          ) : null}
+          {visibleItems.map((item) => {
             const expanded = isOpen(item.id);
             return (
               <Card key={item.id} className="border">
@@ -123,16 +130,11 @@ export default function HelpPage() {
                   <CardContent className="p-3 space-y-2 text-sm leading-relaxed">
                     <p className="text-muted-foreground">{item.intro}</p>
                     {item.steps.length > 0 ? (
-                      <>
-                        <p className="font-semibold text-xs text-muted-foreground uppercase tracking-wider">
-                          Steps
-                        </p>
-                        <ol className="list-disc list-inside space-y-1 text-sm">
-                          {item.steps.map((step, index) => (
-                            <li key={index}>{step}</li>
-                          ))}
-                        </ol>
-                      </>
+                      <ol className="list-decimal list-inside space-y-1 text-sm">
+                        {item.steps.map((step, index) => (
+                          <li key={index}>{step}</li>
+                        ))}
+                      </ol>
                     ) : null}
                   </CardContent>
                 ) : null}
@@ -144,41 +146,24 @@ export default function HelpPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">{messages.workedExample.title}</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <p className="text-sm leading-relaxed">{messages.workedExample.intro}</p>
-          <ol className="list-decimal list-inside space-y-1 text-sm leading-relaxed">
-            {messages.workedExample.steps.map((step, index) => (
-              <li key={index}>{step}</li>
-            ))}
-          </ol>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Field help</CardTitle>
+          <CardTitle className="text-base">{messages.fieldHelpTitle}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2 text-sm leading-relaxed">
-          <dl className="space-y-2">
-            {([
-              { key: "weightOut", label: "Weight out" },
-              { key: "weightSold", label: "Weight sold" },
-              { key: "shrinkage", label: "Shrinkage" },
-              { key: "grossProfit", label: "Gross profit" },
-              { key: "netProfit", label: "Net profit" },
-            ] as { key: keyof HelpMessages["tooltip"]; label: string }[]).map(
-              (field) => (
-                <div key={field.key} className="flex flex-col gap-1">
-                  <dt className="font-medium">{field.label}</dt>
-                  <dd className="text-muted-foreground">
-                    {messages.tooltip[field.key]}
-                  </dd>
-                </div>
-              ),
-            )}
-          </dl>
+          <ul className="list-disc list-inside space-y-1">
+            {(
+              [
+                "weightOut",
+                "weightSold",
+                "shrinkage",
+                "grossProfit",
+                "netProfit",
+              ] as (keyof HelpMessages["tooltip"])[]
+            ).map((key) => (
+              <li key={key} className="text-muted-foreground">
+                {messages.tooltip[key]}
+              </li>
+            ))}
+          </ul>
         </CardContent>
       </Card>
     </div>
