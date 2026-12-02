@@ -118,6 +118,7 @@ If the global setup fails, it prints a clear message telling you to run `php art
 - The existing `test:e2e:core` and `test:e2e:audit` projects run against the **local development API** (port 8000) and are **never** run against the e2e API.
 - The clean-data tests are read-only. They can be re-run without resetting the database.
 - The e2e API CORS origins include `http://localhost:3001` (configured in `.env.e2e.example`).
+- The API README documents two different stock shapes: the dedicated `GET /stock/summary`, `/stock/valuation`, and `/stock/lots` endpoints (used by the **Stock** screen) return `data.items` / `data.grand_total` and lots keyed by `voucher_no` / `age_in_days`; the `GET /reports/stock` endpoint (used by the **Reports → Stock** tab) returns `data.summary` / `data.grand_total` / `data.items` with lots keyed by `purchase_voucher` / `age_days`. Do not interchange them.
 
 ## Project structure
 

@@ -1,6 +1,7 @@
-import { expect, test, type APIRequestContext, type BrowserContext, type Page } from "@playwright/test";
+import { expect, test, type APIRequestContext } from "@playwright/test";
 
-import { BASE_URL, collectBrowserErrors, signIn } from "./support/ui";
+import { collectBrowserErrors, signIn } from "./support/ui";
+import { ensureE2eServer, stopE2eServer } from "./support/e2e-server";
 import type { Session } from "./support/api";
 
 const E2E_API_URL = "http://127.0.0.1:8001/api/v1";
@@ -135,6 +136,18 @@ type StockSummary = {
   grand_total: { remaining_lb: string; cost_value: number; lot_count: number };
 };
 
+type SaleVoucher = {
+  voucher_no: string;
+  totals: {
+    total_revenue: number;
+    total_cost?: number;
+    gross_profit?: number;
+    net_profit?: number;
+    linked_costs_total?: number;
+  };
+  items: Array<Record<string, unknown>>;
+};
+
 type ByUserReport = {
   items: Array<{
     user_id: number;
@@ -161,6 +174,7 @@ test.describe("clean-data: read-only assertions against known e2e dataset", () =
   let saleId: number | string;
 
   test.beforeAll(async ({ playwright }) => {
+    await ensureE2eServer();
     api = await playwright.request.newContext();
     owner = await e2eLogin(api, E2E_OWNER_CREDENTIALS);
     accountant = await e2eLogin(api, E2E_ACCOUNTANT_CREDENTIALS);
@@ -179,6 +193,7 @@ test.describe("clean-data: read-only assertions against known e2e dataset", () =
 
   test.afterAll(async () => {
     await api?.dispose();
+    stopE2eServer();
   });
 
   async function profitReport(): Promise<ProfitReport> {
@@ -211,8 +226,8 @@ test.describe("clean-data: read-only assertions against known e2e dataset", () =
     return e2eApiCall<ByUserReport>(api, owner, "GET", "/reports/by-user?period=this_year");
   }
 
-  async function getSaleVoucher(lang: "en" | "my"): Promise<Record<string, unknown>> {
-    return e2eApiCall<Record<string, unknown>>(api, owner, "GET", `/sales/${saleId}/voucher?lang=${lang}`);
+  async function getSaleVoucher(lang: "en" | "my"): Promise<SaleVoucher> {
+    return e2eApiCall<SaleVoucher>(api, owner, "GET", `/sales/${saleId}/voucher?lang=${lang}`);
   }
 
   test("known sale S-2026-0001 has exact expected figures via API", async () => {
@@ -334,7 +349,7 @@ test.describe("clean-data: read-only assertions against known e2e dataset", () =
     expect(voucher.totals.net_profit).not.toBeDefined();
     expect(voucher.totals.linked_costs_total).not.toBeDefined();
 
-    const items = voucher.items as Array<Record<string, unknown>>;
+    const items = voucher.items;
     expect(items.length).toBe(1);
     expect(items[0].line_revenue).toBe(22500);
     expect(items[0].line_cost).not.toBeDefined();
@@ -351,7 +366,7 @@ test.describe("clean-data: read-only assertions against known e2e dataset", () =
     expect(voucher.totals.net_profit).not.toBeDefined();
     expect(voucher.totals.linked_costs_total).not.toBeDefined();
 
-    const items = voucher.items as Array<Record<string, unknown>>;
+    const items = voucher.items;
     expect(items.length).toBe(1);
     expect(items[0].line_revenue).toBe(22500);
     expect(items[0].line_cost).not.toBeDefined();

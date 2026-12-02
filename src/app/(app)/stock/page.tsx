@@ -59,8 +59,8 @@ export default function StockPage() {
   const lotsQuery = useStockLots(filters);
   const lotDetail = useStockLotDetail(selectedLotId, !!selectedLotId);
 
-  const sellers = useSellers({ per_page: 1000, is_active: true, trashed: "with" });
-  const rubberTypes = useRubberTypes({ per_page: 1000, is_active: true, trashed: "with" });
+  const sellers = useSellers({ per_page: 100, is_active: true, trashed: "with" });
+  const rubberTypes = useRubberTypes({ per_page: 100, is_active: true, trashed: "with" });
 
   const handleFilterChange = useCallback((newFilters: StockLotsParams) => {
     setFilters((prev) => ({ ...prev, ...newFilters }));

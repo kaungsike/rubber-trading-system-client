@@ -28,17 +28,14 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
     {
+      // The clean-data project runs against the e2e API (port 8001). Its specs
+      // start the `dev:clean` client on port 3001 themselves (see
+      // tests/support/e2e-server.ts) because Next 16 allows only one dev server
+      // per project directory, so a top-level `webServer` would break the
+      // `core` project's external :3000 server.
       name: "clean-data",
-      testMatch: /clean-data\.spec\.ts/,
+      testMatch: /.*(clean-data|page-load-4xx).*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:3001" },
-      webServer: {
-        command: "npm run dev:clean",
-        url: "http://localhost:3001",
-        port: 3001,
-        reuseExistingServer: true,
-        timeout: 180_000,
-      },
-      globalSetup: "./tests/global-setup-clean-data.ts",
     },
   ],
 });

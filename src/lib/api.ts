@@ -64,6 +64,46 @@ function getErrorCode(payload: unknown): string | undefined {
   return undefined;
 }
 
+function firstMessage(value: unknown): string | undefined {
+  if (typeof value === "string") {
+    return value;
+  }
+
+  if (Array.isArray(value)) {
+    return firstMessage(value[0]);
+  }
+
+  return undefined;
+}
+
+/**
+ * Return the first per-field validation message from an errors object so the
+ * toast can show something more specific than the generic "The given data was
+ * invalid." message. Per-field errors are still applied to form inputs by
+ * `applyApiErrors`; this only improves the global toast text.
+ */
+function firstFieldMessage(payload: unknown): string | undefined {
+  const errors = isEnvelope(payload) ? payload.errors : payload;
+
+  if (!errors || typeof errors !== "object" || Array.isArray(errors)) {
+    return undefined;
+  }
+
+  for (const [key, value] of Object.entries(errors as Record<string, unknown>)) {
+    if (key === "error_code") {
+      continue;
+    }
+
+    const message = firstMessage(value);
+
+    if (message) {
+      return message;
+    }
+  }
+
+  return undefined;
+}
+
 function fallbackMessage(
   locale: string,
   status: number | undefined,
@@ -136,6 +176,7 @@ api.interceptors.response.use(
     if (isEnvelope(payload)) {
       if (!payload.success) {
         const message =
+          firstFieldMessage(payload) ||
           payload.message ||
           translate(getLocaleFromCookie(), "api.requestFailed");
 
@@ -183,7 +224,7 @@ api.interceptors.response.use(
       );
     }
 
-    const message = apiMessage || fallback;
+    const message = firstFieldMessage(payload) || apiMessage || fallback;
 
     toast.error(message);
 
