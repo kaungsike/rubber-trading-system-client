@@ -32,6 +32,10 @@ function getRubberTypeName(
   rubberType: StockLotDetail["rubber_type"],
   locale: string
 ): string {
+  if (!rubberType) {
+    return "—";
+  }
+
   return locale === "my" && rubberType.name_my ? rubberType.name_my : rubberType.name_en;
 }
 
@@ -59,7 +63,7 @@ export function StockLotDetailDrawer({
       <SheetContent side="right" className="w-full sm:max-w-2xl lg:max-w-3xl">
         <SheetHeader className="flex flex-row items-center justify-between p-4">
           <SheetTitle className="flex items-center gap-2">
-            {t("drawer.title", { voucher: lot.purchase_voucher })}
+            {t("drawer.title", { voucher: lot.voucher_no ?? "—" })}
             <Button
               variant="ghost"
               size="icon"
@@ -75,11 +79,11 @@ export function StockLotDetailDrawer({
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1">
               <p className="text-xs text-muted-foreground">{t("drawer.purchaseVoucher")}</p>
-              <p className="font-medium">{lot.purchase_voucher}</p>
+              <p className="font-medium">{lot.voucher_no ?? "—"}</p>
             </div>
             <div className="space-y-1">
               <p className="text-xs text-muted-foreground">{t("drawer.purchaseDate")}</p>
-              <p>{formatDate(lot.purchase_date)}</p>
+              <p>{lot.purchase_date ? formatDate(lot.purchase_date) : "—"}</p>
             </div>
             <div className="space-y-1">
               <p className="text-xs text-muted-foreground">{t("drawer.seller")}</p>
@@ -112,7 +116,11 @@ export function StockLotDetailDrawer({
             </div>
             <div className="space-y-1">
               <p className="text-xs text-muted-foreground">{t("drawer.age")}</p>
-              <p className="tabular-nums">{lot.age_days} {t("drawer.days")}</p>
+              <p className="tabular-nums">
+                {lot.age_in_days === null || lot.age_in_days === undefined
+                  ? "—"
+                  : `${lot.age_in_days} ${t("drawer.days")}`}
+              </p>
             </div>
           </div>
 
@@ -123,8 +131,6 @@ export function StockLotDetailDrawer({
                 <TableHeader>
                   <TableRow>
                     <TableHead>{t("drawer.saleVoucher")}</TableHead>
-                    <TableHead>{t("drawer.saleDate")}</TableHead>
-                    <TableHead>{t("drawer.buyer")}</TableHead>
                     <TableHead className="text-right">{t("drawer.weightOut")}</TableHead>
                     <TableHead className="text-right">{t("drawer.weightSold")}</TableHead>
                     <TableHead className="text-right">{t("drawer.shrinkage")}</TableHead>
@@ -137,12 +143,10 @@ export function StockLotDetailDrawer({
                   {lot.sale_items.map((sale) => (
                     <TableRow key={sale.id}>
                       <TableCell className="font-medium">
-                        <a href={`/sales/${sale.id}`} className="underline-offset-2 hover:underline">
-                          {sale.sale_voucher}
+                        <a href={`/sales/${sale.sale_id}`} className="underline-offset-2 hover:underline">
+                          {sale.voucher_no ?? "—"}
                         </a>
                       </TableCell>
-                      <TableCell>{formatDate(sale.sale_date)}</TableCell>
-                      <TableCell>{sale.buyer ?? "—"}</TableCell>
                       <TableCell className="text-right tabular-nums">{formatLb(sale.weight_out_lb)}</TableCell>
                       <TableCell className="text-right tabular-nums">{formatLb(sale.weight_sold_lb)}</TableCell>
                       <TableCell className="text-right tabular-nums">{formatLb(sale.shrinkage_lb)}</TableCell>

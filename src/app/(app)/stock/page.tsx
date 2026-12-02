@@ -1,30 +1,14 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
-import Link from "next/link";
+import { useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
-import { Download, ChevronDown, ChevronUp } from "lucide-react";
+import { Download } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 
 import { PageHeader } from "@/components/shared/page-header";
 import { Pagination } from "@/components/shared/pagination";
-import { formatKyats, formatLb, formatDate } from "@/lib/format";
+import { ErrorBoundary } from "@/components/shared/error-boundary";
 import { useSellers } from "@/hooks/use-master-data";
 import { useRubberTypes } from "@/hooks/use-master-data";
 
@@ -33,7 +17,8 @@ import {
   useStockLots,
   useStockLotDetail,
 } from "@/features/stock/hooks";
-import type { StockLotsParams, StockLot, StockLotDetail } from "@/features/stock/types";
+import type { StockLotsParams } from "@/features/stock/types";
+import { isStockSummaryResponse, selectStockSummary } from "@/features/stock/utils";
 import {
   StockSummaryCards,
   StockLotsTable,
@@ -43,9 +28,22 @@ import {
 
 const DEFAULT_PAGE_SIZE = 20;
 
-export default function StockPage() {
+function StockErrorFallback({ onRetry }: { onRetry: () => void }) {
   const t = useTranslations("stock");
   const tCommon = useTranslations("common");
+
+  return (
+    <div className="rounded-md border p-6 text-center text-destructive">
+      <p>{t("error.loading")}</p>
+      <Button variant="outline" className="mt-3" onClick={onRetry}>
+        {tCommon("retry")}
+      </Button>
+    </div>
+  );
+}
+
+export default function StockPage() {
+  const t = useTranslations("stock");
 
   const [filters, setFilters] = useState<StockLotsParams>({
     page: 1,
@@ -56,10 +54,6 @@ export default function StockPage() {
   });
   const [showEmpty, setShowEmpty] = useState(false);
   const [selectedLotId, setSelectedLotId] = useState<number | string | null>(null);
-  const [sortConfig, setSortConfig] = useState<{ key: string; direction: "asc" | "desc" }>({
-    key: "purchase_date",
-    direction: "asc",
-  });
 
   const summary = useStockSummary();
   const lotsQuery = useStockLots(filters);
@@ -70,23 +64,6 @@ export default function StockPage() {
 
   const handleFilterChange = useCallback((newFilters: StockLotsParams) => {
     setFilters((prev) => ({ ...prev, ...newFilters }));
-  }, []);
-
-  const handleSort = useCallback((key: string) => {
-    setSortConfig((prev) => ({
-      key,
-      direction: prev.key === key && prev.direction === "asc" ? "desc" : "asc",
-    }));
-    setFilters((prev) => ({
-      ...prev,
-      sort: key,
-      direction: prev.sort === key && prev.direction === "asc" ? "desc" : "asc",
-      page: 1,
-    }));
-  }, []);
-
-  const handleRowClick = useCallback((lot: StockLot) => {
-    setSelectedLotId(lot.id);
   }, []);
 
   const handleExportCsv = useCallback(async () => {
@@ -120,10 +97,24 @@ export default function StockPage() {
 
   const isPending = summary.isPending || lotsQuery.isPending || sellers.isPending || rubberTypes.isPending;
 
-  if (isPending && !summary.data && !lotsQuery.data) {
-    return (
-      <div className="space-y-6">
-        <PageHeader title={t("title")} description={t("description")} />
+  // A defined-but-malformed payload (e.g. missing `items`) is an error state,
+  // not an empty state — never let it reach `.filter`/`.map` and crash.
+  const summaryShapeInvalid =
+    summary.data !== undefined && !isStockSummaryResponse(summary.data);
+  const lotsShapeInvalid =
+    lotsQuery.data !== undefined &&
+    (!lotsQuery.data || !Array.isArray(lotsQuery.data.items));
+
+  const retry = useCallback(() => {
+    summary.refetch();
+    lotsQuery.refetch();
+    sellers.refetch();
+    rubberTypes.refetch();
+  }, [summary, lotsQuery, sellers, rubberTypes]);
+
+  const content = (() => {
+    if (isPending && !summary.data && !lotsQuery.data) {
+      return (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="animate-pulse">
@@ -131,36 +122,72 @@ export default function StockPage() {
             </div>
           ))}
         </div>
-        <div className="animate-pulse rounded-md border bg-muted h-64" />
-      </div>
-    );
-  }
+      );
+    }
 
-  if (summary.isError || lotsQuery.isError) {
+    if (summary.isError || lotsQuery.isError || summaryShapeInvalid || lotsShapeInvalid) {
+      return <StockErrorFallback onRetry={retry} />;
+    }
+
+    const { summary: summaryRows, grandTotal } = selectStockSummary(summary.data);
+    const lotsData = lotsQuery.data;
+    const sellersData = sellers.data?.items ?? [];
+    const rubberTypesData = rubberTypes.data?.items ?? [];
+
     return (
-      <div className="space-y-6">
-        <PageHeader title={t("title")} description={t("description")} />
-        <div className="rounded-md border p-6 text-center text-destructive">
-          <p>{t("error.loading")}</p>
-          <Button
-            variant="outline"
-            className="mt-3"
-            onClick={() => {
-              summary.refetch();
-              lotsQuery.refetch();
-            }}
-          >
-            {tCommon("retry")}
-          </Button>
-        </div>
-      </div>
-    );
-  }
+      <>
+        {summary.data !== undefined && (
+          <StockSummaryCards
+            summary={summaryRows}
+            grandTotal={grandTotal}
+            showEmpty={showEmpty}
+          />
+        )}
 
-  const summaryData = summary.data;
-  const lotsData = lotsQuery.data;
-  const sellersData = sellers.data?.items ?? [];
-  const rubberTypesData = rubberTypes.data?.items ?? [];
+        <StockFilters
+          filters={filters}
+          onChange={handleFilterChange}
+          rubberTypes={rubberTypesData.map((rt) => ({
+            id: Number(rt.id),
+            code: rt.code,
+            name_en: rt.name_en,
+            name_my: rt.name_my,
+          }))}
+          sellers={sellersData.map((s) => ({ id: Number(s.id), name: s.name }))}
+          isPending={isPending}
+        />
+
+        <div className="rounded-md border">
+          {lotsData && (
+            <>
+              <StockLotsTable
+                lots={lotsData.items}
+                isLoading={lotsQuery.isPending}
+              />
+              <Pagination
+                meta={lotsData.meta}
+                onPageChange={(page) => setFilters((prev: StockLotsParams) => ({ ...prev, page }))}
+                showPerPageSelect
+                perPage={lotsData.meta.per_page}
+                onPerPageChange={(perPage) =>
+                  setFilters((prev: StockLotsParams) => ({ ...prev, per_page: perPage, page: 1 }))
+                }
+                totalItems={lotsData.meta.total}
+              />
+            </>
+          )}
+        </div>
+
+        <StockLotDetailDrawer
+          lot={lotDetail.data ?? null}
+          open={!!selectedLotId}
+          onOpenChange={(open) => {
+            if (!open) setSelectedLotId(null);
+          }}
+        />
+      </>
+    );
+  })();
 
   return (
     <div className="space-y-6">
@@ -169,7 +196,12 @@ export default function StockPage() {
         description={t("description")}
         actions={
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={handleExportCsv} disabled={!lotsData?.items.length}>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleExportCsv}
+              disabled={!lotsQuery.data?.items.length}
+            >
               <Download className="size-3.5 mr-1.5" aria-hidden="true" />
               {t("exportCsv")}
             </Button>
@@ -186,55 +218,9 @@ export default function StockPage() {
         }
       />
 
-      {summaryData && (
-        <StockSummaryCards
-          summary={summaryData.summary}
-          grandTotal={summaryData.grand_total}
-          showEmpty={showEmpty}
-        />
-      )}
-
-      <StockFilters
-        filters={filters}
-        onChange={handleFilterChange}
-        rubberTypes={rubberTypesData.map((rt) => ({
-          id: Number(rt.id),
-          code: rt.code,
-          name_en: rt.name_en,
-          name_my: rt.name_my,
-        }))}
-        sellers={sellersData.map((s) => ({ id: Number(s.id), name: s.name }))}
-        isPending={isPending}
-      />
-
-      <div className="rounded-md border">
-        {lotsData && (
-          <>
-            <StockLotsTable
-              lots={lotsData.items}
-              isLoading={lotsQuery.isPending}
-            />
-            <Pagination
-              meta={lotsData.meta}
-              onPageChange={(page) => setFilters((prev: StockLotsParams) => ({ ...prev, page }))}
-              showPerPageSelect
-              perPage={lotsData.meta.per_page}
-              onPerPageChange={(perPage) =>
-                setFilters((prev: StockLotsParams) => ({ ...prev, per_page: perPage, page: 1 }))
-              }
-              totalItems={lotsData.meta.total}
-            />
-          </>
-        )}
-      </div>
-
-      <StockLotDetailDrawer
-        lot={lotDetail.data ?? null}
-        open={!!selectedLotId}
-        onOpenChange={(open) => {
-          if (!open) setSelectedLotId(null);
-        }}
-      />
+      <ErrorBoundary fallback={<StockErrorFallback onRetry={() => window.location.reload()} />}>
+        {content}
+      </ErrorBoundary>
     </div>
   );
 }

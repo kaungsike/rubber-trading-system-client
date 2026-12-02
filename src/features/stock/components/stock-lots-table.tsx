@@ -19,6 +19,10 @@ function getRubberTypeName(
   rubberType: StockLot["rubber_type"],
   locale: string
 ): string {
+  if (!rubberType) {
+    return "—";
+  }
+
   return locale === "my" && rubberType.name_my ? rubberType.name_my : rubberType.name_en;
 }
 
@@ -42,43 +46,51 @@ export function StockLotsTable({
       header: t("lots.purchaseVoucher"),
       cell: (lot: StockLot) => (
         <Link
-          href={`/purchases/${lot.id}`}
+          href={`/purchases/${lot.purchase_id}`}
           className="underline-offset-2 hover:underline font-medium"
         >
-          {lot.purchase_voucher}
+          {lot.voucher_no ?? "—"}
         </Link>
       ),
     },
     {
       key: "purchase_date",
       header: t("lots.purchaseDate"),
-      cell: (lot: StockLot) => formatDate(lot.purchase_date),
+      cell: (lot: StockLot) => (lot.purchase_date ? formatDate(lot.purchase_date) : "—"),
       className: "whitespace-nowrap",
     },
     {
       key: "age_days",
       header: t("lots.age"),
-      cell: (lot: StockLot) => (
-        <span
-          className={
-            lot.age_days > 30
-              ? "text-destructive font-medium"
-              : "tabular-nums"
-          }
-        >
-          {lot.age_days} {t("lots.days")}
-          {lot.age_days > 30 && (
-            <Badge
-              variant="destructive"
-              className="ml-1 text-xs"
-              aria-label={t("lots.oldStockBadge")}
-            >
-              <AlertTriangle className="size-2.5 mr-1" aria-hidden="true" />
-              {t("lots.oldStock")}
-            </Badge>
-          )}
-        </span>
-      ),
+      cell: (lot: StockLot) => {
+        const age = lot.age_in_days;
+
+        if (age === null || age === undefined) {
+          return <span className="text-muted-foreground">—</span>;
+        }
+
+        return (
+          <span
+            className={
+              age > 30
+                ? "text-destructive font-medium"
+                : "tabular-nums"
+            }
+          >
+            {age} {t("lots.days")}
+            {age > 30 && (
+              <Badge
+                variant="destructive"
+                className="ml-1 text-xs"
+                aria-label={t("lots.oldStockBadge")}
+              >
+                <AlertTriangle className="size-2.5 mr-1" aria-hidden="true" />
+                {t("lots.oldStock")}
+              </Badge>
+            )}
+          </span>
+        );
+      },
       className: "whitespace-nowrap",
     },
     {

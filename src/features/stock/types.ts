@@ -1,12 +1,15 @@
+export type StockRubberType = {
+  id: number;
+  code: string;
+  name_en: string;
+  name_my: string | null;
+  is_active: boolean;
+  sort_order: number;
+  deleted_at: string | null;
+};
+
 export type StockSummaryRow = {
-  rubber_type: {
-    id: number;
-    code: string;
-    name_en: string;
-    name_my: string | null;
-    is_active: boolean;
-    sort_order: number;
-  };
+  rubber_type: StockRubberType;
   remaining_lb: string;
   cost_value: number;
   average_cost_per_lb: string;
@@ -19,72 +22,56 @@ export type StockGrandTotal = {
   lot_count: number;
 };
 
-export type StockLot = {
+export type StockSeller = {
   id: number;
-  purchase_voucher: string;
-  purchase_date: string;
-  seller: {
-    id: number;
-    name: string;
-    phone: string | null;
-    address: string | null;
-    deleted_at: string | null;
-  } | null;
-  rubber_type: {
-    id: number;
-    code: string;
-    name_en: string;
-    name_my: string | null;
-    is_active: boolean;
-    sort_order: number;
-  };
-  weight_in_lb: string;
-  remaining_lb: string;
-  price_per_lb: number;
-  remaining_value: number;
-  age_days: number;
+  name: string;
+  deleted_at: string | null;
 };
 
-export type StockLotDetail = {
+export type StockLotRubberType = {
   id: number;
-  purchase_voucher: string;
-  purchase_date: string;
-  seller: {
-    id: number;
-    name: string;
-    phone: string | null;
-    address: string | null;
-    deleted_at: string | null;
-  } | null;
-  rubber_type: {
-    id: number;
-    code: string;
-    name_en: string;
-    name_my: string | null;
-    is_active: boolean;
-    sort_order: number;
-  };
+  code: string;
+  name_en: string;
+  name_my: string | null;
+  is_active: boolean;
+  deleted_at: string | null;
+};
+
+export type StockSaleLine = {
+  id: number;
+  sale_id: number;
+  voucher_no: string | null;
+  weight_out_lb: string;
+  weight_sold_lb: string;
+  shrinkage_lb: string;
+  sell_price_per_lb: number;
+  line_revenue: number;
+  line_cost: number;
+};
+
+export type StockLot = {
+  id: number;
+  purchase_id: number;
+  voucher_no: string | null;
+  purchase_date: string | null;
+  age_in_days: number | null;
+  seller: StockSeller | null;
+  rubber_type: StockLotRubberType | null;
   weight_in_lb: string;
   remaining_lb: string;
   price_per_lb: number;
   remaining_value: number;
-  age_days: number;
-  sale_items: Array<{
-    id: number;
-    sale_voucher: string;
-    sale_date: string;
-    buyer: string | null;
-    weight_out_lb: string;
-    weight_sold_lb: string;
-    shrinkage_lb: string;
-    sell_price_per_lb: number;
-    line_revenue: number;
-    line_cost: number;
-  }>;
+  sale_items?: StockSaleLine[];
+  created_at: string | null;
+  updated_at: string | null;
+};
+
+export type StockLotDetail = StockLot & {
+  sale_items: StockSaleLine[];
 };
 
 export type StockSummaryResponse = {
-  summary: StockSummaryRow[];
+  items: StockSummaryRow[];
   grand_total: StockGrandTotal;
 };
 

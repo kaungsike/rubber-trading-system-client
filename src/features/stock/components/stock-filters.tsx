@@ -34,9 +34,9 @@ type StockFiltersProps = {
 type QuickRangeKey = "today" | "this_week" | "this_month";
 
 const QUICK_RANGES: Array<{ key: QuickRangeKey; label: string }> = [
-  { key: "today", label: "common.today" },
-  { key: "this_week", label: "common.thisWeek" },
-  { key: "this_month", label: "common.thisMonth" },
+  { key: "today", label: "today" },
+  { key: "this_week", label: "thisWeek" },
+  { key: "this_month", label: "thisMonth" },
 ];
 
 export function StockFilters({
@@ -230,7 +230,7 @@ export function StockFilters({
                 onClick={() => applyQuickRange(range.key)}
                 disabled={isPending}
               >
-                {t(range.label)}
+                {tCommon(range.label)}
               </Button>
             ))}
           </div>
