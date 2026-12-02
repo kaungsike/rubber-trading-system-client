@@ -62,7 +62,7 @@ npm run start         # Serve the production build
 npm run lint          # ESLint
 npm run typecheck     # TypeScript with --noEmit
 npm run test:e2e      # Run all Playwright tests (core + audit)
-npm run test:e2e:core # Run core tests (form-flow, print)
+npm run test:e2e:core # Run core tests (form-flow, help)
 npm run test:e2e:audit # Run mobile/tablet audit tests
 npm run test:e2e:clean # Run read-only clean-data tests against e2e API
 npm run test:e2e:clean-write # Run write tests (resets e2e DB first)
@@ -123,7 +123,11 @@ cd ../rubber-trading-system-client
 npm run test:e2e:clean-write
 ```
 
-This project runs `php artisan e2e:reset --env=e2e` itself in `beforeAll` (see `tests/voucher-keys.spec.ts`) before creating any data, and fails with a clear message if the reset command errors.
+This project runs `php artisan e2e:reset --env=e2e` itself in `beforeAll` (see `tests/voucher-keys.spec.ts` and `tests/print-voucher.spec.ts`) before creating any data, and fails with a clear message if the reset command errors.
+
+The write project contains:
+- `tests/voucher-keys.spec.ts` – distinct React keys for repeated rubber types.
+- `tests/print-voucher.spec.ts` – the printed voucher (A4 and 80 mm receipt, English and Myanmar) must contain every item row (rubber type, weights, price per lb, amount), the totals once, and the table header repeated on every page of a multi-page voucher. Sale vouchers must never print cost or profit. These tests generate PDFs with `page.pdf({ preferCSSPageSize: true })` and assert on the extracted PDF text, so they cannot pass while the items table is hidden.
 
 **Ordering rule:** run the read-only suite first, and run write tests only against a freshly reset database. After any write test, run `php artisan e2e:reset --env=e2e` again before re-running the read-only suite:
 

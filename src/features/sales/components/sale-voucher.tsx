@@ -179,14 +179,16 @@ export function SaleVoucher({ id, autoDownload = false }: SaleVoucherProps) {
               />
             </dl>
 
-            <div className="overflow-x-auto no-print">
+            <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-y border-black/40 text-xs uppercase">
                     <th className="py-0.5">{label("rubber_type", t("rubberType"))}</th>
-                    <th className="py-0.5 text-xs">
-                      {label("lot_reference", t("lotReference"))}
-                    </th>
+                    {size === "a4" ? (
+                      <th className="py-0.5 text-xs">
+                        {label("lot_reference", t("lotReference"))}
+                      </th>
+                    ) : null}
                     <th className="py-0.5 text-right">
                       {label("weight_out", t("weightOut"))}
                     </th>
@@ -206,14 +208,16 @@ export function SaleVoucher({ id, autoDownload = false }: SaleVoucherProps) {
                       <td className="py-0.5">
                         {item.rubber_type_name ?? item.code ?? "—"}
                       </td>
-                      <td className="py-0.5 text-xs">
-                        {item.lot_voucher_no ?? "—"}
-                        {item.lot_purchase_date ? (
-                          <span className="block text-[10px]">
-                            {item.lot_purchase_date}
-                          </span>
-                        ) : null}
-                      </td>
+                      {size === "a4" ? (
+                        <td className="py-0.5 text-xs">
+                          {item.lot_voucher_no ?? "—"}
+                          {item.lot_purchase_date ? (
+                            <span className="block text-[10px]">
+                              {item.lot_purchase_date}
+                            </span>
+                          ) : null}
+                        </td>
+                      ) : null}
                       <td className="py-0.5 text-right tabular-nums">
                         {formatLb(item.weight_out_lb)}
                       </td>
@@ -232,7 +236,7 @@ export function SaleVoucher({ id, autoDownload = false }: SaleVoucherProps) {
                     </tr>
                   ))}
                   <tr className="border-b-2 border-black font-semibold">
-                    <td className="py-0.5" colSpan={2}>
+                    <td className="py-0.5" colSpan={size === "a4" ? 2 : 1}>
                       {label("total", t("total"))}
                     </td>
                     <td className="py-0.5 text-right tabular-nums">

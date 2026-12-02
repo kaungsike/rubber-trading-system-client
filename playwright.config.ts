@@ -19,7 +19,7 @@ export default defineConfig({
   projects: [
     {
       name: "core",
-      testMatch: /.*(form-flow|print|help).*\.spec\.ts/,
+      testMatch: /.*(form-flow|help).*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
     },
     {
@@ -47,7 +47,7 @@ export default defineConfig({
       // tests/voucher-keys.spec.ts). Never run this project before the
       // read-only `clean-data` project without resetting afterwards.
       name: "clean-data-write",
-      testMatch: /.*voucher-keys.*\.spec\.ts/,
+      testMatch: /.*(voucher-keys|print-voucher).*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:3001" },
     },
   ],

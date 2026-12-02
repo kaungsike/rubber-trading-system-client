@@ -180,7 +180,7 @@ export function PurchaseVoucher({
               ) : null}
             </dl>
 
-            <div className="overflow-x-auto no-print">
+            <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-y border-black/40 text-xs uppercase">

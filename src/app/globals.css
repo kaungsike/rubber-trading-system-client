@@ -149,7 +149,16 @@
     max-width: none !important;
     box-shadow: none !important;
     padding: 3mm !important;
-    break-inside: avoid;
+    /* The voucher must be able to span multiple pages; a long items table
+       breaks between rows and repeats its header on every page. */
+    break-inside: auto;
+  }
+
+  /* The on-screen table wrapper scrolls horizontally; in print it must not
+     become a monolithic scroll box, or the table cannot fragment and the
+     header will not repeat on later pages. */
+  .print-area .overflow-x-auto {
+    overflow: visible !important;
   }
 
   /* Compact voucher print layout so a typical voucher (3 items, 2 payments)
@@ -186,18 +195,34 @@
   }
 
   .print-area table {
-    font-size: 9pt !important;
+    font-size: 11pt !important;
     margin: 0.5mm 0 !important;
+    /* Chromium only repeats <thead> across pages when border-collapse is
+       separate; zero spacing keeps the collapsed look. */
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
   }
 
   .print-area table thead {
-    font-size: 7.5pt !important;
+    font-size: 8pt !important;
   }
 
   .print-area table th,
   .print-area table td {
-    padding: 1.5pt 3pt !important;
+    padding: 3pt 4pt !important;
     line-height: 1.25 !important;
+  }
+
+  /* Receipt paper is only 80mm wide: use a compact table so the required
+     columns (rubber type, weights, price, amount) still fit. */
+  article[data-print-size="receipt"] table {
+    font-size: 7pt !important;
+  }
+
+  article[data-print-size="receipt"] table th,
+  article[data-print-size="receipt"] table td {
+    padding: 1pt 1.5pt !important;
+    line-height: 1.15 !important;
   }
 
   .print-area section {
@@ -227,15 +252,10 @@
   }
 
   /* Keep table rows intact across pages and repeat the header row on
-     every page of a multi-page voucher. */
+     every page of a multi-page voucher. A table-level break-inside: avoid
+     would make the whole table one monolithic box and suppress header
+     repetition, so only rows are kept intact. */
   .print-area table tr {
-    page-break-inside: avoid;
-    break-inside: avoid;
-  }
-
-  /* Keep small tables (typical vouchers) on one page; long tables still break
-     between rows since page-break-inside: avoid on tr only prevents mid-row splits. */
-  .print-area table {
     page-break-inside: avoid;
     break-inside: avoid;
   }
