@@ -156,4 +156,98 @@ describe("message catalogues", () => {
       `my.json values without Myanmar script (rewrite in Burmese):\n${summary}`,
     ).toEqual([]);
   });
+
+  it("no my value has corrupted or mis-ordered Myanmar text", () => {
+    const baseRe = /[\u1000-\u1021\u1023-\u1029\u1040-\u1049]/;
+    const marksRe =
+      /[\u102B-\u1035\u1036-\u1038\u103A-\u103E\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082\u108D\u109A-\u109C\u109E-\u109F]/;
+    const medialRe = /[\u103B-\u103E]/;
+    const vowelRe = /[\u102B-\u1032\u1036-\u1038\u1056-\u1059]/;
+
+    const isPua = (c: number) =>
+      (c >= 0xe000 && c <= 0xf8ff) ||
+      (c >= 0xf0000 && c <= 0xffffd) ||
+      (c >= 0x100000 && c <= 0x10fffd);
+    const isCtrl = (c: number) =>
+      c !== 0x09 &&
+      c !== 0x0a &&
+      c !== 0x0d &&
+      ((c >= 0x00 && c <= 0x1f) || (c >= 0x7f && c <= 0x9f));
+    const isZw = (c: number) =>
+      c === 0x200b ||
+      c === 0x200c ||
+      c === 0x200d ||
+      c === 0x2060 ||
+      c === 0xfeff;
+
+    const problems: string[] = [];
+    function check(key: string, value: string) {
+      if (value.includes("\uFFFD")) problems.push(`${key}: U+FFFD`);
+      for (let i = 0; i < value.length; i++) {
+        const c = value.codePointAt(i)!;
+        if (c > 0xffff) i++;
+        if (isCtrl(c)) { problems.push(`${key}: control U+${c.toString(16)}`); break; }
+        if (isZw(c)) { problems.push(`${key}: zero-width U+${c.toString(16)}`); break; }
+        if (isPua(c)) { problems.push(`${key}: private-use U+${c.toString(16)}`); break; }
+      }
+      for (let i = 0; i < value.length; i++) {
+        if (marksRe.test(value[i])) {
+          let j = i - 1;
+          while (j >= 0 && marksRe.test(value[j])) j--;
+          if (!baseRe.test(j >= 0 ? value[j] : "")) {
+            problems.push(`${key}: mark U+${value.codePointAt(i)!.toString(16)} without base`);
+          }
+        }
+      }
+      for (let k = 0; k < value.length; k++) {
+        if (medialRe.test(value[k])) {
+          let j = k - 1;
+          while (j >= 0 && !baseRe.test(value[j]) && !vowelRe.test(value[j]) && !medialRe.test(value[j])) j--;
+          if (j >= 0 && vowelRe.test(value[j])) {
+            problems.push(`${key}: medial U+${value.codePointAt(k)!.toString(16)} after vowel`);
+          }
+        }
+      }
+    }
+    function walk(value: unknown, prefix: string) {
+      if (typeof value === "string") check(prefix, value);
+      else if (Array.isArray(value)) value.forEach((v, i) => walk(v, `${prefix}[${i}]`));
+      else if (value && typeof value === "object") {
+        for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+          walk(v, prefix ? `${prefix}.${k}` : k);
+        }
+      }
+    }
+    walk(myMessages, "");
+
+    expect(problems, `corrupted my.json values:\n${problems.join("\n")}`).toEqual([]);
+  });
+
+  it("glossary: no banned variant spelling remains in my.json", () => {
+    // Each entry is a known variant that the glossary replaced with one spelling.
+    const banned = [
+      "ဘောက်ချာ",
+      "ရောင်းသူ",
+      "ဝယ်သူ",
+      "လက်ကျန်ပစ္စည်း",
+      "အသုတ်",
+      "စတော့မှ ထုတ်သည့်အလေးချိန်",
+      "ရောင်းရသည့်အလေးချိန်",
+      "ရောင်းချသည့် အလေးချိန်",
+      "ထုတ်ယူသည့် အလေးချိန်",
+      "ထွက်နှင့်",
+      "ရောင်းချနှင့်",
+      "အလေးချိန်လျော့မှု",
+      "ဆင်းသက်မှု",
+      "ရော်ဘာအမျိုးအစား",
+      "အသားတင် အမြတ်",
+      "အမြတ်စုစုပေါင်း",
+      "စုစုပေါင်း အမြတ်",
+      "အသုံးစရိတ်",
+      "ပေးငွေ",
+    ];
+    const raw = JSON.stringify(myMessages);
+    const found = banned.filter((variant) => raw.includes(variant));
+    expect(found, `banned variant spellings still present: ${found.join(", ")}`).toEqual([]);
+  });
 });

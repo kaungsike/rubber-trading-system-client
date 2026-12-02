@@ -26,13 +26,17 @@ test.describe("Help guide", () => {
 
     await page.goto("/help");
 
+    const main = page.getByRole("main");
     await expect(
-      page.getByRole("main").getByRole("heading", { name: myHelp.title }),
+      main.getByRole("heading", { name: myHelp.title }),
     ).toBeVisible();
 
+    const sections = main.getByTestId("help-sections");
     expect(sectionLabels).toHaveLength(10);
     for (const label of sectionLabels) {
-      await expect(page.getByText(label, { exact: true })).toBeVisible();
+      await expect(
+        sections.getByRole("heading", { name: label, exact: true }),
+      ).toBeVisible();
     }
 
     expect(errors).toEqual([]);
@@ -48,13 +52,18 @@ test.describe("Help guide", () => {
 
     await page.goto("/help");
 
+    const main = page.getByRole("main");
+    const sections = main.getByTestId("help-sections");
     const target = sectionLabels[9];
     const other = sectionLabels[1];
 
-    const search = page.getByRole("searchbox");
-    await search.fill(target);
+    await main.getByRole("searchbox").fill(target);
 
-    await expect(page.getByText(target, { exact: true })).toBeVisible();
-    await expect(page.getByText(other, { exact: true })).toHaveCount(0);
+    await expect(
+      sections.getByRole("heading", { name: target, exact: true }),
+    ).toBeVisible();
+    await expect(
+      sections.getByRole("heading", { name: other, exact: true }),
+    ).toHaveCount(0);
   });
 });

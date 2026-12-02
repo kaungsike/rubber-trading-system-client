@@ -104,7 +104,7 @@ export default function HelpPage() {
         />
       </div>
 
-      <Card>
+      <Card data-testid="help-sections">
         <CardContent className="space-y-3">
           {visibleItems.length === 0 ? (
             <p className="text-sm text-muted-foreground">{messages.noResults}</p>
@@ -112,12 +112,16 @@ export default function HelpPage() {
           {visibleItems.map((item) => {
             const expanded = isOpen(item.id);
             return (
-              <Card key={item.id} className="border">
+              <Card key={item.id} data-testid={`help-section-${item.id}`} className="border">
                 <CardHeader
                   className="flex items-center justify-between gap-2 p-3 cursor-pointer select-none"
                   onClick={() => toggle(item.id)}
                 >
-                  <CardTitle className="text-sm font-medium">
+                  <CardTitle
+                    role="heading"
+                    aria-level={2}
+                    className="text-sm font-medium"
+                  >
                     {item.label}
                   </CardTitle>
                   {expanded ? (
