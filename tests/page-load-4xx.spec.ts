@@ -75,6 +75,7 @@ test.describe("page loads produce no 4xx responses", () => {
   for (const locale of ["en", "my"] as const) {
     test(`no 4xx responses in ${locale}`, async ({ context, page }) => {
       const bad: string[] = [];
+      const sameKey: string[] = [];
 
       page.on("response", (response) => {
         if (response.status() >= 400) {
@@ -83,6 +84,11 @@ test.describe("page loads produce no 4xx responses", () => {
             `${response.status()} ${request.method()} ${response.url()} ` +
               `body=${request.postData() ?? "(none)"}`,
           );
+        }
+      });
+      page.on("console", (message) => {
+        if (message.text().includes("same key")) {
+          sameKey.push(message.text());
         }
       });
 
@@ -95,6 +101,7 @@ test.describe("page loads produce no 4xx responses", () => {
       }
 
       expect(bad).toEqual([]);
+      expect(sameKey).toEqual([]);
     });
   }
 });

@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "test:e2e:core": "playwright test --project=core",
     "test:e2e:audit": "playwright test --project=audit",
-    "test:e2e:clean": "playwright test --project=clean-data"
+    "test:e2e:clean": "playwright test --project=clean-data",
+    "test:e2e:clean-write": "playwright test --project=clean-data-write"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",

@@ -199,8 +199,11 @@ export function PurchaseVoucher({
                   </tr>
                 </thead>
                 <tbody>
-                  {voucher.items.map((item) => (
-                    <tr key={item.rubber_type_id} className="border-b border-dashed">
+                  {voucher.items.map((item, index) => (
+                    <tr
+                      key={`${item.rubber_type_id}-${index}`}
+                      className="border-b border-dashed"
+                    >
                       <td className="py-0.5">
                         {item.rubber_type_name ?? item.code ?? "—"}
                       </td>

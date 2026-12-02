@@ -64,7 +64,8 @@ npm run typecheck     # TypeScript with --noEmit
 npm run test:e2e      # Run all Playwright tests (core + audit)
 npm run test:e2e:core # Run core tests (form-flow, print)
 npm run test:e2e:audit # Run mobile/tablet audit tests
-npm run test:e2e:clean # Run clean-data tests against e2e API
+npm run test:e2e:clean # Run read-only clean-data tests against e2e API
+npm run test:e2e:clean-write # Run write tests (resets e2e DB first)
 ```
 
 ## End-to-end (clean-data) testing
@@ -113,10 +114,38 @@ The test suite verifies the exact known dataset:
 
 If the global setup fails, it prints a clear message telling you to run `php artisan e2e:reset --env=e2e` and start the API with `php artisan serve --env=e2e --port=8001`.
 
+### Write tests (`clean-data-write`)
+
+Some tests must create data (for example a purchase with two items of the same rubber type). They run in a **separate** `clean-data-write` Playwright project so they never pollute the read-only dataset:
+
+```bash
+cd ../rubber-trading-system-client
+npm run test:e2e:clean-write
+```
+
+This project runs `php artisan e2e:reset --env=e2e` itself in `beforeAll` (see `tests/voucher-keys.spec.ts`) before creating any data, and fails with a clear message if the reset command errors.
+
+**Ordering rule:** run the read-only suite first, and run write tests only against a freshly reset database. After any write test, run `php artisan e2e:reset --env=e2e` again before re-running the read-only suite:
+
+```bash
+# 1. read-only (expects the fixed dataset)
+php artisan e2e:reset --env=e2e
+npm run test:e2e:clean
+
+# 2. write (resets first, then mutates)
+npm run test:e2e:clean-write
+
+# 3. restore, then read-only again
+php artisan e2e:reset --env=e2e
+npm run test:e2e:clean
+```
+
+The write tests are **never** part of `test:e2e:core`, `test:e2e:audit`, or `test:e2e:clean`.
+
 ### Important notes
 
 - The existing `test:e2e:core` and `test:e2e:audit` projects run against the **local development API** (port 8000) and are **never** run against the e2e API.
-- The clean-data tests are read-only. They can be re-run without resetting the database.
+- The `clean-data` tests are read-only and run first, against a freshly reset dataset. Write tests (`clean-data-write`) run only after a reset, and you must run `php artisan e2e:reset --env=e2e` after any write test before re-running the read-only suite.
 - The e2e API CORS origins include `http://localhost:3001` (configured in `.env.e2e.example`).
 - The API README documents two different stock shapes: the dedicated `GET /stock/summary`, `/stock/valuation`, and `/stock/lots` endpoints (used by the **Stock** screen) return `data.items` / `data.grand_total` and lots keyed by `voucher_no` / `age_in_days`; the `GET /reports/stock` endpoint (used by the **Reports → Stock** tab) returns `data.summary` / `data.grand_total` / `data.items` with lots keyed by `purchase_voucher` / `age_days`. Do not interchange them.
 

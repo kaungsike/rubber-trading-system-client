@@ -33,8 +33,21 @@ export default defineConfig({
       // tests/support/e2e-server.ts) because Next 16 allows only one dev server
       // per project directory, so a top-level `webServer` would break the
       // `core` project's external :3000 server.
+      //
+      // This project is READ-ONLY: it asserts the fixed e2e dataset and must
+      // run only against a freshly reset database (see README). Write tests
+      // live in the separate `clean-data-write` project.
       name: "clean-data",
       testMatch: /.*(clean-data|page-load-4xx).*\.spec\.ts/,
+      use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:3001" },
+    },
+    {
+      // WRITE tests. These mutate the e2e database, so they run in their own
+      // project and reset the dataset themselves in beforeAll (see
+      // tests/voucher-keys.spec.ts). Never run this project before the
+      // read-only `clean-data` project without resetting afterwards.
+      name: "clean-data-write",
+      testMatch: /.*voucher-keys.*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:3001" },
     },
   ],
