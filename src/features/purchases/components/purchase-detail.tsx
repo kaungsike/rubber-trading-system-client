@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   ArrowLeft,
-  FileDown,
   Pencil,
   Plus,
   Printer,
@@ -316,12 +315,6 @@ export function PurchaseDetail({ id }: PurchaseDetailProps) {
               <Link href={`/purchases/${purchase.id}/print`}>
                 <Printer aria-hidden="true" />
                 {t("printVoucher")}
-              </Link>
-            </Button>
-            <Button type="button" variant="outline" asChild>
-              <Link href={`/purchases/${purchase.id}/print?pdf=1`}>
-                <FileDown aria-hidden="true" />
-                {t("downloadPdf")}
               </Link>
             </Button>
             {!purchase.deleted_at ? (

@@ -1,5 +1,3 @@
-import type { AxiosResponse } from "axios";
-
 import { api } from "@/lib/api";
 import type { ApiUser, Paginated } from "@/lib/api-contracts";
 
@@ -19,7 +17,6 @@ import type {
   StockLot,
   StockLotParams,
   UpdateSaleInput,
-  VoucherSize,
 } from "./types";
 
 type QueryValue = string | number | boolean | undefined;
@@ -91,15 +88,6 @@ export const salesApi = {
   restore: (id: number | string) => api.post<Sale>(`/sales/${id}/restore`),
   voucher: (id: number | string, lang: SaleVoucherLanguage) =>
     api.get<SaleVoucher>(`/sales/${id}/voucher${toQuery({ lang })}`),
-  voucherPdf: (
-    id: number | string,
-    locale: SaleVoucherLanguage,
-    size: VoucherSize,
-  ): Promise<AxiosResponse<Blob>> =>
-    api.get<Blob>(
-      `/sales/${id}/voucher.pdf${toQuery({ locale, size })}`,
-      { responseType: "blob" },
-    ),
   payments: {
     list: (id: number | string) =>
       api.get<Paginated<SalePayment>>(`/sales/${id}/payments`),

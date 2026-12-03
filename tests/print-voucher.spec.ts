@@ -263,6 +263,7 @@ type PurchaseFixture = {
 
 type SaleFixture = {
   id: number | string;
+  voucherNo: string;
   lines: SaleLineMeta[];
   totalOut: number;
   totalSold: number;
@@ -375,7 +376,10 @@ async function createSale(
     sell_price_per_lb: 5_000 + i * 10,
   }));
 
-  const sale = await e2eApiCall<{ id: number | string }>(
+  const sale = await e2eApiCall<{
+    id: number | string;
+    voucher_no: string;
+  }>(
     api,
     owner,
     "POST",
@@ -406,6 +410,7 @@ async function createSale(
 
   return {
     id: sale.id,
+    voucherNo: sale.voucher_no,
     lines: metas,
     totalOut: lineCount,
     totalSold: lineCount * 0.9,
@@ -598,6 +603,45 @@ test.describe("voucher print includes line items", () => {
         });
       }
     }
+  }
+
+  for (const kind of ["purchase", "sale"] as Kind[]) {
+    test(`${kind} print button calls window.print and sets/restores the title`, async ({
+      page,
+    }) => {
+      await page.addInitScript(() => {
+        const state = window as unknown as { __printCalls: number };
+        state.__printCalls = 0;
+        window.print = () => {
+          state.__printCalls += 1;
+        };
+      });
+
+      const voucherNo =
+        kind === "purchase" ? typicalPurchase.voucherNo : typicalSale.voucherNo;
+      const url =
+        kind === "purchase"
+          ? `/purchases/${typicalPurchase.id}/print`
+          : `/sales/${typicalSale.id}/print`;
+
+      await signInVoucher(page.context(), page, owner, "en");
+      await page.goto(url);
+      await expect(page.locator("article.print-area")).toBeVisible();
+
+      const previousTitle = await page.title();
+
+      await page.getByRole("button", { name: "Print / Save as PDF" }).click();
+
+      expect(
+        await page.evaluate(
+          () => (window as unknown as { __printCalls: number }).__printCalls,
+        ),
+      ).toBe(1);
+      expect(await page.title()).toBe(`voucher-${voucherNo}-en-a4`);
+
+      await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+      expect(await page.title()).toBe(previousTitle);
+    });
   }
 
   test("25-line sale A4 en: multi-page with header repeated on every page", async ({

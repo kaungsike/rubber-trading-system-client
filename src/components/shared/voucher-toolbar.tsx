@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Download, ExternalLink, Printer } from "lucide-react";
+import { ArrowLeft, Printer } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -15,9 +15,6 @@ import {
 export type VoucherToolbarProps = {
   backHref: string;
   backLabel: string;
-  isFetchingPdf: boolean;
-  onDownload: () => void;
-  onOpen: () => void;
   onPrint: () => void;
   language: "en" | "my";
   onLanguageChange: (value: "en" | "my") => void;
@@ -28,17 +25,12 @@ export type VoucherToolbarProps = {
   a4Label: string;
   receiptLabel: string;
   printLabel: string;
-  openPdfLabel: string;
-  downloadPdfLabel: string;
   printHint: string;
 };
 
 export function VoucherToolbar({
   backHref,
   backLabel,
-  isFetchingPdf,
-  onDownload,
-  onOpen,
   onPrint,
   language,
   onLanguageChange,
@@ -49,8 +41,6 @@ export function VoucherToolbar({
   a4Label,
   receiptLabel,
   printLabel,
-  openPdfLabel,
-  downloadPdfLabel,
   printHint,
 }: VoucherToolbarProps) {
   return (
@@ -62,24 +52,12 @@ export function VoucherToolbar({
             {backLabel}
           </Link>
         </Button>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button type="button" variant="outline" onClick={onPrint}>
             <Printer aria-hidden="true" />
             {printLabel}
           </Button>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={isFetchingPdf}
-            onClick={onOpen}
-          >
-            <ExternalLink aria-hidden="true" />
-            {openPdfLabel}
-          </Button>
-          <Button type="button" disabled={isFetchingPdf} onClick={onDownload}>
-            <Download aria-hidden="true" />
-            {downloadPdfLabel}
-          </Button>
+          <p className="text-xs text-muted-foreground">{printHint}</p>
         </div>
       </div>
 
@@ -125,8 +103,6 @@ export function VoucherToolbar({
           </Select>
         </div>
       </div>
-
-      <p className="text-xs text-muted-foreground">{printHint}</p>
     </div>
   );
 }

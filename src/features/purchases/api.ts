@@ -1,5 +1,3 @@
-import type { AxiosResponse } from "axios";
-
 import { api } from "@/lib/api";
 import type { ApiUser, Paginated } from "@/lib/api-contracts";
 
@@ -15,7 +13,6 @@ import type {
   PurchaseVoucher,
   PurchaseVoucherLanguage,
   UpdatePurchaseInput,
-  VoucherSize,
 } from "./types";
 
 type QueryValue = string | number | boolean | undefined;
@@ -69,15 +66,6 @@ export const purchasesApi = {
   voucher: (id: number | string, lang: PurchaseVoucherLanguage) =>
     api.get<PurchaseVoucher>(
       `/purchases/${id}/voucher${toQuery({ lang })}`,
-    ),
-  voucherPdf: (
-    id: number | string,
-    locale: PurchaseVoucherLanguage,
-    size: VoucherSize,
-  ): Promise<AxiosResponse<Blob>> =>
-    api.get<Blob>(
-      `/purchases/${id}/voucher.pdf${toQuery({ locale, size })}`,
-      { responseType: "blob" },
     ),
   payments: {
     list: (id: number | string) =>

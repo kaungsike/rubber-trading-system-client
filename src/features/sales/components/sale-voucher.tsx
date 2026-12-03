@@ -7,18 +7,15 @@ import { VoucherToolbar } from "@/components/shared/voucher-toolbar";
 import { VoucherField, voucherPaperClass } from "@/components/shared/voucher-paper";
 import { formatPrintedAt } from "@/lib/date";
 import { formatKyats, formatLb } from "@/lib/format";
-import { useVoucherPdf } from "@/hooks/use-voucher-pdf";
 
-import { salesApi } from "../api";
 import { useSaleVoucher } from "../hooks";
 import type { SaleVoucher, SaleVoucherLanguage, VoucherSize } from "../types";
 
 type SaleVoucherProps = {
   id: number | string;
-  autoDownload?: boolean;
 };
 
-export function SaleVoucher({ id, autoDownload = false }: SaleVoucherProps) {
+export function SaleVoucher({ id }: SaleVoucherProps) {
   const appLocale = useLocale();
   const t = useTranslations("voucher");
   const [language, setLanguage] = useState<SaleVoucherLanguage>(
@@ -59,27 +56,28 @@ export function SaleVoucher({ id, autoDownload = false }: SaleVoucherProps) {
     () => "",
   );
 
-  const { isFetchingPdf, downloadPdf, openPdf } = useVoucherPdf({
-    fetchPdf: () => salesApi.voucherPdf(id, language, size).then((response) => response.data),
-    voucherNo: voucher?.voucher_no,
-    id,
-    language,
-    size,
-    autoDownload,
-  });
-
   const label = (key: keyof SaleVoucher["labels"], fallback: string) =>
     voucher?.labels[key] ?? fallback;
+
+  function printVoucher() {
+    const previousTitle = document.title;
+    document.title = `voucher-${voucher?.voucher_no ?? id}-${language}-${size}`;
+
+    const restoreTitle = () => {
+      document.title = previousTitle;
+      window.removeEventListener("afterprint", restoreTitle);
+    };
+
+    window.addEventListener("afterprint", restoreTitle);
+    window.print();
+  }
 
   return (
     <div className="space-y-4">
       <VoucherToolbar
         backHref={`/sales/${id}`}
         backLabel={t("back")}
-        isFetchingPdf={isFetchingPdf}
-        onDownload={() => void downloadPdf()}
-        onOpen={() => void openPdf()}
-        onPrint={() => window.print()}
+        onPrint={printVoucher}
         language={language}
         onLanguageChange={setLanguage}
         size={size}
@@ -89,8 +87,6 @@ export function SaleVoucher({ id, autoDownload = false }: SaleVoucherProps) {
         a4Label={t("sizeA4")}
         receiptLabel={t("sizeReceipt")}
         printLabel={t("print")}
-        openPdfLabel={t("openPdf")}
-        downloadPdfLabel={t("downloadPdf")}
         printHint={t("printHint")}
       />
 

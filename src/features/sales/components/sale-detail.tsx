@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import {
   ArrowLeft,
-  FileDown,
   Pencil,
   Plus,
   Printer,
@@ -414,12 +413,6 @@ export function SaleDetail({ id }: SaleDetailProps) {
               <Link href={`/sales/${sale.id}/print`}>
                 <Printer aria-hidden="true" />
                 {t("printVoucher")}
-              </Link>
-            </Button>
-            <Button type="button" variant="outline" asChild>
-              <Link href={`/sales/${sale.id}/print?pdf=1`}>
-                <FileDown aria-hidden="true" />
-                {t("downloadPdf")}
               </Link>
             </Button>
             {!sale.deleted_at ? (
