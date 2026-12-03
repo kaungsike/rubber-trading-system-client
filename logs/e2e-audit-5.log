@@ -1,0 +1,1587 @@
+
+> rubber-trading-system-client@0.1.0 test:e2e:audit
+> playwright test --project=audit
+
+
+Running 168 tests using 1 worker
+
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok   1 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /dashboard (5.5s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Chart elements found: 18
+  ok   2 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /prices (6.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 21
+  ok   3 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /sellers (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 83
+  ok   4 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /buyers (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+VIOLATION (not allowlisted): Text clip: clipped: Totals below are for the rows on this pa at 16,634
+  x    5 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /purchases (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 1x1
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 16x16
+Touch target too small (allowlisted): 32x32
+Chart elements found: 22
+  ok   6 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /purchases/new (5.3s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 17
+  ok   7 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /stock (5.8s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+VIOLATION (not allowlisted): Text clip: clipped: To at 173,629
+  x    8 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /sales (5.3s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+VIOLATION (not allowlisted): Text clip: clipped: Note at 41,629
+  x    9 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /sales/new (5.3s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 52
+  ok  10 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /rubber-types (5.3s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+VIOLATION (not allowlisted): Text clip: clipped: Show deleted at 16,636
+  x   11 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /expenses (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+VIOLATION (not allowlisted): Text clip: clipped: 51,236,547 Ks at 33,618
+  x   12 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports (5.9s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Chart elements found: 17
+  ok  13 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /settings (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 22
+  ok  14 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /help (5.0s)
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 2
+  ok  15 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /login (3.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+VIOLATION (not allowlisted): Text clip: clipped: 51,236,547 Ks at 33,618
+  x   16 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=profit (6.6s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Chart elements found: 20
+  ok  17 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=sales (5.5s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 20
+  ok  18 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=purchases (5.3s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  19 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=stock (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  20 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=balances (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  21 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=expenses (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  22 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=rubberTypes (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  23 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=staff (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  24 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=lossMaking (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok  25 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /dashboard (4.9s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  26 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /prices (5.7s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 103
+  ok  27 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /sellers (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 21
+  ok  28 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /buyers (5.0s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+VIOLATION (not allowlisted): Text clip: clipped: အောက်ပါ စုစုပေါင်းများသည် ဤစာမျက်နှာရှိ  at 16,634
+  x   29 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /purchases (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 1x1
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 16x16
+Touch target too small (allowlisted): 32x32
+Chart elements found: 22
+  ok  30 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /purchases/new (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 17
+  ok  31 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /stock (5.7s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 29
+  ok  32 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /sales (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+VIOLATION (not allowlisted): Text clip: clipped: မှတ်ချက် at 41,629
+  x   33 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /sales/new (5.9s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 20
+  ok  34 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /rubber-types (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 25
+  ok  35 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /expenses (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+VIOLATION (not allowlisted): Text clip: clipped: ရော်ဘာအမျိုးအစားများ at 19,634
+VIOLATION (not allowlisted): Text clip: clipped: ဝန်ထမ်းများ at 182,634
+  x   36 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports (6.5s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok  37 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /settings (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 22
+  ok  38 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /help (5.0s)
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 2
+  ok  39 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /login (3.0s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+VIOLATION (not allowlisted): Text clip: clipped: ရော်ဘာအမျိုးအစားများ at 19,634
+VIOLATION (not allowlisted): Text clip: clipped: ဝန်ထမ်းများ at 182,634
+  x   40 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=profit (6.4s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+VIOLATION (not allowlisted): Text clip: clipped: ရော်ဘာအမျိုးအစားများ at 19,634
+VIOLATION (not allowlisted): Text clip: clipped: ဝန်ထမ်းများ at 182,634
+  x   41 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=sales (5.6s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+VIOLATION (not allowlisted): Text clip: clipped: ရော်ဘာအမျိုးအစားများ at 19,634
+VIOLATION (not allowlisted): Text clip: clipped: ဝန်ထမ်းများ at 182,634
+  x   42 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=purchases (5.5s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+VIOLATION (not allowlisted): Text clip: clipped: ရော်ဘာအမျိုးအစားများ at 19,634
+VIOLATION (not allowlisted): Text clip: clipped: ဝန်ထမ်းများ at 182,634
+  x   43 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=stock (5.5s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+VIOLATION (not allowlisted): Text clip: clipped: ရော်ဘာအမျိုးအစားများ at 19,634
+VIOLATION (not allowlisted): Text clip: clipped: ဝန်ထမ်းများ at 182,634
+  x   44 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=balances (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+VIOLATION (not allowlisted): Text clip: clipped: ရော်ဘာအမျိုးအစားများ at 19,634
+VIOLATION (not allowlisted): Text clip: clipped: ဝန်ထမ်းများ at 182,634
+  x   45 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=expenses (5.3s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+VIOLATION (not allowlisted): Text clip: clipped: ရော်ဘာအမျိုးအစားများ at 19,634
+VIOLATION (not allowlisted): Text clip: clipped: ဝန်ထမ်းများ at 182,634
+  x   46 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=rubberTypes (7.0s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+VIOLATION (not allowlisted): Text clip: clipped: ရော်ဘာအမျိုးအစားများ at 19,634
+VIOLATION (not allowlisted): Text clip: clipped: ဝန်ထမ်းများ at 182,634
+  x   47 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=staff (5.3s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 20x20
+VIOLATION (not allowlisted): Text clip: clipped: ရော်ဘာအမျိုးအစားများ at 19,634
+VIOLATION (not allowlisted): Text clip: clipped: ဝန်ထမ်းများ at 182,634
+  x   48 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=lossMaking (5.3s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Chart elements found: 18
+  ok  49 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on sellers detail (8.8s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok  50 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on buyers detail (5.5s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok  51 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on purchases detail (5.7s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok  52 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on purchases edit (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok  53 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on sales detail (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok  54 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on sales edit (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+VIOLATION (not allowlisted): Text clip: clipped: Rubber type at 41,617
+VIOLATION (not allowlisted): Text clip: clipped: Weight (lb) at 108,617
+VIOLATION (not allowlisted): Text clip: clipped: Price per lb (Ks) at 172,617
+VIOLATION (not allowlisted): Text clip: clipped: Amount (Ks) at 248,617
+  x   55 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on purchases print (5.6s)
+  x   56 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on sales print (8.6s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok  57 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /dashboard (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Chart elements found: 18
+  ok  58 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /prices (6.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 21
+  ok  59 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /sellers (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 83
+  ok  60 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /buyers (5.3s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+VIOLATION (not allowlisted): Text clip: clipped: Date range at 33,831
+  x   61 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /purchases (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 1x1
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 16x16
+Touch target too small (allowlisted): 32x32
+Chart elements found: 22
+  ok  62 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /purchases/new (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 17
+  ok  63 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /stock (5.9s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 29
+  ok  64 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /sales (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 20
+  ok  65 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /sales/new (5.9s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 20
+  ok  66 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /rubber-types (5.7s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 25
+  ok  67 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /expenses (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  68 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports (6.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok  69 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /settings (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 22
+  ok  70 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /help (5.0s)
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 2
+  ok  71 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /login (3.0s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  72 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=profit (6.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Chart elements found: 20
+  ok  73 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=sales (5.4s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  74 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=purchases (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  75 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=stock (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  76 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=balances (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  77 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=expenses (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  78 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=rubberTypes (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  79 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=staff (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  80 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=lossMaking (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok  81 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /dashboard (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  82 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /prices (5.7s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 21
+  ok  83 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /sellers (5.0s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 21
+  ok  84 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /buyers (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 25
+  ok  85 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /purchases (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 1x1
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 16x16
+Touch target too small (allowlisted): 32x32
+Chart elements found: 22
+  ok  86 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /purchases/new (5.9s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 17
+  ok  87 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /stock (5.9s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 29
+  ok  88 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /sales (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 20
+  ok  89 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /sales/new (6.0s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 20
+  ok  90 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /rubber-types (5.6s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 25
+  ok  91 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /expenses (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  92 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /reports (5.6s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok  93 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /settings (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 22
+  ok  94 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /help (5.0s)
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 2
+  ok  95 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /login (3.0s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Chart elements found: 24
+  ok  96 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /reports?tab=profit (6.8s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 20
+  ok  97 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /reports?tab=sales (5.3s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  98 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /reports?tab=purchases (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok  99 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /reports?tab=stock (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 100 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /reports?tab=balances (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 101 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /reports?tab=expenses (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 102 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /reports?tab=rubberTypes (5.5s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 103 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /reports?tab=staff (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 104 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /reports?tab=lossMaking (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 105 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-390x844 › en detail/print › no horizontal overflow or console errors on sellers detail (8.5s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok 106 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-390x844 › en detail/print › no horizontal overflow or console errors on buyers detail (5.4s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok 107 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-390x844 › en detail/print › no horizontal overflow or console errors on purchases detail (5.8s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok 108 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-390x844 › en detail/print › no horizontal overflow or console errors on purchases edit (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 28
+  ok 109 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-390x844 › en detail/print › no horizontal overflow or console errors on sales detail (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok 110 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-390x844 › en detail/print › no horizontal overflow or console errors on sales edit (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 22
+  ok 111 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-390x844 › en detail/print › no horizontal overflow or console errors on purchases print (5.7s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 22
+  ok 112 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-390x844 › en detail/print › no horizontal overflow or console errors on sales print (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok 113 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /dashboard (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 114 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /prices (5.7s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 32x32
+Chart elements found: 103
+  ok 115 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /sellers (6.5s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 21
+  ok 116 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /buyers (5.0s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 25
+  ok 117 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /purchases (5.3s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 1x1
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 16x16
+Touch target too small (allowlisted): 32x32
+Chart elements found: 22
+  ok 118 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /purchases/new (5.9s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 17
+  ok 119 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /stock (5.8s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 29
+  ok 120 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /sales (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 20
+  ok 121 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /sales/new (5.9s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 20
+  ok 122 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /rubber-types (5.7s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 25
+  ok 123 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /expenses (5.2s)
+Touch target too small (allowlisted): 36x36
+Chart elements found: 24
+  ok 124 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /reports (6.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok 125 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /settings (5.0s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 22
+  ok 126 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /help (5.0s)
+Touch target too small (allowlisted): 32x32
+Chart elements found: 2
+  ok 127 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /login (3.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 24
+  ok 128 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /reports?tab=profit (6.2s)
+Touch target too small (allowlisted): 36x36
+Chart elements found: 20
+  ok 129 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /reports?tab=sales (5.4s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 130 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /reports?tab=purchases (5.2s)
+Touch target too small (allowlisted): 36x36
+Chart elements found: 19
+  ok 131 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /reports?tab=stock (6.8s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 132 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /reports?tab=balances (5.6s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 133 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /reports?tab=expenses (5.0s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 134 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /reports?tab=rubberTypes (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 135 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /reports?tab=staff (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 136 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › en › no horizontal overflow or console errors on /reports?tab=lossMaking (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok 137 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /dashboard (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 138 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /prices (5.7s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 21
+  ok 139 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /sellers (5.0s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 21
+  ok 140 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /buyers (5.0s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 25
+  ok 141 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /purchases (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 1x1
+Touch target too small (allowlisted): 32x32
+Touch target too small (allowlisted): 16x16
+Touch target too small (allowlisted): 32x32
+Chart elements found: 22
+  ok 142 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /purchases/new (5.8s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 17
+  ok 143 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /stock (5.7s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 29
+  ok 144 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /sales (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 20
+  ok 145 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /sales/new (5.9s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 52
+  ok 146 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /rubber-types (5.8s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 25
+  ok 147 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /expenses (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 148 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /reports (5.9s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok 149 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /settings (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+VIOLATION (not allowlisted): Text clip: clipped: linked costs (transport, labor, loading, at 49,1002
+  x  150 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /help (4.9s)
+Touch target too small (allowlisted): 32x32
+Chart elements found: 2
+  ok 151 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /login (3.2s)
+Touch target too small (allowlisted): 36x36
+VIOLATION (not allowlisted): Text clip: clipped: 92,329,046 Ks at 41,1014
+VIOLATION (not allowlisted): Text clip: clipped: 162,636 Ks at 407,1014
+  x  152 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /reports?tab=profit (6.6s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 153 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /reports?tab=sales (5.5s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 154 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /reports?tab=purchases (5.4s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 155 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /reports?tab=stock (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 156 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /reports?tab=balances (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 157 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /reports?tab=expenses (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 158 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /reports?tab=rubberTypes (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 159 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /reports?tab=staff (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 18
+  ok 160 [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /reports?tab=lossMaking (5.2s)
+Touch target too small (allowlisted): 36x36
+Chart elements found: 18
+  ok 161 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › tablet-768x1024 › en detail/print › no horizontal overflow or console errors on sellers detail (8.6s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok 162 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › tablet-768x1024 › en detail/print › no horizontal overflow or console errors on buyers detail (5.5s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok 163 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › tablet-768x1024 › en detail/print › no horizontal overflow or console errors on purchases detail (5.8s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok 164 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › tablet-768x1024 › en detail/print › no horizontal overflow or console errors on purchases edit (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok 165 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › tablet-768x1024 › en detail/print › no horizontal overflow or console errors on sales detail (5.2s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 16
+  ok 166 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › tablet-768x1024 › en detail/print › no horizontal overflow or console errors on sales edit (5.1s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 22
+  ok 167 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › tablet-768x1024 › en detail/print › no horizontal overflow or console errors on purchases print (5.3s)
+Touch target too small (allowlisted): 36x36
+Touch target too small (allowlisted): 32x32
+Chart elements found: 22
+  ok 168 [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › tablet-768x1024 › en detail/print › no horizontal overflow or console errors on sales print (5.2s)
+
+
+  1) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /purchases 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: Totals below are for the rows on this pa at 16,634",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-ff458-console-errors-on-purchases-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-ff458-console-errors-on-purchases-audit\error-context.md
+
+  2) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /sales 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: To at 173,629",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-c5a88--or-console-errors-on-sales-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-c5a88--or-console-errors-on-sales-audit\error-context.md
+
+  3) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /sales/new 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: Note at 41,629",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-cb38b-console-errors-on-sales-new-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-cb38b-console-errors-on-sales-new-audit\error-context.md
+
+  4) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /expenses 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: Show deleted at 16,636",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-5111b--console-errors-on-expenses-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-5111b--console-errors-on-expenses-audit\error-context.md
+
+  5) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: 51,236,547 Ks at 33,618",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-bd0bc-r-console-errors-on-reports-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-bd0bc-r-console-errors-on-reports-audit\error-context.md
+
+  6) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=profit 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: 51,236,547 Ks at 33,618",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-4f8c2-rrors-on-reports-tab-profit-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-4f8c2-rrors-on-reports-tab-profit-audit\error-context.md
+
+  7) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /purchases 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: အောက်ပါ စုစုပေါင်းများသည် ဤစာမျက်နှာရှိ  at 16,634",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-87262-console-errors-on-purchases-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-87262-console-errors-on-purchases-audit\error-context.md
+
+  8) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /sales/new 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: မှတ်ချက် at 41,629",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-5e4e9-console-errors-on-sales-new-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-5e4e9-console-errors-on-sales-new-audit\error-context.md
+
+  9) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: ရော်ဘာအမျိုးအစားများ at 19,634",[39m
+    [31m+   "clipped: ဝန်ထမ်းများ at 182,634",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-c447b-r-console-errors-on-reports-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-c447b-r-console-errors-on-reports-audit\error-context.md
+
+  10) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=profit 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: ရော်ဘာအမျိုးအစားများ at 19,634",[39m
+    [31m+   "clipped: ဝန်ထမ်းများ at 182,634",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-a87f3-rrors-on-reports-tab-profit-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-a87f3-rrors-on-reports-tab-profit-audit\error-context.md
+
+  11) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=sales 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: ရော်ဘာအမျိုးအစားများ at 19,634",[39m
+    [31m+   "clipped: ဝန်ထမ်းများ at 182,634",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-04458-errors-on-reports-tab-sales-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-04458-errors-on-reports-tab-sales-audit\error-context.md
+
+  12) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=purchases 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: ရော်ဘာအမျိုးအစားများ at 19,634",[39m
+    [31m+   "clipped: ဝန်ထမ်းများ at 182,634",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-40b1e-rs-on-reports-tab-purchases-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-40b1e-rs-on-reports-tab-purchases-audit\error-context.md
+
+  13) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=stock 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: ရော်ဘာအမျိုးအစားများ at 19,634",[39m
+    [31m+   "clipped: ဝန်ထမ်းများ at 182,634",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-b99be-errors-on-reports-tab-stock-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-b99be-errors-on-reports-tab-stock-audit\error-context.md
+
+  14) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=balances 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: ရော်ဘာအမျိုးအစားများ at 19,634",[39m
+    [31m+   "clipped: ဝန်ထမ်းများ at 182,634",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-76329-ors-on-reports-tab-balances-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-76329-ors-on-reports-tab-balances-audit\error-context.md
+
+  15) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=expenses 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: ရော်ဘာအမျိုးအစားများ at 19,634",[39m
+    [31m+   "clipped: ဝန်ထမ်းများ at 182,634",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-210d8-ors-on-reports-tab-expenses-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-210d8-ors-on-reports-tab-expenses-audit\error-context.md
+
+  16) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=rubberTypes 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: ရော်ဘာအမျိုးအစားများ at 19,634",[39m
+    [31m+   "clipped: ဝန်ထမ်းများ at 182,634",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-4126c--on-reports-tab-rubberTypes-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-4126c--on-reports-tab-rubberTypes-audit\error-context.md
+
+  17) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=staff 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: ရော်ဘာအမျိုးအစားများ at 19,634",[39m
+    [31m+   "clipped: ဝန်ထမ်းများ at 182,634",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-ea4e8-errors-on-reports-tab-staff-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-ea4e8-errors-on-reports-tab-staff-audit\error-context.md
+
+  18) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=lossMaking 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: ရော်ဘာအမျိုးအစားများ at 19,634",[39m
+    [31m+   "clipped: ဝန်ထမ်းများ at 182,634",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-81918-s-on-reports-tab-lossMaking-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-81918-s-on-reports-tab-lossMaking-audit\error-context.md
+
+  19) [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on purchases print 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 6[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: Rubber type at 41,617",[39m
+    [31m+   "clipped: Weight (lb) at 108,617",[39m
+    [31m+   "clipped: Price per lb (Ks) at 172,617",[39m
+    [31m+   "clipped: Amount (Ks) at 248,617",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:381:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-7a1ef-e-errors-on-purchases-print-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-7a1ef-e-errors-on-purchases-print-audit\error-context.md
+
+  20) [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on sales print 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m361[39m
+    Received:    [31m411[39m
+
+       at support\ui.ts:58
+
+      56 |   }));
+      57 |
+    > 58 |   expect(size.scrollWidth).toBeLessThanOrEqual(size.innerWidth + 1);
+         |                            ^
+      59 | }
+      60 |
+      61 | export function collectBrowserErrors(page: Page): string[] {
+        at expectNoHorizontalOverflow (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\support\ui.ts:58:28)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:326:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:381:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-9df87-nsole-errors-on-sales-print-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-9df87-nsole-errors-on-sales-print-audit\error-context.md
+
+  21) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /purchases 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: Date range at 33,831",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-57c74-console-errors-on-purchases-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-57c74-console-errors-on-purchases-audit\error-context.md
+
+  22) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /help 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: linked costs (transport, labor, loading, at 49,1002",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-433ba-w-or-console-errors-on-help-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-433ba-w-or-console-errors-on-help-audit\error-context.md
+
+  23) [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /reports?tab=profit 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: 92,329,046 Ks at 41,1014",[39m
+    [31m+   "clipped: 162,636 Ks at 407,1014",[39m
+    [31m+ ][39m
+
+      268 |     }
+      269 |   }
+    > 270 |   expect(unexpected).toEqual([]);
+          |                      ^
+      271 | }
+      272 |
+      273 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:270:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:329:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:353:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-37297-rrors-on-reports-tab-profit-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-37297-rrors-on-reports-tab-profit-audit\error-context.md
+
+  23 failed
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /purchases 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /sales 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /sales/new 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /expenses 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=profit 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /purchases 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /sales/new 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=profit 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=sales 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=purchases 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=stock 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=balances 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=expenses 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=rubberTypes 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=staff 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=lossMaking 
+    [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on purchases print 
+    [audit] › tests\mobile-audit.spec.ts:378:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on sales print 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /purchases 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /help 
+    [audit] › tests\mobile-audit.spec.ts:351:17 › mobile / tablet audit › tablet-768x1024 › my › no horizontal overflow or console errors on /reports?tab=profit 
+  145 passed (15.6m)

@@ -1,0 +1,87 @@
+
+> rubber-trading-system-client@0.1.0 test:e2e:core
+> playwright test --project=core
+
+
+Running 14 tests using 1 worker
+
+  ok  1 [core] › tests\form-flow-360x640.spec.ts:39:7 › 360x640 form flow › purchase: 2 items + initial payment on small phone (19.8s)
+  ok  2 [core] › tests\form-flow-360x640.spec.ts:87:7 › 360x640 form flow › sale: 4-step wizard on small phone (18.6s)
+createPrintSale: lineCount=3 weightOut=1.50 weightSold=1.00
+PDF bytes: 81038
+pdf-lib pages type: object isArray: [33mtrue[39m len: [33m1[39m
+sizes type: object isArray: [33mtrue[39m len: [33m1[39m raw: [ { width: [33m594.95996[39m, height: [33m841.91998[39m } ]
+PAGES: [{"width":594.95996,"height":841.91998}]
+PAGE 1 (428 chars): "\n\nRubber Trading System\nSALE VOUCHER\nS-2026-0422\nVOUCHER NO.\nS-2026-0422\nDATE\n2026-11-30\nBUYER\nE2E Buyer 1796032315987467\nCOMPANY\nBuyer Co 1796032315987467\nPHONE\n0910000002\nADDRESS\nYangon\nPREPARED BY\nOwner\nTOTAL REVENUE\n15,000 Ks\nPAID\n15,000 Ks\nBALANCE\n0 Ks\nSTATUS\nPaid\nPAYMENTS\nPayment\ndate\nMethodReference\nAmount\n(Ks)\n2026-11-30Cash—5,000 Ks\n2026-11-30Cash—10,000 Ks\nBuyer signatureShop signature\nPrinted at: 30/11/2026, 16:22"
+  page size: 595.0pt x 841.9pt (requested: a4)
+  ok  3 [core] › tests\print.spec.ts:171:13 › voucher print page sizes (@page rules) › en: sale voucher prints on A4 at correct page size (9.1s)
+createPrintSale: lineCount=3 weightOut=1.50 weightSold=1.00
+PDF bytes: 75187
+pdf-lib pages type: object isArray: [33mtrue[39m len: [33m1[39m
+sizes type: object isArray: [33mtrue[39m len: [33m1[39m raw: [ { width: [33m227.03999[39m, height: [33m841.91998[39m } ]
+PAGES: [{"width":227.03999,"height":841.91998}]
+PAGE 1 (403 chars): "\n\nRubber Trading System\nSALE VOUCHER\nS-2026-0423\nVOUCHER NO.\nS-2026-0423\nDATE\n2026-11-30\nBUYER\nE2E Buyer 1796032325082571\nCOMPANY\nBuyer Co 1796032325082571\nPHONE\n0910000002\nADDRESS\nYangon\nPREPARED BY\nOwner\nTOTAL REVENUE\n15,000 Ks\nPAID\n15,000 Ks\nBALANCE\n0 Ks\nSTATUS\nPaid\nPAYMENTS\nPayment\ndate\nMethodReference\nAmount\n(Ks\n2026-\n11-30\nCash—\n5,000\nKs\n2026-\n11-30\nCash—\n10,000\nKs\nPrinted at: 30/11/2026, 16:22"
+  page size: 227.0pt x 841.9pt (requested: receipt)
+  ok  4 [core] › tests\print.spec.ts:171:13 › voucher print page sizes (@page rules) › en: sale voucher prints on RECEIPT at correct page size (8.8s)
+PDF bytes: 77987
+pdf-lib pages type: object isArray: [33mtrue[39m len: [33m1[39m
+sizes type: object isArray: [33mtrue[39m len: [33m1[39m raw: [ { width: [33m594.95996[39m, height: [33m841.91998[39m } ]
+PAGES: [{"width":594.95996,"height":841.91998}]
+PAGE 1 (376 chars): "\n\nRubber Trading System\nPURCHASE VOUCHER\nP-2026-1057\nVOUCHER NO.\nP-2026-1057\nDATE\n2026-11-30\nSELLER\nE2E Seller 179603233389486\nPREPARED BY\nOwner\nPHONE\n0910000001\nPAID\n15,000 Ks\nBALANCE\n40,000 Ks\nSTATUS\nPartially paid\nPAYMENTS\nPayment\ndate\nMethodReference\nAmount\n(Ks)\n2026-11-30Cash—5,000 Ks\n2026-11-30Cash—10,000 Ks\nSeller signatureShop signature\nPrinted at: 30/11/2026, 16:22"
+  page size: 595.0pt x 841.9pt (requested: a4)
+  ok  5 [core] › tests\print.spec.ts:171:13 › voucher print page sizes (@page rules) › en: purchase voucher prints on A4 at correct page size (8.5s)
+PDF bytes: 72015
+pdf-lib pages type: object isArray: [33mtrue[39m len: [33m1[39m
+sizes type: object isArray: [33mtrue[39m len: [33m1[39m raw: [ { width: [33m227.03999[39m, height: [33m841.91998[39m } ]
+PAGES: [{"width":227.03999,"height":841.91998}]
+PAGE 1 (351 chars): "\n\nRubber Trading\nSystem\nPURCHASE\nVOUCHER\nP-2026-1059\nVOUCHER NO.\nP-2026-1059\nDATE\n2026-11-30\nSELLER\nE2E Seller 1796032342451459\nPREPARED BY\nOwner\nPHONE\n0910000001\nPAID\n15,000 Ks\nBALANCE\n40,000 Ks\nSTATUS\nPartially paid\nPAYMENTS\nPayment\ndate\nMethodReference\nAmount\n(Ks\n2026-\n11-30\nCash—\n5,000\nKs\n2026-\n11-30\nCash—\n10,000\nKs\nPrinted at: 30/11/2026, 16:22"
+  page size: 227.0pt x 841.9pt (requested: receipt)
+  ok  6 [core] › tests\print.spec.ts:171:13 › voucher print page sizes (@page rules) › en: purchase voucher prints on RECEIPT at correct page size (9.1s)
+createPrintSale: lineCount=3 weightOut=1.50 weightSold=1.00
+PDF bytes: 147431
+pdf-lib pages type: object isArray: [33mtrue[39m len: [33m1[39m
+sizes type: object isArray: [33mtrue[39m len: [33m1[39m raw: [ { width: [33m594.95996[39m, height: [33m841.91998[39m } ]
+PAGES: [{"width":594.95996,"height":841.91998}]
+PAGE 1 (475 chars): "\n\nရာဘာကုန်သွယ်ေရးစနစ်\nေရာင်းချမ\u0000 ေဘာက်ချာ\nS-2026-0424\nေဘာက်ချာအမှတ်\nS-2026-0424\nရက်စွ\nဲ\n2026-11-30\nဝယ်ယူသူ\nE2E Buyer 1796032351482972\nကုမ\n\u0000\nဏီ\nBuyer Co 1796032351482972\nဖုန်း\n0910000002\nလိပ်စာ\nYangon\nြပင်ဆင်သူ\nOwner\nစုစုေပါင်း ဝင်ေငွ\n15,000 Ks\nေပး\u0000ပီး\n15,000 Ks\nလက်ကျန်\n0 Ks\nအေြခအေန\nေပး\u0000ပီး\nေငွေပးေချမ\u0000များ\nေငွေပးေချသည့်\nရက်\nနည်း\nလမ်း\nရည်\u0000\u0000န်း\nပမာဏ\n(ကျပ်)\n2026-11-30ေငွသား—5,000 Ks\n2026-11-30ေငွသား—10,000 Ks\nဝယ်ယူသူ လက်မှတ်ဆိုင် လက်မှတ်\nပံု\u0000ှိပ်သည့်အချိန်: 11/30/2026, 16:22"
+  page size: 595.0pt x 841.9pt (requested: a4)
+  ok  7 [core] › tests\print.spec.ts:171:13 › voucher print page sizes (@page rules) › my: sale voucher prints on A4 at correct page size (8.7s)
+createPrintSale: lineCount=3 weightOut=1.50 weightSold=1.00
+PDF bytes: 137172
+pdf-lib pages type: object isArray: [33mtrue[39m len: [33m1[39m
+sizes type: object isArray: [33mtrue[39m len: [33m1[39m raw: [ { width: [33m227.03999[39m, height: [33m841.91998[39m } ]
+PAGES: [{"width":227.03999,"height":841.91998}]
+PAGE 1 (455 chars): "\n\nရာဘာကုန်သွယ်ေရး\nစနစ်\nေရာင်းချမ\u0000\nေဘာက်ချာ\nS-2026-0425\nေဘာက်ချာအမှတ်\nS-2026-0425\nရက်စွ\nဲ\n2026-11-30\nဝယ်ယူသူ\nE2E Buyer 1796032360173571\nကုမ\n\u0000\nဏီ\nBuyer Co 1796032360173571\nဖုန်း\n0910000002\nလိပ်စာ\nYangon\nြပင်ဆင်သူ\nOwner\nစုစုေပါင်း ဝင်ေငွ\n15,000 Ks\nေပး\u0000ပီး\n15,000 Ks\nလက်ကျန်\n0 Ks\nအေြခအေန\nေပး\u0000ပီး\nေငွေပးေချမ\u0000များ\nေငွ\nေပးေချ\nသည့်\nရက်\nနည်း\nလမ်း\nရည်\u0000\u0000န်း\nပမာဏ\n(ကျပ်)\n2026-\n11-30\nေငွသား—\n5,000\nKs\n2026-\n11-30\nေငွသား—\n10,000\nKs\nပံု\u0000ှိပ်သည့်အချိန်: 11/30/2026, 16:22"
+  page size: 227.0pt x 841.9pt (requested: receipt)
+  ok  8 [core] › tests\print.spec.ts:171:13 › voucher print page sizes (@page rules) › my: sale voucher prints on RECEIPT at correct page size (11.6s)
+PDF bytes: 137221
+pdf-lib pages type: object isArray: [33mtrue[39m len: [33m1[39m
+sizes type: object isArray: [33mtrue[39m len: [33m1[39m raw: [ { width: [33m594.95996[39m, height: [33m841.91998[39m } ]
+PAGES: [{"width":594.95996,"height":841.91998}]
+PAGE 1 (427 chars): "\n\nရာဘာကုန်သွယ်ေရးစနစ်\nဝယ်ယူမ\u0000 ေဘာက်ချာ\nP-2026-1063\nေဘာက်ချာအမှတ်\nP-2026-1063\nရက်စွ\nဲ\n2026-11-30\nေရာင်းချသူ\nE2E Seller 1796032372027723\nြပင်ဆင်သူ\nOwner\nဖုန်း\n0910000001\nေပး\u0000ပီး\n15,000 Ks\nလက်ကျန်\n40,000 Ks\nအေြခအေန\nတစ်စိတ်တစ်ပိုင်း ေပး\u0000ပီး\nေငွေပးေချမ\u0000များ\nေငွေပးေချသည့်\nရက်\nနည်း\nလမ်း\nရည်\u0000\u0000န်း\nပမာဏ\n(ကျပ်)\n2026-11-30ေငွသား—5,000 Ks\n2026-11-30ေငွသား—10,000 Ks\nေရာင်းချသူ လက်မှတ်ဆိုင်ဝန်ထမ်း လက်မှတ်\nပရင့်ထုတ်ချိန်: 11/30/2026, 16:22"
+  page size: 595.0pt x 841.9pt (requested: a4)
+  ok  9 [core] › tests\print.spec.ts:171:13 › voucher print page sizes (@page rules) › my: purchase voucher prints on A4 at correct page size (9.5s)
+PDF bytes: 130511
+pdf-lib pages type: object isArray: [33mtrue[39m len: [33m1[39m
+sizes type: object isArray: [33mtrue[39m len: [33m1[39m raw: [ { width: [33m227.03999[39m, height: [33m841.91998[39m } ]
+PAGES: [{"width":227.03999,"height":841.91998}]
+PAGE 1 (398 chars): "\n\nရာဘာကုန်သွယ်ေရး\nစနစ်\nဝယ်ယူမ\u0000\nေဘာက်ချာ\nP-2026-1065\nေဘာက်ချာအမှတ်\nP-2026-1065\nရက်စွ\nဲ\n2026-11-30\nေရာင်းချသူ\nE2E Seller 1796032381261775\nြပင်ဆင်သူ\nOwner\nဖုန်း\n0910000001\nေပး\u0000ပီး\n15,000 Ks\nလက်ကျန်\n40,000 Ks\nအေြခအေန\nတစ်စိတ်\nတစ်ပိုင်း ေပး\u0000ပီး\nေငွေပးေချမ\u0000များ\nေငွ\nေပးေချ\nသည့်\nရက်\nနည်း\nလမ်း\nရည်\u0000\u0000န်း\nပမာဏ\n(ကျပ်)\n2026-\n11-30\nေငွသား—\n5,000\nKs\n2026-\n11-30\nေငွသား—\n10,000\nKs\nပရင့်ထုတ်ချိန်: 11/30/2026, 16:23"
+  page size: 227.0pt x 841.9pt (requested: receipt)
+  ok 10 [core] › tests\print.spec.ts:171:13 › voucher print page sizes (@page rules) › my: purchase voucher prints on RECEIPT at correct page size (8.8s)
+pdf-lib pages type: object isArray: [33mtrue[39m len: [33m1[39m
+sizes type: object isArray: [33mtrue[39m len: [33m1[39m raw: [ { width: [33m594.95996[39m, height: [33m841.91998[39m } ]
+LONG VOUCHER (25 items, A4): 1 page(s)
+  ok 11 [core] › tests\print.spec.ts:223:5 › voucher print page sizes (@page rules) › long voucher (25 items) prints at correct A4 page size (8.7s)
+pdf-lib pages type: object isArray: [33mtrue[39m len: [33m1[39m
+sizes type: object isArray: [33mtrue[39m len: [33m1[39m raw: [ { width: [33m594.95996[39m, height: [33m841.91998[39m } ]
+VERY LONG VOUCHER (50 items, A4): 1 page(s)
+  ok 12 [core] › tests\print.spec.ts:254:7 › voucher print page sizes (@page rules) › very long voucher (50 items) prints with correct A4 page size (8.3s)
+pdf-lib pages type: object isArray: [33mtrue[39m len: [33m1[39m
+sizes type: object isArray: [33mtrue[39m len: [33m1[39m raw: [ { width: [33m227.03999[39m, height: [33m841.91998[39m } ]
+VERY LONG VOUCHER (50 items, RECEIPT, en): 1 page(s)
+  ok 13 [core] › tests\print.spec.ts:286:9 › voucher print page sizes (@page rules) › very long voucher (50 items) prints on RECEIPT at correct page size (en) (8.9s)
+pdf-lib pages type: object isArray: [33mtrue[39m len: [33m1[39m
+sizes type: object isArray: [33mtrue[39m len: [33m1[39m raw: [ { width: [33m227.03999[39m, height: [33m841.91998[39m } ]
+VERY LONG VOUCHER (50 items, RECEIPT, my): 1 page(s)
+  ok 14 [core] › tests\print.spec.ts:286:9 › voucher print page sizes (@page rules) › very long voucher (50 items) prints on RECEIPT at correct page size (my) (8.8s)
+
+  14 passed (2.5m)

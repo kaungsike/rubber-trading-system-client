@@ -1,0 +1,18 @@
+
+> rubber-trading-system-client@0.1.0 test:e2e:audit
+> playwright test --project=audit
+
+ReferenceError: require is not defined in ES module scope, you can use import instead
+
+   at mobile-audit.spec.ts:3
+
+  1 | import { expect, test, type Page } from "@playwright/test";
+  2 |
+> 3 | import { API_URL, login, OWNER_CREDENTIALS } from "./support/api";
+    |             ^
+  4 | import { collectBrowserErrors, expectNoHorizontalOverflow, signIn } from "./support/ui";
+  5 |
+  6 | const VIEWPORTS = [
+    at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:3:13
+Error: No tests found
+

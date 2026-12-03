@@ -1,0 +1,4102 @@
+
+Running 168 tests using 1 worker
+
+[1A[2K[1/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /dashboard
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /dashboard
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[2/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /prices
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /prices
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[3/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /sellers
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /sellers
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 21
+
+[1A[2K[4/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /buyers
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /buyers
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 21
+
+[1A[2K[5/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /purchases
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /purchases
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 25
+
+[1A[2K[6/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /purchases/new
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /purchases/new
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 1x1
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 16x16
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 22
+
+[1A[2K[7/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /stock
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /stock
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 17
+
+[1A[2K[8/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /sales
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /sales
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KText clip (allowlisted): clipped: To at 173,629
+
+[1A[2KChart elements found: 29
+
+[1A[2K[9/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /sales/new
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /sales/new
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KText clip (allowlisted): clipped: Note at 41,629
+
+[1A[2KChart elements found: 20
+
+[1A[2K[10/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /rubber-types
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /rubber-types
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 20
+
+[1A[2K[11/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /expenses
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /expenses
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 25
+
+[1A[2K[12/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KVIOLATION (not allowlisted): Text clip: clipped: 82,467,047 Ks at 33,618
+
+[1A[2K  1) [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: 82,467,047 Ks at 33,618",[39m
+    [31m+ ][39m
+
+      281 |     }
+      282 |   }
+    > 283 |   expect(unexpected).toEqual([]);
+          |                      ^
+      284 | }
+      285 |
+      286 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:283:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:342:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:366:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-bd0bc-r-console-errors-on-reports-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-bd0bc-r-console-errors-on-reports-audit\error-context.md
+
+
+[1A[2K[13/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /settings
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /settings
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 16
+
+[1A[2K[14/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /help
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /help
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 22
+
+[1A[2K[15/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /login
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /login
+Touch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 2
+
+[1A[2K[16/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=profit
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=profit
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[17/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=sales
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=sales
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[18/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=purchases
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=purchases
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 20
+
+[1A[2K[19/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=stock
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=stock
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KChart elements found: 19
+
+[1A[2K[20/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=balances
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=balances
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 16x16
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 19
+
+[1A[2K[21/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=expenses
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=expenses
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[22/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=rubberTypes
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=rubberTypes
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[23/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=staff
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=staff
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 19
+
+[1A[2K[24/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=lossMaking
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › en › no horizontal overflow or console errors on /reports?tab=lossMaking
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[25/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /dashboard
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /dashboard
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 16
+
+[1A[2K[26/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /prices
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /prices
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[27/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /sellers
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /sellers
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 21
+
+[1A[2K[28/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /buyers
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /buyers
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 21
+
+[1A[2K[29/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /purchases
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /purchases
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 25
+
+[1A[2K[30/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /purchases/new
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /purchases/new
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 1x1
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 16x16
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 22
+
+[1A[2K[31/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /stock
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /stock
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 17
+
+[1A[2K[32/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /sales
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /sales
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 29
+
+[1A[2K[33/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /sales/new
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /sales/new
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KText clip (allowlisted): clipped: မှတ်ချက် at 41,629
+
+[1A[2KChart elements found: 20
+
+[1A[2K[34/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /rubber-types
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /rubber-types
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 20
+
+[1A[2K[35/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /expenses
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /expenses
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 25
+
+[1A[2K[36/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[37/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /settings
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /settings
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 16
+
+[1A[2K[38/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /help
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /help
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 22
+
+[1A[2K[39/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /login
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /login
+Touch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 2
+
+[1A[2K[40/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=profit
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=profit
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 24
+
+[1A[2K[41/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=sales
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=sales
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[42/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=purchases
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=purchases
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 20
+
+[1A[2K[43/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=stock
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=stock
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 19
+
+[1A[2K[44/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=balances
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=balances
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[45/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=expenses
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=expenses
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[46/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=rubberTypes
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=rubberTypes
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 20
+
+[1A[2K[47/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=staff
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=staff
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[48/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=lossMaking
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-360x640 › my › no horizontal overflow or console errors on /reports?tab=lossMaking
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 20x20
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 20
+
+[1A[2K[49/168] [audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on sellers detail
+[1A[2K[audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on sellers detail
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 16
+
+[1A[2K[50/168] [audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on buyers detail
+[1A[2K[audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on buyers detail
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 16
+
+[1A[2K[51/168] [audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on purchases detail
+[1A[2K[audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on purchases detail
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KVIOLATION (not allowlisted): Text clip: clipped: 22,500 Ks at 33,625
+
+[1A[2K  2) [audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on purchases detail 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "clipped: 22,500 Ks at 33,625",[39m
+    [31m+ ][39m
+
+      281 |     }
+      282 |   }
+    > 283 |   expect(unexpected).toEqual([]);
+          |                      ^
+      284 | }
+      285 |
+      286 | async function checkTables(page: Page) {
+        at checkTextClip (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:283:22)
+        at auditPage (C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:342:3)
+        at C:\Users\kaung\OneDrive\Desktop\rubber-trading-system\rubber-trading-system-client\tests\mobile-audit.spec.ts:394:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\mobile-audit-mobile-tablet-4c1d6--errors-on-purchases-detail-audit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\mobile-audit-mobile-tablet-4c1d6--errors-on-purchases-detail-audit\error-context.md
+
+
+[1A[2K[52/168] [audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on purchases edit
+[1A[2K[audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on purchases edit
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 1x1
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 21
+
+[1A[2K[53/168] [audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on sales detail
+[1A[2K[audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on sales detail
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 16
+
+[1A[2K[54/168] [audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on sales edit
+[1A[2K[audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on sales edit
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 16
+
+[1A[2K[55/168] [audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on purchases print
+[1A[2K[audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on purchases print
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 22
+
+[1A[2K[56/168] [audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on sales print
+[1A[2K[audit] › tests\mobile-audit.spec.ts:391:15 › mobile / tablet audit › phone-360x640 › en detail/print › no horizontal overflow or console errors on sales print
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 22
+
+[1A[2K[57/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /dashboard
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /dashboard
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 16
+
+[1A[2K[58/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /prices
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /prices
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x36
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[59/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /sellers
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /sellers
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 103
+
+[1A[2K[60/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /buyers
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /buyers
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 21
+
+[1A[2K[61/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /purchases
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /purchases
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 25
+
+[1A[2K[62/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /purchases/new
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /purchases/new
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 1x1
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KTouch target too small (allowlisted): 16x16
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 22
+
+[1A[2K[63/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /stock
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /stock
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 17
+
+[1A[2K[64/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /sales
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /sales
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 29
+
+[1A[2K[65/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /sales/new
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /sales/new
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 20
+
+[1A[2K[66/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /rubber-types
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /rubber-types
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 20
+
+[1A[2K[67/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /expenses
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /expenses
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 25
+
+[1A[2K[68/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[69/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /settings
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /settings
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 16
+
+[1A[2K[70/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /help
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /help
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 22
+
+[1A[2K[71/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /login
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /login
+Touch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 2
+
+[1A[2K[72/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=profit
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=profit
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[73/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=sales
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=sales
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[74/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=purchases
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=purchases
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[75/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=stock
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=stock
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 19
+
+[1A[2K[76/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=balances
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=balances
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[77/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=expenses
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=expenses
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[78/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=rubberTypes
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=rubberTypes
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[79/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=staff
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=staff
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 19
+
+[1A[2K[80/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=lossMaking
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › en › no horizontal overflow or console errors on /reports?tab=lossMaking
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[81/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /dashboard
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /dashboard
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 16
+
+[1A[2K[82/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /prices
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /prices
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 18
+
+[1A[2K[83/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /sellers
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /sellers
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 21
+
+[1A[2K[84/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /buyers
+[1A[2K[audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /buyers
+Touch target too small (allowlisted): 36x36
+
+[1A[2KTouch target too small (allowlisted): 36x32
+
+[1A[2KTouch target too small (allowlisted): 32x32
+
+[1A[2KChart elements found: 21
+
+[1A[2K[85/168] [audit] › tests\mobile-audit.spec.ts:364:17 › mobile / tablet audit › phone-390x844 › my › no horizontal overflow or console errors on /purchases
