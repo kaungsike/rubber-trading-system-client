@@ -15,11 +15,25 @@ export default defineConfig({
     baseURL,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
+    // Use a system browser when PLAYWRIGHT_CHANNEL is set (e.g. "chrome" on
+    // hosts whose OS is too new for the bundled Chromium build). When unset,
+    // Playwright uses its bundled Chromium as before.
+    ...(process.env.PLAYWRIGHT_CHANNEL
+      ? { channel: process.env.PLAYWRIGHT_CHANNEL }
+      : {}),
   },
   projects: [
     {
       name: "core",
       testMatch: /.*(form-flow|help).*\.spec\.ts/,
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      // Self-hosted font checks run in their own project so they never sit
+      // between the `my`-locale help test and the form-flow specs (a `my`
+      // page load immediately before form-flow makes its combobox flaky).
+      name: "font",
+      testMatch: /.*font.*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
     },
     {

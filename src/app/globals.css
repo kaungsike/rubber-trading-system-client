@@ -101,10 +101,31 @@
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
   }
+
+  /* Myanmar UI uses Padauk first, then Noto Sans Myanmar, then system fonts.
+     English (and any non-Myanmar locale) keeps Inter via --font-sans. The
+     lang attribute on <html> follows the active locale. */
+  body:lang(my) {
+    font-family: var(--font-padauk), var(--font-noto-sans-myanmar),
+      ui-sans-serif, system-ui, sans-serif;
+  }
 }
 
+/* Voucher paper follows the voucher's own language (set via lang= on the
+   <article>), independent of the app locale, so an English voucher in a
+   Myanmar UI still uses Inter and vice versa. */
 .voucher-sheet {
-  font-family: var(--font-noto-sans-myanmar), var(--font-sans);
+  font-family: var(--font-sans);
+}
+
+.voucher-sheet:lang(my) {
+  font-family: var(--font-padauk), var(--font-noto-sans-myanmar),
+    ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Recharts SVG text inherits the active language font stack. */
+.recharts-wrapper text {
+  font-family: inherit;
 }
 
 /* Default @page rule using CSS custom properties so page.pdf(preferCSSPageSize: true)

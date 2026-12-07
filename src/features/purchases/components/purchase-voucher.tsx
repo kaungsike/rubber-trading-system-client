@@ -104,6 +104,7 @@ export function PurchaseVoucher({ id }: PurchaseVoucherProps) {
             <article
               className={voucherPaperClass(size)}
               data-print-size={size}
+              lang={language}
             >
             <header className="flex items-start justify-between gap-1 border-b border-dashed pb-1">
               <div className="flex items-center gap-3">
