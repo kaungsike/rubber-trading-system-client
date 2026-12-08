@@ -442,6 +442,30 @@
     "sortOldest": "Oldest first",
     "remainingStock": "Remaining"
   },
+  "prices": {
+    "title": "Today's prices",
+    "subtitle": "Per pound (Ks)",
+    "sameAsYesterday": "Same as yesterday",
+    "sameAsYesterdayDisabled": "No previous price",
+    "previousPriceLabel": "Yesterday {price} ({date})",
+    "save": "Save prices",
+    "saving": "Saving...",
+    "saved": "Saved",
+    "saveFailed": "Failed to save, try again",
+    "goToBuy": "Buy rubber",
+    "goHome": "Home",
+    "alreadySet": "Today's prices set",
+    "readOnly": "No edit permission",
+    "validation": {
+      "required": "Enter a price",
+      "positive": "Price must be positive",
+      "number": "Numbers only"
+    },
+    "warn30Percent": "Are you sure? This differs from yesterday by more than 30%.",
+    "missingPriceMessage": "{types} has no price today. You can buy after entering prices.",
+    "missingPriceTitle": "Some types missing prices",
+    "saveRetry": "Try again"
+  },
   "payments": {
     "title": "Payments",
     "addPayment": "Add payment",

@@ -13,6 +13,7 @@ import { useLatestPrices } from "@/hooks/use-master-data";
 import { todayInYangon } from "@/lib/date";
 import { formatKyats, formatLb } from "@/lib/format";
 import { useTodayPurchasesByType, useSellersWithUnpaid } from "@/features/home";
+import { useTodayPrices } from "@/features/prices";
 import { useAuth } from "@/lib/auth-store";
 
 function Greeting() {
@@ -42,9 +43,9 @@ function Greeting() {
 function PriceBanner() {
   const t = useTranslations("home");
   const today = todayInYangon();
-  const latestPrices = useLatestPrices(today);
+  const { isPending, isError, missingTypes, refetch } = useTodayPrices();
 
-  if (latestPrices.isPending) {
+  if (isPending) {
     return (
       <div className="flex items-center gap-3 rounded-lg border border-amber-500/50 bg-amber-500/10 p-4">
         <Skeleton className="h-5 w-48" />
@@ -52,7 +53,7 @@ function PriceBanner() {
     );
   }
 
-  if (latestPrices.isError || !latestPrices.data) {
+  if (isError) {
     return (
       <div className="flex items-center gap-3 rounded-lg border border-destructive/50 bg-destructive/10 p-4">
         <AlertTriangle className="size-5 shrink-0 text-destructive" aria-hidden="true" />
@@ -68,13 +69,6 @@ function PriceBanner() {
       </div>
     );
   }
-
-  const data = latestPrices.data;
-  const missingTypes = data.items
-    .filter(
-      (item) => item.price_date !== today || item.price_per_lb === null,
-    )
-    .map((item) => item.name_my ?? item.name_en);
 
   if (missingTypes.length === 0) {
     return (
@@ -107,12 +101,8 @@ function PriceBanner() {
 
 function ActionButtons() {
   const t = useTranslations("home");
-  const today = todayInYangon();
-  const latestPrices = useLatestPrices(today);
-  const pricesMissing =
-    latestPrices.data?.items.some(
-      (item: typeof latestPrices.data.items[0]) => item.price_date !== today || item.price_per_lb === null,
-    ) ?? false;
+  const { missingTypes } = useTodayPrices();
+  const pricesMissing = missingTypes.length > 0;
 
   return (
     <div className="grid gap-3 sm:grid-cols-2">

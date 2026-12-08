@@ -3,6 +3,7 @@
 /* eslint-disable react-hooks/incompatible-library -- react-hook-form watch() drives live totals */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { ArrowLeft, Plus, Trash2 } from "lucide-react";
@@ -31,6 +32,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useDailyPriceGrid, useRubberTypes } from "@/hooks/use-master-data";
+import { useTodayPrices } from "@/features/prices";
 import { formatKyats, formatLb } from "@/lib/format";
 import { todayInYangon } from "@/lib/date";
 import {
@@ -138,6 +140,9 @@ export function PurchaseForm({
   const initialPayment = form.watch("initialPayment");
   const costs = form.watch("costs");
   const isDirty = form.formState.isDirty;
+
+  const { missingTypes } = useTodayPrices();
+  const missingTypeIds = new Set(missingTypes.map((m) => m.id));
 
   const priceGrid = useDailyPriceGrid(purchaseDate);
   const rubberTypes = useRubberTypes({ is_active: true, per_page: 100 });
@@ -504,9 +509,10 @@ export function PurchaseForm({
                   const price = parseMoneyInput(items[index]?.pricePerLb ?? "");
                   const lineTotal =
                     weight && price !== null ? roundHalfUp(weight, price) : 0;
+                  const rubberTypeId = String(items[index]?.rubberTypeId);
                   const noPrice =
-                    items[index]?.rubberTypeId > 0 &&
-                    !priceByType.has(String(items[index]?.rubberTypeId)) &&
+                    rubberTypeId &&
+                    missingTypeIds.has(rubberTypeId) &&
                     !items[index]?.pricePerLb;
 
                   return (
@@ -540,11 +546,19 @@ export function PurchaseForm({
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
-                                {(rubberTypes.data?.items ?? []).map((type) => (
-                                  <SelectItem key={type.id} value={String(type.id)}>
-                                    {type.code} — {type.name_en}
-                                  </SelectItem>
-                                ))}
+                                {(rubberTypes.data?.items ?? []).map((type) => {
+                                  const isMissingPrice = missingTypeIds.has(String(type.id));
+                                  return (
+                                    <SelectItem
+                                      key={type.id}
+                                      value={String(type.id)}
+                                      disabled={isMissingPrice}
+                                    >
+                                      {type.code} — {type.name_en}
+                                      {isMissingPrice && " (ဈေးမထည့်ရ)"}
+                                    </SelectItem>
+                                  );
+                                })}
                               </SelectContent>
                             </Select>
                             <FormMessage />
@@ -596,8 +610,13 @@ export function PurchaseForm({
                               />
                             </FormControl>
                             {noPrice ? (
-                              <p className="text-xs text-amber-700" role="status">
-                                {t("noDailyPrice")}
+                              <p className="text-xs text-destructive" role="alert">
+                                <Link
+                                  href="/prices"
+                                  className="underline hover:no-underline"
+                                >
+                                  {t("noDailyPrice")}
+                                </Link>
                               </p>
                             ) : null}
                             <FormMessage />

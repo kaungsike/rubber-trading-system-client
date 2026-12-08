@@ -1,5 +1,476 @@
-import { PricesScreen } from "@/components/prices/prices-screen";
+"use client";
+
+import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import { format } from "date-fns";
+import { CheckCircle, AlertCircle, ChevronLeft, Loader2, Save } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+
+import { dailyPricesApi } from "@/lib/master-data-api";
+import { formatKyats } from "@/lib/format";
+import { todayInYangon } from "@/lib/date";
+import { useTodayPrices, usePreviousDayPrices, type LatestPriceItem } from "@/features/prices";
+
+function formatNumberWithCommas(num: number | string): string {
+  const str = String(num).replace(/,/g, "");
+  const parts = str.split(".");
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return parts.join(".");
+}
+
+function parseNumber(str: string): number | null {
+  const cleaned = str.replace(/,/g, "");
+  if (cleaned === "" || cleaned === "-") return null;
+  const num = Number(cleaned);
+  return isNaN(num) ? null : num;
+}
+
+interface PriceRowData {
+  id: string;
+  code: string;
+  nameEn: string;
+  nameMy: string;
+  currentPrice: number | null;
+  previousPrice: number | null;
+  previousDate: string | null;
+  hasChanged: boolean;
+  inputValue: string;
+  error: string | null;
+  warning: string | null;
+}
+
+function PricesPageContent() {
+  const t = useTranslations("prices");
+  const tCommon = useTranslations("common");
+  const router = useRouter();
+
+  const today = todayInYangon();
+  const todayStr = today;
+  const formattedDate = format(new Date(today + "T00:00:00"), "do MMMM yyyy");
+
+  const { isPending, isError, pricesByType, missingTypes, refetch } = useTodayPrices();
+  const { previousPrices } = usePreviousDayPrices();
+
+  const [rows, setRows] = useState<PriceRowData[]>([]);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<"idle" | "success" | "error">("idle");
+  const [lastSaved, setLastSaved] = useState(false);
+
+  // Compute hasPreviousPrices during render from the data
+  const hasPreviousPrices = !isPending && !isError && pricesByType
+    ? Array.from((pricesByType as Map<string, LatestPriceItem | null>).entries())
+        .filter((entry): entry is [string, LatestPriceItem] => entry[1] !== null)
+        .some(([, item]) => previousPrices.get(String(item.rubber_type_id)) !== null)
+    : false;
+
+  useEffect(() => {
+    if (isPending || isError || !pricesByType) return;
+
+    const pricesMap = pricesByType as Map<string, LatestPriceItem | null>;
+    const entries = Array.from(pricesMap.entries())
+      .filter((entry): entry is [string, LatestPriceItem] => entry[1] !== null);
+
+    const activeTypes = entries.map(([id, priceItem]) => {
+      const prev = previousPrices.get(id) ?? null;
+      const currentPrice = priceItem.price_per_lb;
+
+      return {
+        id,
+        code: priceItem.code,
+        nameEn: priceItem.name_en,
+        nameMy: priceItem.name_my,
+        currentPrice,
+        previousPrice: prev?.price ?? null,
+        previousDate: prev?.date ?? null,
+        hasChanged: false,
+        inputValue: currentPrice !== null ? formatNumberWithCommas(currentPrice) : "",
+        error: currentPrice === null ? t("validation.required") : null,
+        warning: null,
+      };
+    });
+
+    // Check for 30% difference from previous price
+    activeTypes.forEach((row: PriceRowData) => {
+      if (row.previousPrice && row.currentPrice && row.currentPrice !== row.previousPrice) {
+        const diff = Math.abs(row.currentPrice - row.previousPrice) / row.previousPrice;
+        if (diff > 0.3) {
+          row.warning = t("warn30Percent");
+        }
+      }
+    });
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setRows(activeTypes);
+    setLastSaved(missingTypes.length === 0);
+  }, [isPending, isError, pricesByType, missingTypes, previousPrices, t]);
+
+  const handleInputChange = (index: number, value: string) => {
+    setRows((prev) => {
+      const newRows = [...prev];
+      const row = newRows[index];
+      const num = parseNumber(value);
+
+      let error: string | null = null;
+      let warning: string | null = null;
+
+      if (num === null || num === 0) {
+        error = t("validation.required");
+      } else if (num < 0) {
+        error = t("validation.positive");
+      } else if (isNaN(Number(value.replace(/,/g, "")))) {
+        error = t("validation.number");
+      } else if (row.previousPrice && num !== null && num !== row.previousPrice) {
+        const diff = Math.abs(num - row.previousPrice) / row.previousPrice;
+        if (diff > 0.3) {
+          warning = t("warn30Percent");
+        }
+      }
+
+      const wasEmpty = row.inputValue === "";
+      const hasChanged = num !== row.currentPrice;
+
+      newRows[index] = {
+        ...row,
+        inputValue: value,
+        hasChanged,
+        error,
+        warning: wasEmpty ? null : warning,
+      };
+
+      return newRows;
+    });
+  };
+
+  const handleBlur = (index: number) => {
+    setRows((prev) => {
+      const newRows = [...prev];
+      const row = newRows[index];
+      const num = parseNumber(row.inputValue);
+
+      let error: string | null = null;
+
+      if (num === null || num === 0) {
+        error = t("validation.required");
+      } else if (num < 0) {
+        error = t("validation.positive");
+      } else if (isNaN(Number(row.inputValue.replace(/,/g, "")))) {
+        error = t("validation.number");
+      }
+
+      newRows[index] = {
+        ...row,
+        error,
+      };
+
+      return newRows;
+    });
+  };
+
+  const handleSameAsYesterday = () => {
+    if (!hasPreviousPrices) return;
+
+    setRows((prev) => {
+      return prev.map((row) => {
+        if (row.previousPrice !== null && row.currentPrice === null) {
+          return {
+            ...row,
+            inputValue: formatNumberWithCommas(row.previousPrice),
+            hasChanged: true,
+            error: null,
+            warning: null,
+          };
+        }
+        return row;
+      });
+    });
+  };
+
+  const handleSave = async () => {
+    const hasErrors = rows.some((r) => r.error !== null);
+    if (hasErrors) {
+      toast.error(t("saveFailed"));
+      return;
+    }
+
+    setIsSaving(true);
+    setSaveStatus("idle");
+
+    try {
+      const prices = rows
+        .filter((r) => r.hasChanged || r.currentPrice === null)
+        .map((r) => ({
+          rubber_type_id: Number(r.id),
+          price_per_lb: parseNumber(r.inputValue),
+          note: null,
+        }));
+
+      if (prices.length === 0) {
+        setSaveStatus("success");
+        setLastSaved(true);
+        toast.success(t("saved"));
+        setIsSaving(false);
+        return;
+      }
+
+      await dailyPricesApi.upsert(todayStr, prices);
+      setSaveStatus("success");
+      setLastSaved(true);
+      await refetch();
+
+      toast.success(t("saved"));
+    } catch (error) {
+      setSaveStatus("error");
+      toast.error(t("saveFailed"), {
+        description: tCommon("retry"),
+      });
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleGoToBuy = () => {
+    router.push("/purchases/new");
+  };
+
+  const handleGoHome = () => {
+    router.push("/");
+  };
+
+  if (isPending) {
+    return (
+      <div className="space-y-6 p-4 sm:p-6 lg:p-8">
+        <Card>
+          <CardContent className="py-12 text-center">
+            <Loader2 className="size-8 animate-spin mx-auto text-primary" />
+            <p className="mt-2 text-muted-foreground">{tCommon("loading")}</p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="space-y-6 p-4 sm:p-6 lg:p-8">
+        <div className="rounded-md border border-destructive bg-destructive/5 p-4 text-sm">
+          <p className="font-medium">{tCommon("retry")}</p>
+        </div>
+        <Button variant="outline" onClick={() => refetch()}>
+          <Loader2 className="size-4 mr-2" />
+          {tCommon("retry")}
+        </Button>
+      </div>
+    );
+  }
+
+  const allHavePrice = missingTypes.length === 0;
+
+  return (
+    <div className="space-y-6 p-4 sm:p-6 lg:p-8 max-w-2xl mx-auto">
+      <div className="space-y-2">
+        <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
+        <p className="text-muted-foreground">
+          {formattedDate} · {t("subtitle")}
+        </p>
+      </div>
+
+      {!lastSaved && (
+        <div className="rounded-md border border-amber-500 bg-amber-50 p-4 text-sm">
+          <div className="flex items-start gap-2">
+            <AlertCircle className="size-4 shrink-0 text-amber-600" aria-hidden="true" />
+            <div className="space-y-1">
+              <p className="font-medium text-amber-900">{t("missingPriceTitle")}</p>
+              <ul className="list-disc pl-5">
+                {missingTypes.map((m: { id: string; name: string }) => (
+                  <li key={m.id} className="text-destructive">
+                    {m.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {lastSaved && allHavePrice && (
+        <div className="rounded-md border border-green-500 bg-green-50 p-4 text-sm text-green-900">
+          <div className="flex items-start gap-2">
+            <CheckCircle className="size-4 shrink-0" aria-hidden="true" />
+            <p>{t("alreadySet")}</p>
+          </div>
+        </div>
+      )}
+
+      <div className="flex justify-end">
+        <Button
+          variant="outline"
+          size="lg"
+          onClick={handleSameAsYesterday}
+          disabled={!hasPreviousPrices || isSaving}
+          className="min-w-[200px]"
+        >
+          {!hasPreviousPrices ? (
+            <>
+              <AlertCircle className="size-4 mr-2" />
+              {t("sameAsYesterdayDisabled")}
+            </>
+          ) : (
+            <>
+              {isSaving && <Loader2 className="size-4 mr-2 animate-spin" />}
+              {t("sameAsYesterday")}
+            </>
+          )}
+        </Button>
+      </div>
+
+      <Separator className="my-4" />
+
+      <Card>
+        <CardContent className="space-y-4 p-4 sm:p-6">
+          {rows.map((row, index) => (
+            <div
+              key={row.id}
+              className={`space-y-2 rounded-md border p-4 ${
+                row.error ? "border-destructive bg-destructive/5" : "border-border"
+              }`}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="text-lg font-semibold">{row.nameMy}</p>
+                  <p className="text-sm text-muted-foreground">{row.code} — {row.nameEn}</p>
+                </div>
+                {row.hasChanged && row.inputValue && !row.error && (
+                  <span className="flex shrink-0 items-center gap-1 text-sm font-medium text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
+                    <AlertCircle className="size-3" />
+                    ပြောင်းထားသည်
+                  </span>
+                )}
+              </div>
+
+              <div className="relative">
+                <Label htmlFor={`price-${index}`} className="sr-only">
+                  {t("subtitle")}
+                </Label>
+                <Input
+                  id={`price-${index}`}
+                  type="text"
+                  inputMode="numeric"
+                  value={row.inputValue}
+                  onChange={(e) => handleInputChange(index, e.target.value)}
+                  onBlur={() => handleBlur(index)}
+                  disabled={isSaving}
+                  className={`text-right text-lg font-medium tabular-nums ${
+                    row.error ? "border-destructive focus:border-destructive focus:ring-destructive/20" : ""
+                  } ${row.warning ? "border-amber-500 focus:border-amber-500 focus:ring-amber-500/20" : ""}`}
+                  placeholder="0"
+                  aria-invalid={row.error ? "true" : row.warning ? "true" : undefined}
+                  aria-describedby={row.error ? `price-error-${index}` : row.warning ? `price-warn-${index}` : undefined}
+                />
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+                  Ks
+                </span>
+                {row.error && (
+                  <p id={`price-error-${index}`} className="mt-1 text-xs text-destructive" role="alert">
+                    {row.error}
+                  </p>
+                )}
+                {row.warning && !row.error && (
+                  <p id={`price-warn-${index}`} className="mt-1 text-xs text-amber-600" role="alert">
+                    {row.warning}
+                  </p>
+                )}
+                {row.previousPrice && row.previousDate && row.previousDate !== todayStr && (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {t("previousPriceLabel", { price: formatKyats(row.previousPrice), date: format(new Date(row.previousDate), "dd/MM/yyyy") })}
+                  </p>
+                )}
+              </div>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+
+      {!lastSaved && missingTypes.length > 0 && (
+        <div className="rounded-md border border-destructive bg-destructive/5 p-4 text-sm text-destructive" role="alert">
+          <div className="flex items-start gap-2">
+            <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
+            <div>
+              {missingTypes.map((m: { id: string; name: string }, i: number) => (
+                <span key={m.id}>
+                  {m.name}
+                  {i < missingTypes.length - 1 ? ", " : ""}
+                </span>
+              ))}
+              {" "}
+              {t("missingPriceMessage", { types: "" })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="sticky bottom-0 flex gap-3 border-t bg-background/95 backdrop-blur p-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
+        <Button
+          type="button"
+          variant="outline"
+          size="lg"
+          className="flex-1"
+          onClick={handleGoHome}
+          disabled={isSaving}
+        >
+          <ChevronLeft className="size-4 mr-2" />
+          {t("goHome")}
+        </Button>
+        <Button
+          type="button"
+          size="lg"
+          className="flex-1"
+          onClick={handleSave}
+          disabled={isSaving}
+        >
+          <Save className="size-4 mr-2" />
+          {isSaving ? t("saving") : t("save")}
+        </Button>
+      </div>
+
+      {saveStatus === "success" && lastSaved && (
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 animate-in fade-in slide-up">
+          <div className="grid gap-1 p-4 bg-green-50 border border-green-500 rounded-lg shadow-lg max-w-md">
+            <div className="flex items-center gap-2">
+              <CheckCircle className="size-5 text-green-600" />
+              <p className="text-green-900 font-medium">{t("saved")}</p>
+            </div>
+            <div className="flex gap-2 mt-2">
+              <Button
+                size="sm"
+                variant="default"
+                className="flex-1"
+                onClick={handleGoToBuy}
+              >
+                {t("goToBuy")}
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                className="flex-1"
+                onClick={handleGoHome}
+              >
+                {t("goHome")}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function PricesPage() {
-  return <PricesScreen />;
+  return <PricesPageContent />;
 }
