@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import {
@@ -11,12 +13,35 @@ import {
 } from "@/components/ui/sheet";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppHeader } from "@/components/layout/app-header";
-import { AppSidebar } from "@/components/layout/app-sidebar";
+import { BottomNav } from "@/components/layout/bottom-nav";
+import { Sidebar } from "@/components/layout/sidebar";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
   const tNav = useTranslations("nav");
-  const tCommon = useTranslations("common");
+
+  const isMorePage = pathname === "/more";
+  const isOnMoreSection = pathname.startsWith("/more/");
+
+  const handleNavigate = (href: string) => {
+    if (href === "#language") {
+      const langSwitcher = document.querySelector('[data-lang-switcher] button');
+      if (langSwitcher) {
+        (langSwitcher as HTMLElement).click();
+      }
+      return;
+    }
+    if (href === "#logout") {
+      const logoutBtn = document.querySelector('[data-logout] button');
+      if (logoutBtn) {
+        (logoutBtn as HTMLElement).click();
+      }
+      return;
+    }
+    router.push(href);
+  };
 
   return (
     <TooltipProvider>
@@ -25,17 +50,25 @@ export function AppShell({ children }: { children: ReactNode }) {
           data-app-chrome
           className="sticky top-0 hidden h-svh shrink-0 lg:block"
         >
-          <AppSidebar />
+          <Sidebar onNavigate={handleNavigate} />
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
           <AppHeader
             onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
           />
-          <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
+          <main
+            className="min-w-0 flex-1 pb-16 lg:pb-0"
+            style={{ paddingBottom: "calc(76px + env(safe-area-inset-bottom))" }}
+          >
             {children}
           </main>
         </div>
+
+        <BottomNav
+          onNavigate={handleNavigate}
+          className="lg:hidden"
+        />
 
         <Sheet
           open={isMobileMenuOpen}
@@ -44,14 +77,16 @@ export function AppShell({ children }: { children: ReactNode }) {
           <SheetContent
             side="left"
             className="w-72 gap-0 p-0 sm:max-w-xs"
-            closeLabel={tCommon("close")}
           >
             <SheetHeader className="sr-only">
               <SheetTitle>{tNav("menu")}</SheetTitle>
             </SheetHeader>
-            <AppSidebar
+            <Sidebar
               mobile
-              onNavigate={() => setIsMobileMenuOpen(false)}
+              onNavigate={() => {
+                handleNavigate(pathname);
+                setIsMobileMenuOpen(false);
+              }}
             />
           </SheetContent>
         </Sheet>

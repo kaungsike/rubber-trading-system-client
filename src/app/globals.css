@@ -109,6 +109,13 @@
     font-family: var(--font-padauk), var(--font-noto-sans-myanmar),
       ui-sans-serif, system-ui, sans-serif;
   }
+
+  /* Padauk's letters are drawn smaller than Inter's at the same size, so scale
+     the whole Myanmar UI up. Tailwind and shadcn sizes are in rem, so every
+     text size, padding and button height follows the root size. */
+  html:lang(my) {
+    font-size: 112.5%;
+  }
 }
 
 /* Voucher paper follows the voucher's own language (set via lang= on the
@@ -150,6 +157,7 @@
 }
 
 @media print {
+
   [data-app-chrome],
   .no-print,
   [data-sonner-toaster] {

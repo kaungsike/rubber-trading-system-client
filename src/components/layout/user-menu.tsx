@@ -165,7 +165,7 @@ export function UserMenu() {
             {t("changePassword")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={handleLogout}>
+          <DropdownMenuItem onSelect={handleLogout} data-logout>
             <LogOut className="size-4" aria-hidden="true" />
             {t("logout")}
           </DropdownMenuItem>

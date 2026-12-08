@@ -57,6 +57,7 @@ export function LanguageSwitcher() {
           className="gap-2"
           aria-label={t("label")}
           disabled={isPending}
+          data-lang-switcher
         >
           <Languages className="size-4" aria-hidden="true" />
           <span className="hidden sm:inline">

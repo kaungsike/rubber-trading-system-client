@@ -17,7 +17,11 @@
     "expenses": "Expenses",
     "reports": "Reports",
     "settings": "Settings",
-    "help": "Help"
+    "help": "Help",
+    "home": "Home",
+    "buy": "Buy rubber",
+    "pricesNav": "Today's prices",
+    "more": "More"
   },
   "common": {
     "save": "Save",
@@ -97,6 +101,69 @@
     "validation": {
       "email": "Enter a valid email address.",
       "password": "Enter your password."
+    }
+  },
+  "home": {
+    "greeting": "Welcome",
+    "dateFormat": "{date}",
+    "roleOwner": "Owner",
+    "roleAccountant": "Accountant",
+    "priceBanner": {
+      "allSet": "Today's prices are set",
+      "missing": "Prices not entered",
+      "missingTypes": "Missing prices for: {types}",
+      "goToPrices": "Set prices"
+    },
+    "buyRubber": "Buy rubber",
+    "buyRubberHint": "Today's prices are missing. Set prices for new purchases and sales.",
+    "viewPrices": "View / edit today's prices",
+    "todayPurchases": {
+      "title": "Today's purchases",
+      "totalWeight": "Total weight (lb)",
+      "totalCost": "Total cost",
+      "paid": "Paid",
+      "remaining": "Still to pay",
+      "byType": "By rubber type",
+      "rubberType": "Rubber type",
+      "weight": "Weight (lb)",
+      "cost": "Cost",
+      "empty": "No purchases today"
+    },
+    "sellersOwed": {
+      "title": "Sellers still owed",
+      "seller": "Seller",
+      "amount": "Still to pay",
+      "seeAll": "See all",
+      "empty": "No unpaid sellers"
+    }
+  },
+  "more": {
+    "sections": {
+      "description": "Additional features and settings",
+      "selling": "Selling",
+      "stock": "Stock",
+      "owedReceived": "Owed / Received",
+      "expenses": "Expenses",
+      "reports": "Reports",
+      "parties": "Sellers / Buyers",
+      "staff": "Staff",
+      "settings": "Settings",
+      "help": "Help",
+      "account": "Account"
+    },
+    "items": {
+      "sales": "Sales",
+      "stock": "Stock",
+      "balances": "Owed / Received",
+      "expenses": "Expenses",
+      "reports": "Reports",
+      "sellers": "Sellers",
+      "buyers": "Buyers",
+      "staff": "Staff",
+      "settings": "Settings",
+      "help": "Help",
+      "language": "Language",
+      "logout": "Log out"
     }
   },
   "placeholder": {

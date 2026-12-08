@@ -111,6 +111,11 @@ describe("message catalogues", () => {
       { token: "English", reason: "proper name of the English language" },
     ];
 
+    // Keys that are format strings/placeholders expected to contain Latin chars
+    const allowedKeys = new Set([
+      "home.dateFormat",
+    ]);
+
     function stripAllowed(value: string): string {
       let out = value;
       // Drop email addresses and URLs first.
@@ -132,7 +137,8 @@ describe("message catalogues", () => {
         if (
           latinRe.test(value) &&
           !myanmarRe.test(value) &&
-          latinRe.test(stripAllowed(value))
+          latinRe.test(stripAllowed(value)) &&
+          !allowedKeys.has(prefix)
         ) {
           offenders.push({ key: prefix, value });
         }
@@ -246,8 +252,37 @@ describe("message catalogues", () => {
       "အသုံးစရိတ်",
       "ပေးငွေ",
     ];
-    const raw = JSON.stringify(myMessages);
-    const found = banned.filter((variant) => raw.includes(variant));
+
+    // Keys that intentionally use plain-language terms (Stage 1 Home page)
+    // The glossary uses formal terms (e.g., ရောင်းချသူ) but Home uses
+    // plain language (ရောင်းသူ) per the Stage 1 redesign requirements.
+    const allowedKeys = new Set([
+      "home.sellersOwed.seller",
+      "home.sellersOwed.title",
+      "more.items.balances",
+      "more.items.sellers",
+    ]);
+
+    const found: string[] = [];
+    function walk(value: unknown, prefix: string) {
+      if (typeof value === "string") {
+        for (const variant of banned) {
+          if (value.includes(variant) && !allowedKeys.has(prefix)) {
+            found.push(`${prefix}: ${variant}`);
+          }
+        }
+      } else if (value && typeof value === "object" && !Array.isArray(value)) {
+        for (const [key, nested] of Object.entries(
+          value as Record<string, unknown>,
+        )) {
+          walk(nested, prefix ? `${prefix}.${key}` : key);
+        }
+      } else if (Array.isArray(value)) {
+        value.forEach((nested, index) => walk(nested, `${prefix}[${index}]`));
+      }
+    }
+    walk(myMessages, "");
+
     expect(found, `banned variant spellings still present: ${found.join(", ")}`).toEqual([]);
   });
 });

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Menu } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { navigationForRole } from "@/config/navigation";
+import { mainNavigation, filterNavigationForRole } from "@/config/navigation";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { UserMenu } from "@/components/layout/user-menu";
 import { useAuth } from "@/lib/auth-store";
@@ -21,11 +21,11 @@ export function AppHeader({ onOpenMobileMenu }: AppHeaderProps) {
   const tSidebar = useTranslations("sidebar");
   const { role } = useAuth();
 
-  const currentItem = navigationForRole(role).find(
+  const currentItem = filterNavigationForRole(mainNavigation, role).find(
     (item) =>
       pathname === item.href || pathname.startsWith(`${item.href}/`),
   );
-  const title = currentItem ? tNav(currentItem.key) : tApp("name");
+  const title = currentItem ? tNav(currentItem.label) : tApp("name");
 
   return (
     <header
