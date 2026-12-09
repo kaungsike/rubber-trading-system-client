@@ -67,7 +67,7 @@ function PricesPageContent() {
   const hasPreviousPrices = !isPending && !isError && pricesByType
     ? Array.from((pricesByType as Map<string, LatestPriceItem | null>).entries())
         .filter((entry): entry is [string, LatestPriceItem] => entry[1] !== null)
-        .some(([, item]) => previousPrices.get(String(item.rubber_type_id)) !== null)
+        .some(([, item]) => previousPrices.has(String(item.rubber_type_id)))
     : false;
 
   useEffect(() => {
@@ -225,7 +225,7 @@ function PricesPageContent() {
       await refetch();
 
       toast.success(t("saved"));
-    } catch (error) {
+    } catch {
       setSaveStatus("error");
       toast.error(t("saveFailed"), {
         description: tCommon("retry"),

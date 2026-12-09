@@ -9,7 +9,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AlertTriangle, CheckCircle, ExternalLink } from "lucide-react";
 
-import { useLatestPrices } from "@/hooks/use-master-data";
 import { todayInYangon } from "@/lib/date";
 import { formatKyats, formatLb } from "@/lib/format";
 import { useTodayPurchasesByType, useSellersWithUnpaid } from "@/features/home";
@@ -42,8 +41,7 @@ function Greeting() {
 
 function PriceBanner() {
   const t = useTranslations("home");
-  const today = todayInYangon();
-  const { isPending, isError, missingTypes, refetch } = useTodayPrices();
+  const { isPending, isError, missingTypes } = useTodayPrices();
 
   if (isPending) {
     return (
@@ -88,7 +86,9 @@ function PriceBanner() {
         <div className="space-y-0.5">
           <p className="text-sm font-medium">{t("priceBanner.missing")}</p>
           <p className="text-xs text-muted-foreground">
-            {t("priceBanner.missingTypes", { types: missingTypes.join(", ") })}
+            {t("priceBanner.missingTypes", {
+              types: missingTypes.map((m) => m.name).join(", "),
+            })}
           </p>
         </div>
       </div>
