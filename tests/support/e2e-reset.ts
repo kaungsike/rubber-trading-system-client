@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import path from "node:path";
 
 // The API lives beside the client; `php artisan e2e:reset --env=e2e` restores
@@ -7,9 +8,15 @@ import path from "node:path";
 // `migrate:fresh` already runs with `--force`), and Laravel would error on
 // the unknown option. Safety stays in the API command itself, which refuses
 // unless DB_DATABASE ends with "_e2e" and APP_ENV=e2e.
-const API_DIR = path.resolve(__dirname, "../../rubber-trading-system-api");
+const API_DIR = path.resolve(__dirname, "../../../rubber-trading-system-api");
 
 export function resetE2eDatabase(): void {
+  if (!existsSync(path.join(API_DIR, "artisan"))) {
+    throw new Error(
+      `API directory not found at ${API_DIR} (expected the API repo beside the client repo).`,
+    );
+  }
+
   const result = spawnSync(
     "php",
     ["artisan", "e2e:reset", "--env=e2e", "--no-interaction"],
