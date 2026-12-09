@@ -120,7 +120,7 @@ export async function login(
 export async function apiCall<T>(
   api: APIRequestContext,
   session: Session,
-  method: "GET" | "POST" | "PATCH" | "DELETE",
+  method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
   path: string,
   data?: unknown,
 ): Promise<T> {
@@ -196,6 +196,18 @@ export async function seedFixture(
       sort_order: 0,
     },
   );
+  // The purchase form disables rubber types with no price today (Stage 2
+  // guard), so give the fixture type today's price or UI tests cannot
+  // select it.
+  await apiCall(api, session, "PUT", "/daily-prices", {
+    date: yangonDate(),
+    prices: [
+      {
+        rubber_type_id: rubberType.id,
+        price_per_lb: options.price ?? 4500,
+      },
+    ],
+  });
   const seller = await apiCall<PartyRecord>(api, session, "POST", "/sellers", {
     name: `E2E Seller ${suffix}`,
     company_name: `Seller Co ${suffix}`,
