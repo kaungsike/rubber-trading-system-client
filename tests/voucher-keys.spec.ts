@@ -1,6 +1,3 @@
-import { spawnSync } from "node:child_process";
-import path from "node:path";
-
 import {
   expect,
   test,
@@ -11,36 +8,11 @@ import {
 
 import type { Paginated, Session } from "./support/api";
 import { yangonDate } from "./support/api";
+import { resetE2eDatabase } from "./support/e2e-reset";
 import { ensureE2eServer, stopE2eServer } from "./support/e2e-server";
 
 const E2E_API_URL = "http://127.0.0.1:8001/api/v1";
 const E2E_BASE_URL = "http://localhost:3001";
-
-// The API lives beside the client; `php artisan e2e:reset --env=e2e` restores
-// the fixed e2e dataset this write project mutates.
-const API_DIR = path.resolve(__dirname, "../../rubber-trading-system-api");
-
-function resetE2eDatabase(): void {
-  const result = spawnSync(
-    "php",
-    ["artisan", "e2e:reset", "--env=e2e"],
-    { cwd: API_DIR, encoding: "utf8", shell: process.platform === "win32" },
-  );
-
-  if (result.error) {
-    throw new Error(
-      `Failed to run "php artisan e2e:reset --env=e2e" in ${API_DIR}: ` +
-        `${result.error.message}`,
-    );
-  }
-
-  if (result.status !== 0) {
-    throw new Error(
-      `"php artisan e2e:reset --env=e2e" failed (exit ${result.status}) in ` +
-        `${API_DIR}:\n${result.stdout ?? ""}\n${result.stderr ?? ""}`,
-    );
-  }
-}
 
 const E2E_OWNER_CREDENTIALS = {
   email: "e2e-owner@test.local",
