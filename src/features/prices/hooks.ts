@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { dailyPricesApi } from "@/lib/master-data-api";
@@ -72,9 +73,11 @@ export function useTodayPrices() {
     placeholderData: keepPreviousData,
   });
 
-  const { pricesByType, missingTypes } = latestPriceMaps(
-    latest.data?.items,
-    today,
+  // Memoized: consumers put these maps in effect dependencies, so a fresh
+  // Map on every render would reset their state (e.g. wipe typed prices).
+  const { pricesByType, missingTypes } = useMemo(
+    () => latestPriceMaps(latest.data?.items, today),
+    [latest.data, today],
   );
 
   return {
@@ -97,7 +100,10 @@ export function usePreviousDayPrices() {
     placeholderData: keepPreviousData,
   });
 
-  const { previousPrices } = latestPriceMaps(latest.data?.items, today);
+  const previousPrices = useMemo(
+    () => latestPriceMaps(latest.data?.items, today).previousPrices,
+    [latest.data, today],
+  );
 
   return {
     isPending: latest.isPending,
