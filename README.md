@@ -100,7 +100,14 @@ cd ../rubber-trading-system-client
 npm run test:e2e:clean
 ```
 
-This starts a separate Next.js dev server on **port 3001** with `NEXT_PUBLIC_API_URL=http://127.0.0.1:8001/api/v1` passed as a runtime environment variable. The `.env.local` file is **not** modified.
+This uses a **separate production build** on **port 3001**: the specs ensure it themselves via `tests/support/e2e-server.ts`, which runs `next build` into the separate `.next-e2e` distDir (`NEXT_DIST_DIR=.next-e2e`) with `NEXT_PUBLIC_API_URL=http://127.0.0.1:8001/api/v1` baked in at build time, then `next start -p 3001`. It never starts `next dev`, so a normal dev server can keep running alongside. The first build may take up to 180s; an already-running server on port 3001 is reused. The `.env.local` file is **not** modified.
+
+To build or start the e2e client manually (rebuild after code changes, then restart it):
+
+```bash
+npm run test:e2e:build   # cross-env NEXT_DIST_DIR=.next-e2e NEXT_PUBLIC_API_URL=http://127.0.0.1:8001/api/v1 next build
+npm run test:e2e:start   # cross-env NEXT_DIST_DIR=.next-e2e next start -p 3001
+```
 
 The test suite verifies the exact known dataset:
 - Sale **S-2026-0001**: revenue 22,500, cost 22,500, shrinkage 0.5 lb, gross profit 0, net profit -2,000
@@ -123,10 +130,11 @@ cd ../rubber-trading-system-client
 npm run test:e2e:clean-write
 ```
 
-This project runs `php artisan e2e:reset --env=e2e` itself in `beforeAll` (see `tests/voucher-keys.spec.ts` and `tests/print-voucher.spec.ts`) before creating any data, and fails with a clear message if the reset command errors.
+This project runs `php artisan e2e:reset --env=e2e --no-interaction` itself in `beforeAll` via the shared helper in `tests/support/e2e-reset.ts` (stdin closed, 60s timeout, output shown on failure; the API command itself refuses unless the database name ends in `_e2e` and `APP_ENV=e2e`) before creating any data, and fails with a clear message if the reset command errors.
 
 The write project contains:
 - `tests/voucher-keys.spec.ts` – distinct React keys for repeated rubber types.
+- `tests/stage2-prices-write.spec.ts` – sets today's prices on the prices page, saves, and checks the success state (Buy rubber / Home buttons) and the purchase-form missing-price guard; resets the database afterwards.
 - `tests/print-voucher.spec.ts` – the printed voucher (A4 and 80 mm receipt, English and Myanmar) must contain every item row (rubber type, weights, price per lb, amount), the totals once, and the table header repeated on every page of a multi-page voucher. Sale vouchers must never print cost or profit. These tests generate PDFs with `page.pdf({ preferCSSPageSize: true })` and assert on the extracted PDF text, so they cannot pass while the items table is hidden.
 
 **Ordering rule:** run the read-only suite first, and run write tests only against a freshly reset database. After any write test, run `php artisan e2e:reset --env=e2e` again before re-running the read-only suite:

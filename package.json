@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "dev:clean": "cross-env NEXT_PUBLIC_API_URL=http://127.0.0.1:8001/api/v1 next dev -p 3001",
     "build": "next build",
     "start": "next start",
+    "test:e2e:build": "cross-env NEXT_DIST_DIR=.next-e2e NEXT_PUBLIC_API_URL=http://127.0.0.1:8001/api/v1 next build",
+    "test:e2e:start": "cross-env NEXT_DIST_DIR=.next-e2e next start -p 3001",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

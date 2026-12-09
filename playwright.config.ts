@@ -25,7 +25,7 @@ export default defineConfig({
   projects: [
     {
       name: "core",
-      testMatch: /.*(form-flow|help|stage1).*\.spec\.ts/,
+      testMatch: /.*(form-flow|help|stage1|stage2-prices-core).*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
     },
     {
@@ -43,10 +43,10 @@ export default defineConfig({
     },
     {
       // The clean-data project runs against the e2e API (port 8001). Its specs
-      // start the `dev:clean` client on port 3001 themselves (see
-      // tests/support/e2e-server.ts) because Next 16 allows only one dev server
-      // per project directory, so a top-level `webServer` would break the
-      // `core` project's external :3000 server.
+      // ensure the production e2e client on port 3001 themselves (see
+      // tests/support/e2e-server.ts: `next build` into the separate
+      // `.next-e2e` distDir, then `next start -p 3001`; never `next dev`, so a
+      // normal dev server on `.next` can keep running alongside).
       //
       // This project is READ-ONLY: it asserts the fixed e2e dataset and must
       // run only against a freshly reset database (see README). Write tests
@@ -61,7 +61,7 @@ export default defineConfig({
       // tests/voucher-keys.spec.ts). Never run this project before the
       // read-only `clean-data` project without resetting afterwards.
       name: "clean-data-write",
-      testMatch: /.*(voucher-keys|print-voucher).*\.spec\.ts/,
+      testMatch: /.*(voucher-keys|print-voucher|stage2-prices-write).*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:3001" },
     },
   ],
