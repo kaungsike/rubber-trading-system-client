@@ -514,6 +514,13 @@ export function PurchaseForm({
                     rubberTypeId &&
                     missingTypeIds.has(rubberTypeId) &&
                     !items[index]?.pricePerLb;
+                  // Missing-priced types cannot be selected (their option is
+                  // disabled), so also show the prices link while no type is
+                  // chosen yet and some types are missing today's price.
+                  const showMissingPriceLink =
+                    noPrice ||
+                    (!items[index]?.rubberTypeId &&
+                      missingTypes.length > 0);
 
                   return (
                     <div
@@ -609,7 +616,7 @@ export function PurchaseForm({
                                 onKeyDown={(event) => handleItemEnter(event, index, "price")}
                               />
                             </FormControl>
-                            {noPrice ? (
+                            {showMissingPriceLink ? (
                               <p className="text-xs text-destructive" role="alert">
                                 <Link
                                   href="/prices"
