@@ -13,16 +13,18 @@ import {
   HelpCircle,
   Globe,
   LogOut,
+  HandCoins,
   type LucideIcon,
 } from "lucide-react";
 
 import type { Role } from "@/lib/auth-store";
 
-export type MainNavKey = "home" | "buy" | "prices" | "more";
+export type MainNavKey = "home" | "buy" | "prices" | "pay" | "more";
 
 export type MoreNavKey =
   | "sales"
   | "stock"
+  | "paySellers"
   | "balances"
   | "expenses"
   | "reports"
@@ -46,6 +48,7 @@ export const mainNavigation: NavItem[] = [
   { key: "home", href: "/", icon: Home, label: "home" },
   { key: "buy", href: "/purchases/new", icon: ShoppingCart, label: "buy" },
   { key: "prices", href: "/prices", icon: Tags, label: "pricesNav" },
+  { key: "pay", href: "/pay-sellers", icon: HandCoins, label: "pay" },
   { key: "more", href: "/more", icon: MoreHorizontal, label: "more" },
 ];
 
@@ -57,6 +60,7 @@ export const moreNavigation: Record<string, NavItem[]> = {
     { key: "stock", href: "/stock", icon: Package, label: "items.stock" },
   ],
   owedReceived: [
+    { key: "paySellers", href: "/pay-sellers", icon: HandCoins, label: "items.paySellers" },
     { key: "balances", href: "/reports?tab=balances", icon: ReceiptText, label: "items.balances" },
   ],
   expenses: [

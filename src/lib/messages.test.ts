@@ -274,6 +274,8 @@ describe("message catalogues", () => {
       "buy.validationSeller",
       "buy.apiSeller",
       "buy.buyAgainSameSeller",
+      // Stage 4 pay-sellers search box uses the same plain-language term.
+      "paySellers.searchPlaceholder",
     ]);
 
     const found: string[] = [];
