@@ -61,7 +61,7 @@ function PriceBanner() {
             {t("priceBanner.missingTypes", { types: "Unknown" })}
           </p>
         </div>
-        <Button type="button" size="sm" asChild variant="outline">
+        <Button type="button" size="sm" asChild variant="outline" className="h-11">
           <Link href="/prices">{t("priceBanner.goToPrices")}</Link>
         </Button>
       </div>
@@ -92,7 +92,7 @@ function PriceBanner() {
           </p>
         </div>
       </div>
-      <Button type="button" size="sm" asChild variant="outline">
+      <Button type="button" size="sm" asChild variant="outline" className="h-11">
         <Link href="/prices">{t("priceBanner.goToPrices")}</Link>
       </Button>
     </div>
@@ -173,6 +173,7 @@ function TodayPurchasesCard() {
             type="button"
             size="sm"
             variant="outline"
+            className="h-11"
             onClick={() => void purchases.refetch()}
           >
             {tCommon("retry")}
@@ -291,6 +292,7 @@ function SellersOwedCard() {
             type="button"
             size="sm"
             variant="outline"
+            className="h-11"
             onClick={() => void balances.refetch()}
           >
             {tCommon("retry")}
@@ -323,7 +325,7 @@ function SellersOwedCard() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
         <CardTitle className="text-base">{t("sellersOwed.title")}</CardTitle>
-        <Button type="button" size="sm" variant="ghost" asChild>
+        <Button type="button" size="sm" variant="ghost" asChild className="h-11">
           <Link href="/reports?tab=balances">
             {t("sellersOwed.seeAll")}
             <ExternalLink className="size-3 ml-1" aria-hidden="true" />
@@ -336,7 +338,7 @@ function SellersOwedCard() {
             <Link
               key={seller.party_id}
               href={`/sellers/${seller.party_id}`}
-              className="flex items-center justify-between gap-3 py-2 text-sm hover:bg-accent/50 rounded-md px-2 transition-colors"
+              className="flex min-h-11 items-center justify-between gap-3 py-3 text-sm hover:bg-accent/50 rounded-md px-2 transition-colors"
             >
               <div className="min-w-0">
                 <p className="font-medium truncate">{seller.party ?? "—"}</p>

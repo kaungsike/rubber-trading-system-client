@@ -132,7 +132,7 @@ export function UserMenu() {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button type="button" variant="ghost" className="gap-2 px-2">
+          <Button type="button" variant="ghost" className="h-11 min-h-11 gap-2 px-2">
             <Avatar className="size-8">
               <AvatarFallback className="text-xs font-semibold">
                 {initials}

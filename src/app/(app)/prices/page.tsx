@@ -314,7 +314,7 @@ function PricesPageContent() {
           size="lg"
           onClick={handleSameAsYesterday}
           disabled={!hasPreviousPrices || isSaving}
-          className="min-w-[200px]"
+          className="h-11 min-w-[200px]"
         >
           {!hasPreviousPrices ? (
             <>
@@ -366,7 +366,7 @@ function PricesPageContent() {
                   onChange={(e) => handleInputChange(index, e.target.value)}
                   onBlur={() => handleBlur(index)}
                   disabled={isSaving}
-                  className={`text-right text-lg font-medium tabular-nums ${
+                  className={`h-11 text-right text-lg font-medium tabular-nums ${
                     row.error ? "border-destructive focus:border-destructive focus:ring-destructive/20" : ""
                   } ${row.warning ? "border-amber-500 focus:border-amber-500 focus:ring-amber-500/20" : ""}`}
                   placeholder="0"
@@ -420,7 +420,7 @@ function PricesPageContent() {
           type="button"
           variant="outline"
           size="lg"
-          className="flex-1"
+          className="h-11 flex-1"
           onClick={handleGoHome}
           disabled={isSaving}
         >
@@ -430,7 +430,7 @@ function PricesPageContent() {
         <Button
           type="button"
           size="lg"
-          className="flex-1"
+          className="h-11 flex-1"
           onClick={handleSave}
           disabled={isSaving}
         >
@@ -450,7 +450,7 @@ function PricesPageContent() {
               <Button
                 size="sm"
                 variant="default"
-                className="flex-1"
+                className="h-11 flex-1"
                 onClick={handleGoToBuy}
               >
                 {t("goToBuy")}
@@ -458,7 +458,7 @@ function PricesPageContent() {
               <Button
                 size="sm"
                 variant="outline"
-                className="flex-1"
+                className="h-11 flex-1"
                 onClick={handleGoHome}
               >
                 {t("goHome")}

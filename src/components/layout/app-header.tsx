@@ -36,7 +36,7 @@ export function AppHeader({ onOpenMobileMenu }: AppHeaderProps) {
         type="button"
         variant="ghost"
         size="icon"
-        className="lg:hidden"
+        className="size-11 lg:hidden"
         onClick={onOpenMobileMenu}
         aria-label={tSidebar("openMenu")}
       >

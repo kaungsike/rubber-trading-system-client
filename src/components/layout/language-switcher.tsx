@@ -54,7 +54,7 @@ export function LanguageSwitcher() {
           type="button"
           variant="ghost"
           size="sm"
-          className="gap-2"
+          className="h-11 min-w-11 gap-2 px-3"
           aria-label={t("label")}
           disabled={isPending}
           data-lang-switcher
