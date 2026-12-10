@@ -343,7 +343,7 @@ export function BuyForm() {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-[640px] space-y-6 px-4 pb-44 pt-4">
+    <div className="mx-auto w-full max-w-[640px] space-y-6 px-4 pb-56 pt-4">
       <header className="flex items-center gap-2">
         <Button
           type="button"
@@ -686,7 +686,7 @@ export function BuyForm() {
         ) : null}
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-16 z-40 border-t bg-background/95 backdrop-blur lg:bottom-0">
         <div className="mx-auto w-full max-w-[640px] space-y-2 p-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
           {summaryMessages.length > 0 ? (
             <ul
