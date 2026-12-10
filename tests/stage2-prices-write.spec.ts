@@ -132,8 +132,9 @@ test.describe("Stage 2: daily prices write flow + purchase guard", () => {
     await successBanner.getByRole("button", { name: "Buy rubber" }).click();
     await expect(page).toHaveURL(/\/purchases\/new/);
 
-    // A brand-new active rubber type has no price today: the purchase form
-    // must disable its option and link to /prices until a price is set.
+    // A brand-new active rubber type has no price today: the Buy screen
+    // must list it as unavailable (not as a tappable type) and link to
+    // /prices until a price is set.
     const suffix = `${Date.now()}`.slice(-8);
     await e2eApiCall(api, owner, "POST", "/rubber-types", {
       code: `NOPE${suffix}`,
@@ -143,27 +144,26 @@ test.describe("Stage 2: daily prices write flow + purchase guard", () => {
     });
 
     await page.goto("/purchases/new");
+    await expect(
+      page.getByRole("main").getByRole("heading", { name: "Buy rubber" }),
+    ).toBeVisible();
 
-    const pricesLink = page.getByRole("link", {
-      name: "No daily price for this date. Enter the price manually.",
+    const pricelessRow = page.locator("[aria-disabled='true']", {
+      hasText: "Priceless E2E",
     });
-    await expect(pricesLink).toBeVisible();
-    await expect(pricesLink).toHaveAttribute("href", "/prices");
-
-    await page.getByRole("combobox", { name: "Rubber type 1" }).click();
-
-    const pricelessOption = page.getByRole("option", {
-      name: /Priceless E2E/,
-    });
-    await expect(pricelessOption).toBeVisible();
-    await expect(pricelessOption).toBeDisabled();
-    await expect(pricelessOption).toContainText("(ဈေးမထည့်ရ)");
+    await expect(pricelessRow).toBeVisible();
+    await expect(pricelessRow).toContainText("No price yet today");
+    await expect(
+      page.getByRole("button", { name: /Priceless E2E/ }),
+    ).toHaveCount(0);
 
     await expect(
-      page.getByRole("option", { name: "RSS1 — RSS 1" }),
-    ).toBeEnabled();
+      page.getByRole("link", { name: "Enter prices" }),
+    ).toHaveAttribute("href", "/prices");
 
-    await page.keyboard.press("Escape");
+    await expect(
+      page.getByRole("button", { name: /RSS1/ }),
+    ).toBeEnabled();
 
     expect(errors).toEqual([]);
   });
