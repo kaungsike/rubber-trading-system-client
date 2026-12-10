@@ -1,5 +1,5 @@
-import { PurchaseForm } from "@/features/purchases/components/purchase-form";
+import { BuyForm } from "@/features/purchases/components/buy-form";
 
 export default function NewPurchasePage() {
-  return <PurchaseForm mode="create" />;
+  return <BuyForm />;
 }

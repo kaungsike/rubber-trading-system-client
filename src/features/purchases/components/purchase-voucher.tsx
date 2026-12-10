@@ -13,6 +13,10 @@ import type {
   PurchaseVoucherLanguage,
   VoucherSize,
 } from "../types";
+import {
+  getStoredVoucherSize,
+  storeVoucherSize,
+} from "../voucher-print-size";
 
 type PurchaseVoucherProps = {
   id: number | string;
@@ -25,6 +29,21 @@ export function PurchaseVoucher({ id }: PurchaseVoucherProps) {
     appLocale === "my" ? "my" : "en",
   );
   const [size, setSize] = useState<VoucherSize>("a4");
+
+  // Restore the last chosen paper size (set here or by the Buy success
+  // screen); changing size below persists it for the next print.
+  useEffect(() => {
+    const stored = getStoredVoucherSize();
+    if (stored) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from localStorage after mount
+      setSize(stored);
+    }
+  }, []);
+
+  function handleSizeChange(nextSize: VoucherSize) {
+    setSize(nextSize);
+    storeVoucherSize(nextSize);
+  }
 
   // Bind the named print page to <body> so the whole voucher document uses a
   // single page box from page 1 (no blank transition page between <body> and
@@ -84,7 +103,7 @@ export function PurchaseVoucher({ id }: PurchaseVoucherProps) {
         language={language}
         onLanguageChange={setLanguage}
         size={size}
-        onSizeChange={setSize}
+        onSizeChange={handleSizeChange}
         languageLabel={t("language")}
         paperSizeLabel={t("paperSize")}
         a4Label={t("sizeA4")}
