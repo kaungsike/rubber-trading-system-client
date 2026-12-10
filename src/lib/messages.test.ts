@@ -261,6 +261,19 @@ describe("message catalogues", () => {
       "home.sellersOwed.title",
       "more.items.balances",
       "more.items.sellers",
+      // Stage 3 Buy page uses the plain-language seller term per spec,
+      // matching the Stage 1 Home page exception above.
+      "buy.sellerSection",
+      "buy.selectSeller",
+      "buy.newSeller",
+      "buy.newSellerTitle",
+      "buy.sellerNameRequired",
+      "buy.createSeller",
+      "buy.newSellerFailed",
+      "buy.seller",
+      "buy.validationSeller",
+      "buy.apiSeller",
+      "buy.buyAgainSameSeller",
     ]);
 
     const found: string[] = [];
