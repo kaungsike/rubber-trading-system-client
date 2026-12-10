@@ -50,8 +50,8 @@ export default function MorePage() {
                         e.preventDefault();
                         const target = document.querySelector(
                           item.key === "language"
-                            ? '[data-lang-switcher] button'
-                            : '[data-logout] button',
+                            ? '[data-lang-switcher]'
+                            : '[data-logout]',
                         );
                         if (target) (target as HTMLElement).click();
                       }

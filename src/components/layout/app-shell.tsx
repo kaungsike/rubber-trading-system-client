@@ -27,14 +27,14 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const handleNavigate = (href: string) => {
     if (href === "#language") {
-      const langSwitcher = document.querySelector('[data-lang-switcher] button');
+      const langSwitcher = document.querySelector('[data-lang-switcher]');
       if (langSwitcher) {
         (langSwitcher as HTMLElement).click();
       }
       return;
     }
     if (href === "#logout") {
-      const logoutBtn = document.querySelector('[data-logout] button');
+      const logoutBtn = document.querySelector('[data-logout]');
       if (logoutBtn) {
         (logoutBtn as HTMLElement).click();
       }
