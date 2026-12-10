@@ -25,7 +25,7 @@ export default defineConfig({
   projects: [
     {
       name: "core",
-      testMatch: /.*(form-flow|help|stage1|stage2-prices-core|stage3-buy-core).*\.spec\.ts/,
+      testMatch: /.*(form-flow|help|stage1|stage2-prices-core|stage3-buy-core|purchase-unsaved).*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
     },
     {
