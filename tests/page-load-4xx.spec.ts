@@ -31,6 +31,8 @@ const ROUTES = [
   "/reports?tab=rubberTypes",
   "/reports?tab=staff",
   "/reports?tab=lossMaking",
+  "/pay-sellers",
+  "/pay-sellers/1",
   "/help",
   "/settings",
 ];

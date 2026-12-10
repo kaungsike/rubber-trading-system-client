@@ -11,6 +11,7 @@ const HYDRATION_PATTERN = /hydrat|didn't match/i;
 let api: APIRequestContext;
 let owner: Session;
 let purchaseId: string | number;
+let sellerId: string | number;
 
 test.beforeAll(async ({ playwright }) => {
   await resetE2eDatabase();
@@ -18,9 +19,10 @@ test.beforeAll(async ({ playwright }) => {
   api = await playwright.request.newContext({ baseURL: API_URL });
   owner = await login(api, OWNER);
   const purchases = await apiCall<{
-    items: Array<{ id: string | number }>;
+    items: Array<{ id: string | number; seller_id: string | number }>;
   }>(api, owner, "GET", "/purchases?per_page=5");
   purchaseId = purchases.items[0].id;
+  sellerId = purchases.items[0].seller_id;
 });
 
 test.afterAll(async () => {
@@ -85,6 +87,8 @@ for (const authed of [false, true]) {
           "/more",
           `/purchases/${purchaseId}`,
           `/purchases/${purchaseId}/print`,
+          "/pay-sellers",
+          `/pay-sellers/${sellerId}`,
         ];
         const failures: string[] = [];
 

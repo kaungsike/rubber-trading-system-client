@@ -25,6 +25,7 @@ const BASE_PAGES = [
   "/rubber-types",
   "/expenses",
   "/reports",
+  "/pay-sellers",
   "/settings",
   "/help",
   "/login",
