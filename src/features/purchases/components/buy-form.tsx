@@ -9,6 +9,7 @@ import {
   ArrowLeft,
   CheckCircle2,
   ChevronDown,
+  HandCoins,
   Home,
   Plus,
   Printer,
@@ -331,6 +332,7 @@ export function BuyForm() {
           router.push(`/purchases/${created.id}/print`);
         }}
         onBuyAgain={handleBuyAgain}
+        onPayRemaining={() => router.push(`/pay-sellers/${created.seller_id}`)}
         onHome={() => router.push("/")}
       />
     );
@@ -852,12 +854,14 @@ function BuySuccessScreen({
   sellerName,
   onPrint,
   onBuyAgain,
+  onPayRemaining,
   onHome,
 }: {
   purchase: Purchase;
   sellerName: string;
   onPrint: () => void;
   onBuyAgain: () => void;
+  onPayRemaining: () => void;
   onHome: () => void;
 }) {
   const t = useTranslations("buy");
@@ -901,12 +905,23 @@ function BuySuccessScreen({
           <Printer className="mr-2 size-5" aria-hidden="true" />
           {t("printVoucher")}
         </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-14 w-full text-lg"
-          onClick={onBuyAgain}
-        >
+          {purchase.balance > 0 ? (
+            <Button
+              type="button"
+              variant="outline"
+              className="h-14 w-full text-lg"
+              onClick={onPayRemaining}
+            >
+              <HandCoins className="mr-2 size-5" aria-hidden="true" />
+              {t("payRemaining")}
+            </Button>
+          ) : null}
+          <Button
+            type="button"
+            variant="outline"
+            className="h-14 w-full text-lg"
+            onClick={onBuyAgain}
+          >
           <RotateCcw className="mr-2 size-5" aria-hidden="true" />
           {t("buyAgainSameSeller")}
         </Button>

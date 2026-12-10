@@ -326,7 +326,7 @@ function SellersOwedCard() {
       <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
         <CardTitle className="text-base">{t("sellersOwed.title")}</CardTitle>
         <Button type="button" size="sm" variant="ghost" asChild className="h-11">
-          <Link href="/reports?tab=balances">
+          <Link href="/pay-sellers">
             {t("sellersOwed.seeAll")}
             <ExternalLink className="size-3 ml-1" aria-hidden="true" />
           </Link>
@@ -337,7 +337,7 @@ function SellersOwedCard() {
           {sellers.map((seller: typeof sellers[0]) => (
             <Link
               key={seller.party_id}
-              href={`/sellers/${seller.party_id}`}
+              href={`/pay-sellers/${seller.party_id}`}
               className="flex min-h-11 items-center justify-between gap-3 py-3 text-sm hover:bg-accent/50 rounded-md px-2 transition-colors"
             >
               <div className="min-w-0">
