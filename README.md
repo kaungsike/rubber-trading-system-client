@@ -66,6 +66,7 @@ npm run test:e2e:core # Run core tests (form-flow, help)
 npm run test:e2e:audit # Run mobile/tablet audit tests
 npm run test:e2e:clean # Run read-only clean-data tests against e2e API
 npm run test:e2e:clean-write # Run write tests (resets e2e DB first)
+npm run test:e2e:hydration # Dev-mode hydration-warning check (port 3002)
 ```
 
 ## End-to-end (clean-data) testing
@@ -153,6 +154,16 @@ npm run test:e2e:clean
 ```
 
 The write tests are **never** part of `test:e2e:core`, `test:e2e:audit`, or `test:e2e:clean`.
+
+### Hydration tests (dev mode)
+
+Hydration warnings are only printed by the development React build, so they cannot be caught by the production-build suites above. The `hydration` project runs against a separate **`next dev` server on port 3002** with its own `.next-dev-hydration` distDir (via `NEXT_DIST_DIR`), so it never collides with a normal dev server on port 3000 or the production e2e client on port 3001. The API is the e2e API on port 8001 (e2e database only); the spec resets that database itself and ensures the dev server via `tests/support/dev-server.ts` (an already-running server on port 3002 is reused).
+
+```bash
+npm run test:e2e:hydration
+```
+
+`tests/hydration.spec.ts` visits `/login`, Home, Buy (`/purchases/new`), Prices, More, a purchase detail page and a voucher print page in both languages (`en`/`my` via the `NEXT_LOCALE` cookie), logged out and logged in, at 390px and 1280px, and fails if any console message contains `hydrat` or `didn't match`. Add `http://localhost:3002` to the API's `CORS_ALLOWED_ORIGINS` in `.env.e2e` if you also want data calls to succeed from the dev client; the hydration assertions themselves do not depend on API data.
 
 ### Important notes
 

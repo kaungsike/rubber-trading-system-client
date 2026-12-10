@@ -64,5 +64,13 @@ export default defineConfig({
       testMatch: /.*(voucher-keys|print-voucher|stage2-prices-write|stage3-buy-write).*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:3001" },
     },
+    {
+      // Dev-mode project: runs against `next dev` on port 3002 (own
+      // .next-dev-hydration distDir, e2e API on 8001) because hydration
+      // warnings are only printed by the development React build.
+      name: "hydration",
+      testMatch: /hydration.*\.spec\.ts/,
+      use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:3002" },
+    },
   ],
 });
