@@ -26,6 +26,21 @@ export type BuyCard = {
 
 export type PaymentMode = "full" | "partial" | "none";
 
+/** A type can be bought only when its latest price is priced for today. */
+export function hasPriceToday(
+  item:
+    | { price_per_lb: number | null; price_date: string | null }
+    | null
+    | undefined,
+  today: string,
+): boolean {
+  return (
+    item?.price_per_lb !== null &&
+    item?.price_per_lb !== undefined &&
+    item.price_date === today
+  );
+}
+
 export type PartialPaymentError = "invalid" | "notPositive" | "tooLarge";
 
 export function sanitizeWeightInput(value: string): string {

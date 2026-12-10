@@ -43,6 +43,7 @@ import {
   derivePaidKs,
   ensureBuyCard,
   formatConfirmationValues,
+  hasPriceToday,
   mapBuyApiError,
   recentSellerIds,
   remainingKs,
@@ -118,18 +119,15 @@ export function BuyForm() {
   const typeInfos = useMemo(() => {
     return (rubberTypesQuery.data?.items ?? []).map((type) => {
       const item = pricesByType.get(String(type.id));
-      const hasPriceToday =
-        item?.price_per_lb !== null &&
-        item?.price_per_lb !== undefined &&
-        item.price_date === today;
+      const pricedToday = hasPriceToday(item, today);
       return {
         id: String(type.id),
         code: type.code,
         name:
           (locale === "my" ? type.name_my || type.name_en : type.name_en) ||
           type.code,
-        pricePerLb: hasPriceToday ? (item?.price_per_lb ?? null) : null,
-        hasPriceToday,
+        pricePerLb: pricedToday ? (item?.price_per_lb ?? null) : null,
+        hasPriceToday: pricedToday,
       };
     });
   }, [rubberTypesQuery.data, pricesByType, today, locale]);
