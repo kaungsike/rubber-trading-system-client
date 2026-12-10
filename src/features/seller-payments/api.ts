@@ -1,7 +1,5 @@
 import { purchasesApi } from "@/features/purchases/api";
 import type { Purchase, PurchaseStatus } from "@/features/purchases/types";
-import { reportsApi } from "@/features/reports/api";
-import { todayInYangon } from "@/lib/date";
 
 import {
   groupOwedSellers,
@@ -14,6 +12,7 @@ function toUnpaidVoucher(purchase: Purchase): UnpaidVoucher {
   return {
     id: purchase.id,
     sellerId: purchase.seller_id,
+    sellerName: purchase.seller?.name ?? "—",
     voucherNo: purchase.voucher_no,
     date: purchase.purchase_date,
     totalKs: purchase.total_amount,
@@ -71,28 +70,29 @@ export async function fetchUnpaidVouchers(
 }
 
 /**
- * Sellers still owed money, largest balance first. Balances come from the
- * all-time balances report; unpaid voucher counts and oldest dates come
- * from the unpaid purchases themselves.
+ * Sellers still owed money, largest balance first. Derived from the unpaid
+ * vouchers themselves: a seller's outstanding balance is exactly the sum of
+ * their voucher balances, so no period-bound report is needed (the balances
+ * report rejects custom spans over five years, so it cannot answer
+ * "all-time" questions).
  */
 export async function fetchOwedSellers(): Promise<OwedSeller[]> {
-  const [balances, vouchers] = await Promise.all([
-    reportsApi
-      .balances({
-        period: "custom",
-        from: "2000-01-01",
-        to: todayInYangon(),
-      })
-      .then((response) => response.data),
-    fetchUnpaidVouchers(),
-  ]);
+  const vouchers = await fetchUnpaidVouchers();
 
-  return groupOwedSellers(
-    balances.payables.map((row) => ({
-      partyId: row.party_id,
-      name: row.party ?? "—",
-      balanceKs: row.balance,
-    })),
-    vouchers,
-  );
+  const balancesBySeller = new Map<
+    string,
+    { partyId: string | number; name: string; balanceKs: number }
+  >();
+  for (const voucher of vouchers) {
+    const key = String(voucher.sellerId);
+    const entry = balancesBySeller.get(key) ?? {
+      partyId: voucher.sellerId,
+      name: voucher.sellerName,
+      balanceKs: 0,
+    };
+    entry.balanceKs += voucher.remainingKs;
+    balancesBySeller.set(key, entry);
+  }
+
+  return groupOwedSellers([...balancesBySeller.values()], vouchers);
 }

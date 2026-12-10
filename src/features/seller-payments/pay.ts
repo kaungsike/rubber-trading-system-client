@@ -5,6 +5,7 @@ import { formatKyats } from "@/lib/format";
 export type UnpaidVoucher = {
   id: string | number;
   sellerId: string | number;
+  sellerName: string;
   voucherNo: string;
   /** Purchase date as YYYY-MM-DD. */
   date: string;
