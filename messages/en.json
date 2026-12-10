@@ -462,6 +462,7 @@
       "number": "Numbers only"
     },
     "warn30Percent": "Are you sure? This differs from yesterday by more than 30%.",
+    "confirmLargeChange": "One or more prices differ from yesterday by more than 30%. Save anyway?",
     "missingPriceMessage": "{types} has no price today. You can buy after entering prices.",
     "missingPriceTitle": "Some types missing prices",
     "saveRetry": "Try again"

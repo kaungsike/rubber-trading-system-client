@@ -9,6 +9,14 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
@@ -17,19 +25,19 @@ import { dailyPricesApi } from "@/lib/master-data-api";
 import { formatKyats } from "@/lib/format";
 import { todayInYangon } from "@/lib/date";
 import { useTodayPrices, usePreviousDayPrices, type LatestPriceItem } from "@/features/prices";
+import {
+  applyPreviousPrices,
+  parsePriceInput,
+  priceNeedsConfirmation,
+  shouldShowSavedBanner,
+  validatePriceInput,
+} from "@/features/prices/validation";
 
 function formatNumberWithCommas(num: number | string): string {
   const str = String(num).replace(/,/g, "");
   const parts = str.split(".");
   parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return parts.join(".");
-}
-
-function parseNumber(str: string): number | null {
-  const cleaned = str.replace(/,/g, "");
-  if (cleaned === "" || cleaned === "-") return null;
-  const num = Number(cleaned);
-  return isNaN(num) ? null : num;
 }
 
 interface PriceRowData {
@@ -62,6 +70,14 @@ function PricesPageContent() {
   const [isSaving, setIsSaving] = useState(false);
   const [saveStatus, setSaveStatus] = useState<"idle" | "success" | "error">("idle");
   const [lastSaved, setLastSaved] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+
+  const validationMessages = {
+    required: t("validation.required"),
+    positive: t("validation.positive"),
+    number: t("validation.number"),
+    warn30Percent: t("warn30Percent"),
+  };
 
   // Compute hasPreviousPrices during render from the data
   const hasPreviousPrices = !isPending && !isError && pricesByType
@@ -98,11 +114,12 @@ function PricesPageContent() {
 
     // Check for 30% difference from previous price
     activeTypes.forEach((row: PriceRowData) => {
-      if (row.previousPrice && row.currentPrice && row.currentPrice !== row.previousPrice) {
-        const diff = Math.abs(row.currentPrice - row.previousPrice) / row.previousPrice;
-        if (diff > 0.3) {
-          row.warning = t("warn30Percent");
-        }
+      if (
+        row.currentPrice !== null &&
+        row.currentPrice !== row.previousPrice &&
+        priceNeedsConfirmation(row.currentPrice, row.previousPrice)
+      ) {
+        row.warning = t("warn30Percent");
       }
     });
 
@@ -115,33 +132,18 @@ function PricesPageContent() {
     setRows((prev) => {
       const newRows = [...prev];
       const row = newRows[index];
-      const num = parseNumber(value);
-
-      let error: string | null = null;
-      let warning: string | null = null;
-
-      if (num === null || num === 0) {
-        error = t("validation.required");
-      } else if (num < 0) {
-        error = t("validation.positive");
-      } else if (isNaN(Number(value.replace(/,/g, "")))) {
-        error = t("validation.number");
-      } else if (row.previousPrice && num !== null && num !== row.previousPrice) {
-        const diff = Math.abs(num - row.previousPrice) / row.previousPrice;
-        if (diff > 0.3) {
-          warning = t("warn30Percent");
-        }
-      }
-
+      const num = parsePriceInput(value);
       const wasEmpty = row.inputValue === "";
-      const hasChanged = num !== row.currentPrice;
+      const result = validatePriceInput(value, row.previousPrice, validationMessages, {
+        suppressWarning: wasEmpty,
+      });
 
       newRows[index] = {
         ...row,
         inputValue: value,
-        hasChanged,
-        error,
-        warning: wasEmpty ? null : warning,
+        hasChanged: num !== row.currentPrice,
+        error: result.error,
+        warning: result.warning,
       };
 
       return newRows;
@@ -152,21 +154,11 @@ function PricesPageContent() {
     setRows((prev) => {
       const newRows = [...prev];
       const row = newRows[index];
-      const num = parseNumber(row.inputValue);
-
-      let error: string | null = null;
-
-      if (num === null || num === 0) {
-        error = t("validation.required");
-      } else if (num < 0) {
-        error = t("validation.positive");
-      } else if (isNaN(Number(row.inputValue.replace(/,/g, "")))) {
-        error = t("validation.number");
-      }
 
       newRows[index] = {
         ...row,
-        error,
+        error: validatePriceInput(row.inputValue, row.previousPrice, validationMessages)
+          .error,
       };
 
       return newRows;
@@ -176,20 +168,7 @@ function PricesPageContent() {
   const handleSameAsYesterday = () => {
     if (!hasPreviousPrices) return;
 
-    setRows((prev) => {
-      return prev.map((row) => {
-        if (row.previousPrice !== null && row.currentPrice === null) {
-          return {
-            ...row,
-            inputValue: formatNumberWithCommas(row.previousPrice),
-            hasChanged: true,
-            error: null,
-            warning: null,
-          };
-        }
-        return row;
-      });
-    });
+    setRows((prev) => applyPreviousPrices(prev, formatNumberWithCommas));
   };
 
   const handleSave = async () => {
@@ -199,6 +178,15 @@ function PricesPageContent() {
       return;
     }
 
+    if (rows.some((r) => r.warning !== null)) {
+      setConfirmOpen(true);
+      return;
+    }
+
+    await doSave();
+  };
+
+  const doSave = async () => {
     setIsSaving(true);
     setSaveStatus("idle");
 
@@ -207,7 +195,7 @@ function PricesPageContent() {
         .filter((r) => r.hasChanged || r.currentPrice === null)
         .map((r) => ({
           rubber_type_id: Number(r.id),
-          price_per_lb: parseNumber(r.inputValue),
+          price_per_lb: parsePriceInput(r.inputValue),
           note: null,
         }));
 
@@ -439,7 +427,7 @@ function PricesPageContent() {
         </Button>
       </div>
 
-      {saveStatus === "success" && lastSaved && (
+      {shouldShowSavedBanner(saveStatus, lastSaved) && (
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 animate-in fade-in slide-up">
           <div className="grid gap-1 p-4 bg-green-50 border border-green-500 rounded-lg shadow-lg max-w-md">
             <div className="flex items-center gap-2">
@@ -467,6 +455,35 @@ function PricesPageContent() {
           </div>
         </div>
       )}
+
+      <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t("warn30Percent")}</DialogTitle>
+            <DialogDescription>{t("confirmLargeChange")}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              className="h-11"
+              onClick={() => setConfirmOpen(false)}
+            >
+              {tCommon("cancel")}
+            </Button>
+            <Button
+              type="button"
+              className="h-11"
+              onClick={() => {
+                setConfirmOpen(false);
+                void doSave();
+              }}
+            >
+              {tCommon("confirm")}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
