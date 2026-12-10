@@ -1,21 +1,17 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { login, lotRemaining, OWNER_CREDENTIALS, seedFixture } from "./support/api";
+import {
+  apiCall,
+  login,
+  lotRemaining,
+  OWNER_CREDENTIALS,
+  seedFixture,
+  yangonDate,
+  type RubberTypeRecord,
+} from "./support/api";
 import { collectBrowserErrors, signIn } from "./support/ui";
 
 test.use({ viewport: { width: 360, height: 640 } });
-
-async function selectComboboxOption(page: Page, comboboxName: string, optionName: string) {
-  await page.getByLabel(new RegExp(comboboxName, "i")).click({ force: true });
-  await page.waitForTimeout(600);
-  const option = page.getByRole("option", { name: optionName }).first();
-  if ((await option.count()) > 0 && (await option.isVisible())) {
-    await option.click({ force: true });
-  } else {
-    await page.getByRole("option").first().click({ force: true });
-  }
-  await page.waitForTimeout(300);
-}
 
 async function chooseBuyerMobile(page: Page, buyerName: string) {
   await page.getByRole("combobox", { name: "Buyer" }).first().click({ force: true });
@@ -43,43 +39,75 @@ test.describe("360x640 form flow", () => {
   }) => {
     const owner = await login(request, OWNER_CREDENTIALS);
     const fixture = await seedFixture(request, owner, { weight: "5.00", price: 4500 });
+    // The new Buy screen allows one card per rubber type at today's price,
+    // so price a second type today to keep this a two-item purchase.
+    const secondType = await apiCall<RubberTypeRecord>(
+      request,
+      owner,
+      "POST",
+      "/rubber-types",
+      {
+        code: `E2E2${fixture.suffix.slice(-8)}`,
+        name_en: `RSS2 ${fixture.suffix}`,
+        name_my: `RSS2 ${fixture.suffix}`,
+        sort_order: 1,
+      },
+    );
+    await apiCall(request, owner, "PUT", "/daily-prices", {
+      date: yangonDate(),
+      prices: [{ rubber_type_id: secondType.id, price_per_lb: 4000 }],
+    });
+
     await signIn(context, page, owner);
     const errors = collectBrowserErrors(page);
 
     await page.goto("/purchases/new");
-
-    await page.getByRole("combobox", { name: /seller/i }).click({ force: true });
-    await page.waitForTimeout(200);
-    await page.getByPlaceholder(/search sellers?/i).fill(fixture.seller.name);
-    await page.waitForTimeout(200);
-    await page.getByRole("option", { name: fixture.seller.name }).first().click({ force: true });
-
-    await selectComboboxOption(page, "Rubber type 1", fixture.rubberType.name_en);
-    const weight0 = page.locator('input[data-purchase-cell="0-weight"]');
-    await weight0.fill("3.00");
-    const price0 = page.locator('input[data-purchase-cell="0-price"]');
-    await price0.fill("4000");
-
-    await page.getByRole("button", { name: /add item/i }).click({ force: true });
-    await page.waitForTimeout(400);
-    await selectComboboxOption(page, "Rubber type 2", fixture.rubberType.name_en);
-    const weight1 = page.locator('input[data-purchase-cell="1-weight"]');
-    await weight1.fill("2.00");
-    const price1 = page.locator('input[data-purchase-cell="1-price"]');
-    await price1.fill("5000");
-
-    await page.getByLabel(/add payment/i).click({ force: true });
-    const paymentAmount = page.getByLabel("Amount (Ks)");
-    await paymentAmount.fill("10000");
-
-    await page.getByRole("button", { name: /submit|save purchase/i }).click({ force: true });
-
-    await expect(page).toHaveURL(/\/purchases\/\d+$/);
     await expect(
-      page.getByRole("main").getByRole("heading", { name: /^P-\d{4}-\d{4}$/ }),
+      page.getByRole("main").getByRole("heading", { name: "Buy rubber" }),
     ).toBeVisible();
-    await expect(page.getByText("5.00 lb").first()).toBeVisible();
-    await expect(page.getByText("22,000 Ks").first()).toBeVisible();
+
+    await page.getByLabel("Choose a seller").selectOption({
+      label: fixture.seller.name,
+    });
+
+    await page
+      .getByRole("button", { name: new RegExp(fixture.rubberType.code) })
+      .click();
+    await page.locator("input[id^='buy-weight-']").nth(0).fill("3.00");
+    await expect(page.getByText("13,500 Ks").first()).toBeVisible();
+
+    await page
+      .getByRole("button", { name: new RegExp(secondType.code) })
+      .click();
+    await page.locator("input[id^='buy-weight-']").nth(1).fill("2.00");
+    await expect(page.getByText("5.00 lb")).toBeVisible();
+    await expect(page.getByText("21,500 Ks").first()).toBeVisible();
+
+    await page.getByRole("radio", { name: "Pay part" }).click();
+    await page.getByLabel("Amount to pay (Ks)").fill("10000");
+    await expect(page.getByText("Remaining 11,500 Ks")).toBeVisible();
+
+    await page.getByRole("button", { name: "Save and print voucher" }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText(
+      `Buy rubber 5.00 lb from ${fixture.seller.name}, total 21,500 Ks, paying 10,000 Ks, remaining 11,500 Ks.`,
+    );
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+
+    await expect(page.getByRole("heading", { name: "Saved" })).toBeVisible();
+    const voucherNo = (
+      await page.getByText(/P-\d{4}-\d{4}/).first().textContent()
+    )?.trim();
+    expect(voucherNo).toMatch(/^P-\d{4}-\d{4}$/);
+    await expect(page.getByText(fixture.seller.name).first()).toBeVisible();
+    await expect(page.getByText("21,500 Ks")).toBeVisible();
+    await expect(page.getByText("10,000 Ks")).toBeVisible();
+    await expect(page.getByText("11,500 Ks")).toBeVisible();
+
+    await page.getByRole("button", { name: "Print voucher" }).click();
+    await expect(page).toHaveURL(/\/purchases\/\d+\/print$/);
+    await expect(page.getByText(voucherNo ?? "").first()).toBeVisible();
 
     expect(errors).toEqual([]);
   });
