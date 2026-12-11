@@ -17,12 +17,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+import { UnitInput } from "@/components/ui/unit-input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 
 import { dailyPricesApi } from "@/lib/master-data-api";
-import { formatKyats } from "@/lib/format";
+import { formatKyats, formatLongDate } from "@/lib/format";
 import { todayInYangon } from "@/lib/date";
 import { useTodayPrices, usePreviousDayPrices, type LatestPriceItem } from "@/features/prices";
 import {
@@ -342,12 +342,13 @@ function PricesPageContent() {
                 )}
               </div>
 
-              <div className="relative">
+              <div className="space-y-2">
                 <Label htmlFor={`price-${index}`} className="sr-only">
                   {t("subtitle")}
                 </Label>
-                <Input
+                <UnitInput
                   id={`price-${index}`}
+                  unit="Ks"
                   type="text"
                   inputMode="numeric"
                   value={row.inputValue}
@@ -361,9 +362,6 @@ function PricesPageContent() {
                   aria-invalid={row.error ? "true" : row.warning ? "true" : undefined}
                   aria-describedby={row.error ? `price-error-${index}` : row.warning ? `price-warn-${index}` : undefined}
                 />
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">
-                  Ks
-                </span>
                 {row.error && (
                   <p id={`price-error-${index}`} className="mt-1 text-xs text-destructive" role="alert">
                     {row.error}

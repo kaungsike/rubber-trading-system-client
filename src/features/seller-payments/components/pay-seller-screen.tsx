@@ -18,6 +18,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { UnitInput } from "@/components/ui/unit-input";
 import { purchasesApi } from "@/features/purchases/api";
 import {
   resolveSuccessPrintSize,
@@ -473,8 +474,9 @@ export function PaySellerScreen({ sellerId }: { sellerId: string }) {
                 <label htmlFor="pay-amount" className="text-base font-medium">
                   {t("amountLabel")}
                 </label>
-                <Input
+                <UnitInput
                   id="pay-amount"
+                  unit="Ks"
                   value={partRaw}
                   onChange={(event) => {
                     setPartRaw(event.target.value.replace(/[^0-9,]/g, ""));

@@ -28,6 +28,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { UnitInput } from "@/components/ui/unit-input";
 import { Label } from "@/components/ui/label";
 import { useRubberTypes, useSellers } from "@/hooks/use-master-data";
 import { useTodayPrices } from "@/features/prices";
@@ -497,34 +498,31 @@ export function BuyForm() {
                     >
                       {t("weightLabel")}
                     </Label>
-                    <div className="relative">
-                      <Input
-                        id={`buy-weight-${card.rubberTypeId}`}
-                        type="text"
-                        inputMode="decimal"
-                        className="h-14 pr-12 text-xl"
-                        value={card.weight}
-                        placeholder="0.00"
-                        aria-invalid={weightError ? "true" : undefined}
-                        aria-describedby={
-                          weightError
-                            ? `buy-weight-error-${card.rubberTypeId}`
-                            : undefined
-                        }
-                        onChange={(event) =>
-                          setCards((prev) =>
-                            withCardWeight(
-                              prev,
-                              card.rubberTypeId,
-                              sanitizeWeightInput(event.target.value),
-                            ),
-                          )
-                        }
-                      />
-                      <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-lg text-muted-foreground">
-                        lb
-                      </span>
-                    </div>
+                    <UnitInput
+                      id={`buy-weight-${card.rubberTypeId}`}
+                      unit="lb"
+                      unitClassName="right-4 text-lg"
+                      type="text"
+                      inputMode="decimal"
+                      className="h-14 text-xl"
+                      value={card.weight}
+                      placeholder="0.00"
+                      aria-invalid={weightError ? "true" : undefined}
+                      aria-describedby={
+                        weightError
+                          ? `buy-weight-error-${card.rubberTypeId}`
+                          : undefined
+                      }
+                      onChange={(event) =>
+                        setCards((prev) =>
+                          withCardWeight(
+                            prev,
+                            card.rubberTypeId,
+                            sanitizeWeightInput(event.target.value),
+                          ),
+                        )
+                      }
+                    />
                     {weightError ? (
                       <p
                         id={`buy-weight-error-${card.rubberTypeId}`}
@@ -607,8 +605,9 @@ export function BuyForm() {
             <Label htmlFor="buy-partial" className="mb-1 block text-base font-medium">
               {t("partialAmount")}
             </Label>
-            <Input
+            <UnitInput
               id="buy-partial"
+              unit="Ks"
               type="text"
               inputMode="numeric"
               className="h-14 text-xl"

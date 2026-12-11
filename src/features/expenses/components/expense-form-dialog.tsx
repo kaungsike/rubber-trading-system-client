@@ -20,6 +20,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { UnitInput } from "@/components/ui/unit-input";
 import {
   Select,
   SelectContent,
@@ -199,7 +200,8 @@ export function ExpenseFormDialog({
                 <FormItem>
                   <FormLabel>{t("amount")}</FormLabel>
                   <FormControl>
-                    <Input
+                    <UnitInput
+                      unit="Ks"
                       inputMode="numeric"
                       placeholder="0"
                       disabled={isSubmitting}
