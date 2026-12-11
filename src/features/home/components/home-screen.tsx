@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useTranslations } from "next-intl";
-import { format } from "date-fns";
+import { useLocale, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,17 +9,18 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AlertTriangle, CheckCircle, ExternalLink } from "lucide-react";
 
 import { todayInYangon } from "@/lib/date";
-import { formatKyats, formatLb } from "@/lib/format";
+import { formatKyats, formatLb, formatLongDate } from "@/lib/format";
 import { useTodayPurchasesByType, useSellersWithUnpaid } from "@/features/home";
 import { useTodayPrices } from "@/features/prices";
 import { useAuth } from "@/lib/auth-store";
 
 function Greeting() {
   const t = useTranslations("home");
+  const locale = useLocale();
   const { role } = useAuth();
 
   const today = todayInYangon();
-  const dateStr = format(today, "do MMMM yyyy");
+  const dateStr = formatLongDate(today, locale);
   const roleLabel = role === "owner" ? t("roleOwner") : t("roleAccountant");
 
   return (

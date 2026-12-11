@@ -18,9 +18,11 @@ export function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
   const pathname = usePathname();
   const tNav = useTranslations("nav");
   const tMore = useTranslations("more");
+  const tApp = useTranslations("app");
   const { role } = useAuth();
 
   const mainItems = filterNavigationForRole(mainNavigation, role);
+  const mainHrefs = new Set(mainItems.map((item) => item.href));
 
   return (
     <div
@@ -36,11 +38,9 @@ export function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
           className="flex min-w-0 items-center gap-2"
         >
           <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
-            {tNav("home")}
+            {tApp("shortName")}
           </span>
-          <span className="truncate text-sm font-semibold">
-            {tNav("home")}
-          </span>
+          <span className="truncate text-sm font-semibold">{tApp("name")}</span>
         </Link>
       </div>
 
@@ -80,14 +80,16 @@ export function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
             const items = filterNavigationForRole(
               moreNavigation[section.key],
               role,
-            );
+            ).filter((item) => !mainHrefs.has(item.href));
             if (items.length === 0) return null;
 
             return (
               <div key={section.key} className="space-y-1">
-                <p className="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  {tMore(section.label)}
-                </p>
+                {items.length > 1 ? (
+                  <p className="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    {tMore(section.label)}
+                  </p>
+                ) : null}
                 {items.map((item) => {
                   const Icon = item.icon;
                   const isActive = pathname === item.href;

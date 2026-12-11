@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { format } from "date-fns";
-import { CheckCircle, AlertCircle, ChevronLeft, Loader2, Save } from "lucide-react";
+import { CheckCircle, AlertCircle, ChevronLeft, Loader2, Save, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
@@ -57,11 +57,15 @@ interface PriceRowData {
 function PricesPageContent() {
   const t = useTranslations("prices");
   const tCommon = useTranslations("common");
+  const locale = useLocale();
   const router = useRouter();
 
   const today = todayInYangon();
   const todayStr = today;
-  const formattedDate = format(new Date(today + "T00:00:00"), "do MMMM yyyy");
+  const formattedDate = formatLongDate(
+    new Date(today + "T00:00:00"),
+    locale,
+  );
 
   const { isPending, isError, pricesByType, missingTypes, refetch } = useTodayPrices();
   const { previousPrices } = usePreviousDayPrices();
@@ -71,6 +75,12 @@ function PricesPageContent() {
   const [saveStatus, setSaveStatus] = useState<"idle" | "success" | "error">("idle");
   const [lastSaved, setLastSaved] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
+
+  useEffect(() => {
+    if (saveStatus !== "success") return;
+    const timer = setTimeout(() => setSaveStatus("idle"), 5000);
+    return () => clearTimeout(timer);
+  }, [saveStatus]);
 
   const validationMessages = {
     required: t("validation.required"),
@@ -426,11 +436,21 @@ function PricesPageContent() {
       </div>
 
       {shouldShowSavedBanner(saveStatus, lastSaved) && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 animate-in fade-in slide-up">
-          <div className="grid gap-1 p-4 bg-green-50 border border-green-500 rounded-lg shadow-lg max-w-md">
+        <div className="fixed left-1/2 top-20 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 animate-in fade-in">
+          <div className="grid gap-1 rounded-lg border border-green-500 bg-green-50 p-4 shadow-lg">
             <div className="flex items-center gap-2">
               <CheckCircle className="size-5 text-green-600" />
-              <p className="text-green-900 font-medium">{t("saved")}</p>
+              <p className="flex-1 font-medium text-green-900">{t("saved")}</p>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="size-11 shrink-0"
+                onClick={() => setSaveStatus("idle")}
+                aria-label={tCommon("close")}
+              >
+                <X className="size-5" aria-hidden="true" />
+              </Button>
             </div>
             <div className="flex gap-2 mt-2">
               <Button
