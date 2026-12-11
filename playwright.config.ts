@@ -25,7 +25,7 @@ export default defineConfig({
   projects: [
     {
       name: "core",
-      testMatch: /.*(form-flow|help|stage1|stage2-prices-core|stage3-buy-core|stage4-owe-core|purchase-unsaved).*\.spec\.ts/,
+      testMatch: /.*(form-flow|help|stage1|stage2-prices-core|stage3-buy-core|stage4-owe-core|bugfix-layout-core|purchase-unsaved).*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
     },
     {
@@ -61,7 +61,7 @@ export default defineConfig({
       // tests/voucher-keys.spec.ts). Never run this project before the
       // read-only `clean-data` project without resetting afterwards.
       name: "clean-data-write",
-      testMatch: /.*(voucher-keys|print-voucher|stage2-prices-write|stage3-buy-write|stage4-pay-write).*\.spec\.ts/,
+      testMatch: /.*(voucher-keys|print-voucher|stage2-prices-write|stage3-buy-write|stage4-pay-write|bugfix-layout-write).*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:3001" },
     },
     {

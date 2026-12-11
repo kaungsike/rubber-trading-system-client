@@ -120,7 +120,7 @@ test.describe("Stage 2: daily prices write flow + purchase guard", () => {
 
     await page.getByRole("button", { name: "Save prices" }).click();
 
-    const successBanner = page.locator("div.fixed.bottom-4");
+    const successBanner = page.locator("div.fixed.top-20");
     await expect(
       successBanner.getByRole("button", { name: "Buy rubber" }),
     ).toBeVisible();
