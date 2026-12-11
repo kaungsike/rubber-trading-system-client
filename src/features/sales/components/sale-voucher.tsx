@@ -73,7 +73,7 @@ export function SaleVoucher({ id }: SaleVoucherProps) {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 px-4 py-4 sm:px-6 sm:py-6 lg:px-8 print:m-0 print:p-0">
       <VoucherToolbar
         backHref={`/sales/${id}`}
         backLabel={t("back")}
@@ -97,7 +97,7 @@ export function SaleVoucher({ id }: SaleVoucherProps) {
       ) : null}
 
       {voucher ? (
-        <div className="flex justify-center">
+        <div className="flex justify-center print:m-0 print:p-0">
             <article
               className={voucherPaperClass(size)}
               data-print-size={size}

@@ -44,20 +44,20 @@ export function VoucherToolbar({
   printHint,
 }: VoucherToolbarProps) {
   return (
-    <div className="no-print space-y-4">
+    <div className="no-print space-y-4 print:m-0 print:p-0">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Button type="button" variant="outline" asChild>
+        <Button type="button" variant="outline" className="shrink-0" asChild>
           <Link href={backHref}>
             <ArrowLeft aria-hidden="true" />
             {backLabel}
           </Link>
         </Button>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" variant="outline" onClick={onPrint}>
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <Button type="button" variant="outline" className="shrink-0" onClick={onPrint}>
             <Printer aria-hidden="true" />
             {printLabel}
           </Button>
-          <p className="text-xs text-muted-foreground">{printHint}</p>
+          <p className="min-w-0 text-xs text-muted-foreground">{printHint}</p>
         </div>
       </div>
 
