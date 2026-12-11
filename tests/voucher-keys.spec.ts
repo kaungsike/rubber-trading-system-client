@@ -249,18 +249,21 @@ test.describe("voucher unique keys for repeated rubber types", () => {
 
       const article = page.locator("article.print-area");
 
-      // Screen layout: both item rows are present (distinct price per row).
+      // Screen layout: both item rows are present (distinct price per row),
+      // and the grand total sits in the totals block below the items.
       await expect(
         article.getByRole("row").filter({ hasText: "4,500 Ks" }),
       ).toBeVisible();
       await expect(
         article.getByRole("row").filter({ hasText: "4,600 Ks" }),
       ).toBeVisible();
+      // Total and balance are equal here (no payments), so take the first.
       await expect(
-        article.getByRole("cell", {
-          name: `${PURCHASE_TOTAL.toLocaleString("en-US")} Ks`,
-          exact: true,
-        }),
+        article
+          .getByText(`${PURCHASE_TOTAL.toLocaleString("en-US")} Ks`, {
+            exact: true,
+          })
+          .first(),
       ).toBeVisible();
 
       expect(sameKey).toEqual([]);
@@ -280,7 +283,8 @@ test.describe("voucher unique keys for repeated rubber types", () => {
 
       const article = page.locator("article.print-area");
 
-      // Screen layout: both line rows are present (distinct revenue per row).
+      // Screen layout: both line rows are present (distinct revenue per row),
+      // and the grand total sits in the totals block below the items.
       await expect(
         article.getByRole("row").filter({ hasText: "22,500 Ks" }),
       ).toBeVisible();
@@ -288,10 +292,11 @@ test.describe("voucher unique keys for repeated rubber types", () => {
         article.getByRole("row").filter({ hasText: "12,500 Ks" }),
       ).toBeVisible();
       await expect(
-        article.getByRole("cell", {
-          name: `${SALE_REVENUE.toLocaleString("en-US")} Ks`,
-          exact: true,
-        }),
+        article
+          .getByText(`${SALE_REVENUE.toLocaleString("en-US")} Ks`, {
+            exact: true,
+          })
+          .first(),
       ).toBeVisible();
 
       expect(sameKey).toEqual([]);

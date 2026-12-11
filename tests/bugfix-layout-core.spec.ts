@@ -223,6 +223,62 @@ test.describe("Bugfix layout: unit suffixes, page margins, chrome", () => {
     await expect(sidebar.getByText("Sellers / Buyers")).toBeVisible();
   });
 
+  test("voucher print pages keep screen margins for toolbar and preview (390 + 1280)", async ({
+    page,
+    context,
+    request,
+  }) => {
+    test.setTimeout(300_000);
+    const owner = await login(request, OWNER_CREDENTIALS);
+    await signIn(context, page, owner, "en");
+
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of ["/purchases/1/print", "/sales/1/print"]) {
+        await page.goto(path, { waitUntil: "commit" });
+        await expect(page.locator("article.print-area")).toBeVisible();
+        await page.waitForLoadState("networkidle").catch(() => {});
+
+        const m = await page.evaluate(() => {
+          const main = document.querySelector("main");
+          const mainLeft = main?.getBoundingClientRect().left ?? 0;
+          const toolbar = document.querySelector(".no-print");
+          const firstButton = toolbar?.querySelector("a,button");
+          const article = document.querySelector("article.print-area");
+          const hint = Array.from(toolbar?.querySelectorAll("p") ?? []).find(
+            (p) => (p.textContent ?? "").length > 20,
+          );
+          const rect = (el: Element | null | undefined) =>
+            el?.getBoundingClientRect() ?? null;
+          return {
+            scrollWidth: document.documentElement.scrollWidth,
+            innerWidth: window.innerWidth,
+            mainLeft,
+            buttonLeft: rect(firstButton)?.left ?? -1,
+            articleLeft: rect(article)?.left ?? -1,
+            hintRight: rect(hint)?.right ?? -1,
+            hintLeft: rect(hint)?.left ?? -1,
+          };
+        });
+
+        expect(
+          m.scrollWidth,
+          `${path} @${width} document scrollWidth`,
+        ).toBeLessThanOrEqual(m.innerWidth + 1);
+        expect(m.buttonLeft, `${path} @${width} toolbar inset`).toBeGreaterThanOrEqual(
+          m.mainLeft + 15,
+        );
+        expect(m.articleLeft, `${path} @${width} preview inset`).toBeGreaterThanOrEqual(
+          m.mainLeft + 15,
+        );
+        expect(m.hintRight, `${path} @${width} hint inside viewport`).toBeLessThanOrEqual(
+          m.innerWidth - 1,
+        );
+        expect(m.hintLeft).toBeGreaterThanOrEqual(m.mainLeft + 15);
+      }
+    }
+  });
+
   test("Prices date has no English ordinal in Myanmar mode", async ({
     page,
     context,

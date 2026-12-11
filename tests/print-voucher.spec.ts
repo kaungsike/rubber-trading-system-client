@@ -5,6 +5,8 @@ import {
   type BrowserContext,
   type Page,
 } from "@playwright/test";
+import { writeFileSync } from "node:fs";
+
 import { PDFDocument } from "pdf-lib";
 // pdf-parse ships no type declarations
 // @ts-expect-error pdf-parse has no type declarations
@@ -48,6 +50,23 @@ const HEADER_TOKEN: Record<Locale, string> = {
 const COST_PROFIT_TOKENS: Record<Locale, string[]> = {
   en: ["cost", "profit"],
   my: ["ကုန်ကျ", "အမြတ်"],
+};
+// Removed from the simple voucher on both kinds: payment history rows
+// (method/reference), signature lines. Checked against the rendered DOM
+// text, which keeps Myanmar combining marks intact (PDF extraction drops
+// some of them).
+const REMOVED_TOKENS: Record<Locale, string[]> = {
+  en: ["paymenthistory", "reference", "signature", "cash", "bank"],
+  my: ["ငွေပေးချေမှု", "ကိုးကား", "လက်မှတ်"],
+};
+// Sale-only removals: shrinkage and the old extra columns/sections.
+const SALE_REMOVED_TOKENS: Record<Locale, string[]> = {
+  en: ["shrinkage", "weightout", "lotreference", "subtotal"],
+  my: ["ကျုံ့ဆုတ်", "ထွက်ရှိအလေးချိန်"],
+};
+const THANK_YOU: Record<Locale, string> = {
+  en: "Thank you!",
+  my: "ကျေးဇူးတင်ပါသည်။",
 };
 
 test.setTimeout(180_000);
@@ -199,6 +218,48 @@ async function pdfPagesText(buffer: Buffer): Promise<string[]> {
   return texts;
 }
 
+async function fetchTotalsByLocale(
+  api: APIRequestContext,
+  owner: Session,
+  kind: Kind,
+  id: number | string,
+): Promise<Record<Locale, LocaleTotals>> {
+  const segment = kind === "purchase" ? "purchases" : "sales";
+  const out = {} as Record<Locale, LocaleTotals>;
+  for (const locale of ["en", "my"] as Locale[]) {
+    // The voucher language follows Accept-Language, not a query param.
+    const response = await api.fetch(
+      `${E2E_API_URL}/${segment}/${id}/voucher`,
+      {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${owner.token}`,
+          "Accept-Language": locale,
+        },
+      },
+    );
+    if (!response.ok()) {
+      throw new Error(`Voucher fetch failed for ${segment}/${id}: ${response.status()}`);
+    }
+    const voucher = (await response.json()) as {
+      data: {
+        totals: {
+          paid_amount: number;
+          balance: number;
+          status_label: string;
+        };
+      };
+    };
+    out[locale] = {
+      paidAmount: voucher.data.totals.paid_amount,
+      balanceAmount: voucher.data.totals.balance,
+      statusLabel: voucher.data.totals.status_label,
+    };
+  }
+  return out;
+}
+
 const kyats = (value: number) =>
   `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value)} Ks`;
 const lb = (value: number) => `${value.toFixed(2)} lb`;
@@ -225,22 +286,32 @@ type SaleLineMeta = {
   revenue: number;
 };
 
+type LocaleTotals = {
+  paidAmount: number;
+  balanceAmount: number;
+  statusLabel: string;
+};
+
 type PurchaseFixture = {
   id: number | string;
   voucherNo: string;
+  partyName: string;
   items: PurchaseItemMeta[];
   totalWeight: number;
   totalAmount: number;
+  totalsByLocale: Record<Locale, LocaleTotals>;
 };
 
 type SaleFixture = {
   id: number | string;
   voucherNo: string;
+  partyName: string;
   lines: SaleLineMeta[];
   totalOut: number;
   totalSold: number;
   totalShrink: number;
   totalRevenue: number;
+  totalsByLocale: Record<Locale, LocaleTotals>;
 };
 
 type Lot = { id: number | string; voucher_no: string | null };
@@ -249,7 +320,7 @@ async function createPurchase(
   api: APIRequestContext,
   owner: Session,
   rubberType: { id: number | string; name: string },
-  seller: { id: number | string },
+  seller: { id: number | string; name: string },
   {
     itemCount,
     paymentCount,
@@ -297,9 +368,11 @@ async function createPurchase(
   return {
     id: purchase.id,
     voucherNo: purchase.voucher_no,
+    partyName: seller.name,
     items: metas,
     totalWeight: itemCount * 5,
     totalAmount: metas.reduce((sum, item) => sum + item.amount, 0),
+    totalsByLocale: undefined as unknown as Record<Locale, LocaleTotals>,
   };
 }
 
@@ -383,26 +456,33 @@ async function createSale(
   return {
     id: sale.id,
     voucherNo: sale.voucher_no,
+    partyName: `PR Buyer ${suffix}`,
     lines: metas,
     totalOut: lineCount,
     totalSold: lineCount * 0.9,
     totalShrink: lineCount * 0.1,
     totalRevenue: metas.reduce((sum, line) => sum + line.revenue, 0),
+    totalsByLocale: undefined as unknown as Record<Locale, LocaleTotals>,
   };
 }
 
-function purchaseRowTail(item: PurchaseItemMeta): string {
-  return normalize(lb(item.weight) + kyats(item.price) + kyats(item.amount));
+const plain = (value: number) =>
+  value.toLocaleString("en-US", { maximumFractionDigits: 0 });
+
+// A4 rows read "5.00 lb  4,500 Ks  22,500 Ks"; 80mm rows read
+// "5.00 lb x 4,500  22,500 Ks" (price without the Ks suffix).
+function purchaseRowTail(item: PurchaseItemMeta, size: Size): string {
+  return size === "a4"
+    ? normalize(lb(item.weight) + kyats(item.price) + kyats(item.amount))
+    : normalize(
+        `${lb(item.weight)} x ${plain(item.price)}` + kyats(item.amount),
+      );
 }
 
-function saleRowTail(line: SaleLineMeta): string {
-  return normalize(
-    lb(line.out) +
-      lb(line.sold) +
-      lb(line.shrink) +
-      kyats(line.price) +
-      kyats(line.revenue),
-  );
+function saleRowTail(line: SaleLineMeta, size: Size): string {
+  return size === "a4"
+    ? normalize(lb(line.sold) + kyats(line.price) + kyats(line.revenue))
+    : normalize(`${lb(line.sold)} x ${plain(line.price)}` + kyats(line.revenue));
 }
 
 function countOccurrences(haystack: string, needle: string): number {
@@ -417,6 +497,8 @@ test.describe("voucher print includes line items", () => {
   let typicalSale: SaleFixture;
   let longSale25: SaleFixture;
   let longSale: SaleFixture;
+  let purchase20: PurchaseFixture;
+  let longNamePurchase: PurchaseFixture;
 
   test.beforeAll(async ({ playwright }) => {
     // This project writes to the e2e database, so start from a known reset
@@ -439,7 +521,7 @@ test.describe("voucher print includes line items", () => {
         sort_order: 0,
       },
     );
-    const seller = await e2eApiCall<{ id: number | string }>(
+    const seller = await e2eApiCall<{ id: number | string; name: string }>(
       api,
       owner,
       "POST",
@@ -459,6 +541,57 @@ test.describe("voucher print includes line items", () => {
       name: rubber.name,
       suffix: `B${suffix}`,
     });
+    typicalPurchase.totalsByLocale = await fetchTotalsByLocale(
+      api,
+      owner,
+      "purchase",
+      typicalPurchase.id,
+    );
+    typicalSale.totalsByLocale = await fetchTotalsByLocale(
+      api,
+      owner,
+      "sale",
+      typicalSale.id,
+    );
+
+    purchase20 = await createPurchase(api, owner, rubber, seller, {
+      itemCount: 20,
+      paymentCount: 1,
+    });
+
+    // Very long seller and rubber-type names for the wrapping screenshot.
+    const longSeller = await e2eApiCall<{ id: number | string }>(
+      api,
+      owner,
+      "POST",
+      "/sellers",
+      {
+        name: `Longname Seller ${suffix} With A Very Long Name For Wrapping`,
+        phone: "0910000003",
+      },
+    );
+    const longType = await e2eApiCall<{ id: number | string }>(
+      api,
+      owner,
+      "POST",
+      "/rubber-types",
+      {
+        code: `LN${suffix}`,
+        name_en: `Very Long Rubber Type Name ${suffix} Extra Long`,
+        name_my: `Very Long Rubber Type Name ${suffix} Extra Long`,
+        sort_order: 0,
+      },
+    );
+    longNamePurchase = await createPurchase(
+      api,
+      owner,
+      {
+        id: longType.id,
+        name: `Very Long Rubber Type Name ${suffix} Extra Long`,
+      },
+      { id: longSeller.id, name: `Longname Seller ${suffix} With A Very Long Name For Wrapping` },
+      { itemCount: 2, paymentCount: 1 },
+    );
 
     // A 25-line sale with two payments is multi-page on A4: each lot-reference
     // cell wraps to two lines and the payments table pushes the last rows onto
@@ -540,37 +673,56 @@ test.describe("voucher print includes line items", () => {
             }
           }
 
-          // Every item row (name + weights + price + amount) is present.
+          // Every item row (name + weight + price + amount) is present.
           for (const item of fixture.items) {
             const name = normalize(item.name);
             const tail =
               kind === "purchase"
-                ? purchaseRowTail(item as PurchaseItemMeta)
-                : saleRowTail(item as SaleLineMeta);
+                ? purchaseRowTail(item as PurchaseItemMeta, size)
+                : saleRowTail(item as SaleLineMeta, size);
             expect(full).toContain(name);
             expect(full).toContain(tail);
           }
 
-          // The table total row is printed exactly once.
-          const totalTail =
-            kind === "purchase"
-              ? normalize(
-                  lb(typicalPurchase.totalWeight) +
-                    kyats(typicalPurchase.totalAmount),
-                )
-              : normalize(
-                  lb(typicalSale.totalOut) +
-                    lb(typicalSale.totalSold) +
-                    lb(typicalSale.totalShrink) +
-                    kyats(typicalSale.totalRevenue),
-                );
-          expect(countOccurrences(full, totalTail)).toBe(1);
+          // Voucher number and date are printed.
+          const fixtureFull = kind === "purchase" ? typicalPurchase : typicalSale;
+          expect(full).toContain(normalize(fixtureFull.voucherNo));
+          expect(full).toContain(normalize(yangonDate()));
 
-          // Sale vouchers must never expose cost or profit.
+          // Totals block: total, paid, still to pay.
+          const totalAmount =
+            kind === "purchase"
+              ? typicalPurchase.totalAmount
+              : typicalSale.totalRevenue;
+          const totals = fixtureFull.totalsByLocale[locale];
+          expect(full).toContain(normalize(kyats(totalAmount)));
+          expect(full).toContain(normalize(kyats(totals.paidAmount)));
+          expect(full).toContain(normalize(kyats(totals.balanceAmount)));
+
+          // Rendered-text checks (DOM keeps Myanmar marks PDF extraction drops):
+          // party name, status word, thank-you line present; removed payment
+          // history/method/reference/signature texts absent.
+          const domText = normalize(
+            await page.locator("article.print-area").innerText(),
+          );
+          expect(domText).toContain(normalize(fixtureFull.partyName));
+          expect(domText).toContain(normalize(totals.statusLabel));
+          expect(domText).toContain(normalize(THANK_YOU[locale]));
+          for (const token of REMOVED_TOKENS[locale]) {
+            expect(domText.includes(normalize(token)), `absent: ${token}`).toBe(false);
+          }
+
+          // Sale vouchers must never expose cost, profit or shrinkage, nor
+          // the removed lot-reference/weight-out/subtotal columns.
           if (kind === "sale") {
             for (const token of COST_PROFIT_TOKENS[locale]) {
-              expect(full.includes(token)).toBe(false);
+              expect(domText.includes(normalize(token))).toBe(false);
+              expect(full.includes(normalize(token))).toBe(false);
             }
+            for (const token of SALE_REMOVED_TOKENS[locale]) {
+              expect(domText.includes(normalize(token)), `absent: ${token}`).toBe(false);
+            }
+            expect(full.includes(normalize("shrinkage"))).toBe(false);
           }
         });
       }
@@ -616,7 +768,7 @@ test.describe("voucher print includes line items", () => {
     });
   }
 
-  test("25-line sale A4 en: multi-page with header repeated on every page", async ({
+  test("25-line sale A4 en: simple design fits one page with every row", async ({
     page,
   }) => {
     await signInVoucher(page.context(), page, owner, "en");
@@ -629,35 +781,37 @@ test.describe("voucher print includes line items", () => {
     const sizes = await pdfPageSizes(buffer);
     const pageTexts = await pdfPagesText(buffer);
 
-    expect(sizes.length).toBeGreaterThan(1);
-    for (const size of sizes) {
-      expect(size.width).toBeCloseTo(A4_WIDTH_PT, 0);
-    }
-
-    const header = normalize(HEADER_TOKEN.en);
-    const name = normalize(longSale25.lines[0].name);
-    const pagesWithRows = pageTexts.filter((t) => normalize(t).includes(name));
-    expect(pagesWithRows.length).toBeGreaterThan(1);
-    for (const text of pagesWithRows) {
-      expect(countOccurrences(normalize(text), header)).toBe(1);
-    }
-
-    // No row is split across pages: each row's tail is contiguous on one page.
-    for (const line of longSale25.lines) {
-      const tail = saleRowTail(line);
-      const pages = pageTexts.filter((t) => normalize(t).includes(tail));
-      expect(pages.length).toBe(1);
-    }
+    expect(sizes.length).toBe(1);
+    expect(sizes[0].width).toBeCloseTo(A4_WIDTH_PT, 0);
 
     const full = normalize(pageTexts.join(""));
-    const totalTail = normalize(
-      lb(longSale25.totalOut) +
-        lb(longSale25.totalSold) +
-        lb(longSale25.totalShrink) +
-        kyats(longSale25.totalRevenue),
-    );
-    expect(countOccurrences(full, totalTail)).toBe(1);
+    for (const line of longSale25.lines) {
+      expect(full).toContain(saleRowTail(line, "a4"));
+    }
+    expect(countOccurrences(full, normalize(kyats(longSale25.totalRevenue)))).toBe(1);
+    expect(full.includes(normalize("shrinkage"))).toBe(false);
   });
+
+  for (const locale of ["en", "my"] as Locale[]) {
+    test(`20-item purchase A4 ${locale}: fits one page`, async ({ page }) => {
+      await signInVoucher(page.context(), page, owner, locale);
+      await openPrintPage(page, `/purchases/${purchase20.id}/print`, "a4", locale);
+
+      const buffer = await page.pdf({
+        printBackground: true,
+        preferCSSPageSize: true,
+      });
+      const sizes = await pdfPageSizes(buffer);
+      const pageTexts = await pdfPagesText(buffer);
+
+      expect(sizes.length).toBe(1);
+      const full = normalize(pageTexts.join(""));
+      for (const item of purchase20.items) {
+        expect(full).toContain(purchaseRowTail(item, "a4"));
+      }
+      expect(full).toContain(normalize(kyats(purchase20.totalAmount)));
+    });
+  }
 
   for (const locale of ["en", "my"] as Locale[]) {
     test(`60-line sale A4 ${locale}: multi-page with header repeated on every page`, async ({
@@ -687,19 +841,14 @@ test.describe("voucher print includes line items", () => {
       }
 
       for (const line of longSale.lines) {
-        const tail = saleRowTail(line);
+        const tail = saleRowTail(line, "a4");
         const pages = pageTexts.filter((t) => normalize(t).includes(tail));
         expect(pages.length).toBe(1);
       }
 
       const full = normalize(pageTexts.join(""));
-      const totalTail = normalize(
-        lb(longSale.totalOut) +
-          lb(longSale.totalSold) +
-          lb(longSale.totalShrink) +
-          kyats(longSale.totalRevenue),
-      );
-      expect(countOccurrences(full, totalTail)).toBe(1);
+      expect(countOccurrences(full, normalize(kyats(longSale.totalRevenue)))).toBe(1);
+      expect(full.includes(normalize("shrinkage"))).toBe(false);
 
       for (const token of COST_PROFIT_TOKENS[locale]) {
         expect(full.includes(token)).toBe(false);
@@ -707,7 +856,7 @@ test.describe("voucher print includes line items", () => {
     });
   }
 
-  test("60-line sale receipt en: multi-page, ~226pt wide, header on every page", async ({
+  test("60-line sale receipt en: multi-page, ~226pt wide, every line intact", async ({
     page,
   }) => {
     await signInVoucher(page.context(), page, owner, "en");
@@ -726,17 +875,98 @@ test.describe("voucher print includes line items", () => {
       expect(size.width).toBeLessThan(235);
     }
 
-    const header = normalize(HEADER_TOKEN.en);
     const name = normalize(longSale.lines[0].name);
     const pagesWithRows = pageTexts.filter((t) => normalize(t).includes(name));
     expect(pagesWithRows.length).toBeGreaterThan(1);
-    for (const text of pagesWithRows) {
-      expect(countOccurrences(normalize(text), header)).toBe(1);
+
+    // Receipt items have no table header to repeat; each two-line item
+    // stays intact on exactly one page.
+    for (const line of longSale.lines) {
+      const tail = saleRowTail(line, "receipt");
+      const pages = pageTexts.filter((t) => normalize(t).includes(tail));
+      expect(pages.length).toBe(1);
     }
 
     const full = normalize(pageTexts.join(""));
     for (const token of COST_PROFIT_TOKENS.en) {
       expect(full.includes(token)).toBe(false);
     }
+    expect(full.includes(normalize("shrinkage"))).toBe(false);
+  });
+
+  test("voucher screenshots and PDFs saved for visual check", async ({ page }) => {
+    // Each shot starts from the default A4 size (the purchase voucher
+    // otherwise remembers the previous shot's receipt size).
+    await page.addInitScript(() => {
+      window.localStorage.removeItem("purchase-voucher-print-size");
+    });
+
+    async function shot(
+      url: string,
+      locale: Locale,
+      size: Size,
+      base: string,
+      viewport: { width: number; height: number },
+    ) {
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ media: "screen" });
+      await signInVoucher(page.context(), page, owner, locale);
+      await openPrintPage(page, url, size, locale);
+      // Screen view (print CSS off? openPrintPage emulates print; go back to
+      // screen media for the on-screen preview shot).
+      await page.emulateMedia({ media: "screen" });
+      await page
+        .locator("article.print-area")
+        .screenshot({ path: `test-results/${base}-screen.png` });
+      // Print-layout shot at the paper size (Chromium print CSS rendering).
+      await page.emulateMedia({ media: "print" });
+      await page.screenshot({ path: `test-results/${base}-printlayout.png` });
+      const buffer = await page.pdf({
+        printBackground: true,
+        preferCSSPageSize: true,
+      });
+      writeFileSync(`test-results/${base}.pdf`, buffer);
+    }
+
+    await shot(`/purchases/${typicalPurchase.id}/print`, "en", "a4", "voucher-purchase-a4-en", {
+      width: 794,
+      height: 1123,
+    });
+    await shot(`/purchases/${typicalPurchase.id}/print`, "my", "a4", "voucher-purchase-a4-my", {
+      width: 794,
+      height: 1123,
+    });
+    await shot(`/purchases/${typicalPurchase.id}/print`, "my", "receipt", "voucher-purchase-receipt-my", {
+      width: 302,
+      height: 900,
+    });
+    await shot(`/sales/${typicalSale.id}/print`, "en", "a4", "voucher-sale-a4-en", {
+      width: 794,
+      height: 1123,
+    });
+    await shot(`/sales/${typicalSale.id}/print`, "my", "receipt", "voucher-sale-receipt-my", {
+      width: 302,
+      height: 900,
+    });
+    await shot(`/purchases/${purchase20.id}/print`, "en", "a4", "voucher-purchase-20items-a4-en", {
+      width: 794,
+      height: 1123,
+    });
+
+    // Long seller name + long rubber type name: wraps, never clips.
+    await page.setViewportSize({ width: 302, height: 900 });
+    await page.emulateMedia({ media: "screen" });
+    await signInVoucher(page.context(), page, owner, "my");
+    await openPrintPage(page, `/purchases/${longNamePurchase.id}/print`, "receipt", "my");
+    const article = page.locator("article.print-area");
+    const overflow = await article.evaluate((el) => ({
+      scrollWidth: el.scrollWidth,
+      clientWidth: el.clientWidth,
+    }));
+    expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth + 1);
+    await page.emulateMedia({ media: "screen" });
+    await article.screenshot({ path: "test-results/voucher-longnames-receipt-my-screen.png" });
+    await page.emulateMedia({ media: "print" });
+    await page.screenshot({ path: "test-results/voucher-longnames-receipt-my-printlayout.png" });
   });
 });
