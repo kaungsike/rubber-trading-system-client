@@ -181,51 +181,50 @@
     /* The voucher must be able to span multiple pages; a long items table
        breaks between rows and repeats its header on every page. */
     break-inside: auto;
+    color: #000 !important;
+    /* Fixed pt sizes on paper so the html:lang(my) font-size scaling that
+       applies on screen does not change the printed voucher. */
+    font-size: 11pt !important;
+    line-height: 1.4 !important;
   }
 
-  /* The on-screen table wrapper scrolls horizontally; in print it must not
+  /* Myanmar script stacks marks above and below the baseline; give it
+     generous line-height so nothing clips or overlaps on paper. */
+  .print-area[lang="my"] {
+    line-height: 1.55 !important;
+  }
+
+  /* The on-screen A4 table wrapper scrolls horizontally; in print it must not
      become a monolithic scroll box, or the table cannot fragment and the
      header will not repeat on later pages. */
   .print-area .overflow-x-auto {
     overflow: visible !important;
   }
 
-  /* Compact voucher print layout so a typical voucher (3 items, 2 payments)
-     fits on a single A4 page without sacrificing readability (>= ~9pt text). */
   .print-area header {
-    margin-bottom: 1mm !important;
-    padding-bottom: 1mm !important;
+    margin: 0 !important;
+    padding-bottom: 2mm !important;
   }
 
-  .print-area header h1 {
-    font-size: 12pt !important;
+  .print-area .voucher-shop-name {
+    font-size: 20pt !important;
+    line-height: 1.15 !important;
     margin: 0 !important;
   }
 
-  .print-area header p {
-    font-size: 9pt !important;
-    margin: 0 !important;
-  }
-
-  .print-area dl {
-    margin: 0.5mm 0 !important;
-    gap: 1mm !important;
-  }
-
-  .print-area dt {
-    font-size: 7.5pt !important;
-    margin: 0 !important;
-  }
-
-  .print-area dd {
-    font-size: 9pt !important;
-    margin: 0 !important;
+  .print-area .voucher-doc-title {
+    font-size: 14pt !important;
     line-height: 1.25 !important;
+    margin: 0 !important;
+  }
+
+  .print-area p {
+    margin: 0 !important;
   }
 
   .print-area table {
     font-size: 11pt !important;
-    margin: 0.5mm 0 !important;
+    margin: 1mm 0 !important;
     /* Chromium only repeats <thead> across pages when border-collapse is
        separate; zero spacing keeps the collapsed look. */
     border-collapse: separate !important;
@@ -233,51 +232,61 @@
   }
 
   .print-area table thead {
-    font-size: 8pt !important;
+    font-size: 9pt !important;
   }
 
   .print-area table th,
   .print-area table td {
     padding: 3pt 4pt !important;
-    line-height: 1.25 !important;
+    line-height: 1.4 !important;
   }
 
-  /* Receipt paper is only 80mm wide: use a compact table so the required
-     columns (rubber type, weights, price, amount) still fit. */
-  article[data-print-size="receipt"] table {
-    font-size: 7pt !important;
+  .print-area[lang="my"] table th,
+  .print-area[lang="my"] table td {
+    line-height: 1.55 !important;
   }
 
-  article[data-print-size="receipt"] table th,
-  article[data-print-size="receipt"] table td {
-    padding: 1pt 1.5pt !important;
-    line-height: 1.15 !important;
+  .print-area .voucher-total-value {
+    font-size: 13pt !important;
   }
 
-  .print-area section {
-    margin: 1mm 0 !important;
+  .print-area .voucher-status {
+    font-size: 12pt !important;
+    margin-top: 3mm !important;
   }
 
-  .print-area section h2 {
-    font-size: 8pt !important;
-    margin: 0 0 1mm 0 !important;
-    padding-bottom: 1mm !important;
+  .print-area .voucher-thanks {
+    margin-top: 3mm !important;
   }
 
-  .print-area p {
-    font-size: 9pt !important;
-    margin: 0.5mm 0 !important;
-    line-height: 1.25 !important;
+  /* 80mm receipt paper: compact fixed sizes, still generous for Myanmar. */
+  article[data-print-size="receipt"] {
+    font-size: 9.5pt !important;
+    line-height: 1.45 !important;
   }
 
-  .print-area .text-center {
-    text-align: center !important;
+  article[data-print-size="receipt"][lang="my"] {
+    line-height: 1.6 !important;
   }
 
-  .print-area .border-t {
-    border-top-width: 1px !important;
-    padding-top: 2pt !important;
-    margin-top: 1mm !important;
+  article[data-print-size="receipt"] .voucher-shop-name {
+    font-size: 16pt !important;
+  }
+
+  article[data-print-size="receipt"] .voucher-doc-title {
+    font-size: 11pt !important;
+  }
+
+  article[data-print-size="receipt"] .voucher-item-name {
+    font-size: 10.5pt !important;
+  }
+
+  article[data-print-size="receipt"] .voucher-line-amount {
+    font-size: 10pt !important;
+  }
+
+  article[data-print-size="receipt"] .voucher-status {
+    font-size: 11pt !important;
   }
 
   /* Keep table rows intact across pages and repeat the header row on

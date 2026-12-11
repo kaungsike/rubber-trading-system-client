@@ -20,20 +20,3 @@ export function voucherLabel(
 ): string {
   return labels?.[key] ?? fallback;
 }
-
-export function VoucherField({
-  label,
-  value,
-}: {
-  label: string;
-  value: string;
-}) {
-  return (
-    <div>
-      <dt className="text-[10px] uppercase tracking-wide text-black/60">
-        {label}
-      </dt>
-      <dd className="text-sm font-medium">{value}</dd>
-    </div>
-  );
-}
