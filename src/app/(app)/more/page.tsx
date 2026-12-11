@@ -15,7 +15,7 @@ export default function MorePage() {
   const { role } = useAuth();
 
   return (
-    <div className="space-y-6 p-4 sm:p-6 lg:p-8">
+    <div className="space-y-6">
       <header className="space-y-2">
         <h1 className="text-2xl font-bold tracking-tight">{tNav("more")}</h1>
         <p className="text-muted-foreground">

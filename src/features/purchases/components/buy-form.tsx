@@ -346,7 +346,7 @@ export function BuyForm() {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-[640px] space-y-6 px-4 pb-56 pt-4">
+    <div className="mx-auto w-full max-w-[640px] space-y-6 pb-56">
       <header className="flex items-center gap-2">
         <Button
           type="button"
@@ -878,7 +878,7 @@ function BuySuccessScreen({
   ];
 
   return (
-    <div className="mx-auto w-full max-w-[640px] space-y-6 px-4 py-10">
+    <div className="mx-auto w-full max-w-[640px] space-y-6 py-10">
       <div className="flex flex-col items-center gap-3 text-center">
         <CheckCircle2 className="size-16 text-green-600" aria-hidden="true" />
         <h1 className="text-3xl font-bold">{t("successTitle")}</h1>

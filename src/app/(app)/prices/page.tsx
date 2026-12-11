@@ -233,7 +233,7 @@ function PricesPageContent() {
 
   if (isPending) {
     return (
-      <div className="space-y-6 p-4 sm:p-6 lg:p-8">
+      <div className="space-y-6">
         <Card>
           <CardContent className="py-12 text-center">
             <Loader2 className="size-8 animate-spin mx-auto text-primary" />
@@ -246,7 +246,7 @@ function PricesPageContent() {
 
   if (isError) {
     return (
-      <div className="space-y-6 p-4 sm:p-6 lg:p-8">
+      <div className="space-y-6">
         <div className="rounded-md border border-destructive bg-destructive/5 p-4 text-sm">
           <p className="font-medium">{tCommon("retry")}</p>
         </div>
@@ -261,7 +261,7 @@ function PricesPageContent() {
   const allHavePrice = missingTypes.length === 0;
 
   return (
-    <div className="space-y-6 p-4 sm:p-6 lg:p-8 max-w-2xl mx-auto">
+    <div className="mx-auto max-w-2xl space-y-4">
       <div className="space-y-2">
         <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
         <p className="text-muted-foreground">
@@ -318,7 +318,7 @@ function PricesPageContent() {
         </Button>
       </div>
 
-      <Separator className="my-4" />
+      <Separator />
 
       <Card>
         <CardContent className="space-y-4 p-4 sm:p-6">

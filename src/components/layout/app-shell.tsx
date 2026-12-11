@@ -24,6 +24,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const isMorePage = pathname === "/more";
   const isOnMoreSection = pathname.startsWith("/more/");
+  const isPrintPage = pathname.endsWith("/print");
 
   const handleNavigate = (href: string) => {
     if (href === "#language") {
@@ -61,7 +62,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             className="min-w-0 flex-1 pb-16 lg:pb-0"
             style={{ paddingBottom: "calc(76px + env(safe-area-inset-bottom))" }}
           >
-            {children}
+            {isPrintPage ? (
+              children
+            ) : (
+              <div className="mx-auto w-full min-w-0 max-w-[1400px] px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+                {children}
+              </div>
+            )}
           </main>
         </div>
 

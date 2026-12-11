@@ -35,7 +35,7 @@ export function OwedSellersScreen() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-[640px] space-y-5 px-4 py-4">
+    <div className="mx-auto w-full max-w-[640px] space-y-5">
       <div className="flex items-center gap-2">
         <Button
           type="button"
